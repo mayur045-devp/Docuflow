@@ -5,6 +5,8 @@
  * @param {any} params.contentTypeDef Normalized ContentTypeDef
  * @param {string} params.markdown Document markdown with [bID] tags
  * @param {any[]} [params.hints=[]] Parser hints
+ * @param {any[]} [params.blocks=[]] Ordered document blocks
+ * @param {any[]} [params.images=[]] Extracted image metadata
  * @param {any} [params.contentHints=null] Optional hints from config/hints/
  * @returns {string}
  */
@@ -31,7 +33,9 @@ export function buildExtractionPrompt({
 	contentTypeDef,
 	markdown,
 	hints = [],
-	contentHints = null
+	contentHints = null,
+	blocks = [],
+	images = []
 }) {
 	const fieldDescriptions = [];
 
@@ -67,6 +71,12 @@ export function buildExtractionPrompt({
 		hints.length > 0
 			? `Document Structure Hints:\n${hints.map((h) => `- [${h.type}] ${h.description} (blocks: ${h.blockIds.join(', ')})`).join('\n')}`
 			: 'No structural anomalies detected.';
+	const structuredDocument = JSON.stringify({
+		blocks: blocks.map(({ id, type, level, text, html, items, ordered, rows, headerRow, imageId, sectionPath, formatting }) => ({
+			id, type, level, text, html, items, ordered, rows, headerRow, imageId, sectionPath, formatting
+		})),
+		images
+	});
 
 	return `
 You are an expert content extraction engine. Your job is to extract content from an uploaded Word document and map it accurately onto the target Strapi content type schema: "${contentTypeDef?.displayName || contentTypeDef?.singularName || 'Content'}".
@@ -106,6 +116,10 @@ CRITICAL RULES:
    - For fields MISSING in the document: set "field": "[field_name]", "status": "missing", "value": null, "confidence": 0.0, and "sourceBlockIds": [].
 
 <DOCUMENT>
+Ordered structured representation:
+${structuredDocument}
+
+Readable Markdown:
 ${markdown}
 </DOCUMENT>
 

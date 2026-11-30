@@ -32,7 +32,9 @@ export async function runExtraction({ documentModel, contentTypeDef, signal }) {
 	let prompt = buildExtractionPrompt({
 		contentTypeDef,
 		markdown: documentModel.markdown,
-		hints: documentModel.hints
+		hints: documentModel.hints,
+		blocks: documentModel.blocks,
+		images: documentModel.images.map(({ id, mime, bytes, alt, nearestHeading, order }) => ({ id, mime, bytes, alt, nearestHeading, order }))
 	});
 
 	let provider = env.AI_PROVIDER === 'gemini' ? geminiProvider : mockProvider;

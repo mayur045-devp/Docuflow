@@ -5,6 +5,7 @@
  *   level?: number,
  *   text: string,
  *   html: string,
+ *   formatting?: object,
  *   items?: { text: string, html: string, level: number }[],
  *   ordered?: boolean,
  *   rows?: string[][],

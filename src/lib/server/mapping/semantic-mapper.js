@@ -378,7 +378,7 @@ function formatScalarValue(rawVal, attrDef) {
 function mapComponentObject(
 	compSchema,
 	fields,
-	contextName = '',
+	_contextName = '',
 	consumedKeys = new Set(),
 	docContext = null
 ) {
@@ -740,6 +740,26 @@ export function mapDocumentToSchema({ intermediateDoc, documentModel, contentTyp
 		}
 
 		// Fallback for Body / Content / Description from paragraphs
+		if (!data[attrName] && ['description', 'summary', 'excerpt', 'intro', 'introduction', 'overview'].includes(normalizeKey(attrName))) {
+			const titleBlock = blocks.find((block) => block.type === 'heading');
+			const firstParagraph = blocks.find(
+				(block) => block.type === 'paragraph' && block.text?.trim() && block.id !== titleBlock?.id
+			);
+			if (firstParagraph) {
+				data[attrName] = firstParagraph.html || `<p>${firstParagraph.text}</p>`;
+				mappedBlockIds.add(firstParagraph.id);
+				fieldNotes.push({
+					field: attrName,
+					path: attrName,
+					status: 'found',
+					confidence: 0.9,
+					sourceBlockIds: [firstParagraph.id],
+					note: 'Mapped introductory paragraph after the document title'
+				});
+				continue;
+			}
+		}
+
 		if (
 			(attr.type === 'blocks' || attr.type === 'richtext' || attrName === 'body') &&
 			!data[attrName]
@@ -954,13 +974,40 @@ export function mapDocumentToSchema({ intermediateDoc, documentModel, contentTyp
 			}
 		}
 
-		if (!matchingGroup && repeatedGroups.length > 0) {
+			const hasGenericSectionFields =
+				Object.keys(compAttributes).some((name) => ['title', 'heading', 'name'].includes(normalizeKey(name))) &&
+				Object.keys(compAttributes).some((name) => ['content', 'body', 'description', 'text'].includes(normalizeKey(name)));
+			if (!matchingGroup && repeatedGroups.length > 0 && !hasGenericSectionFields) {
 			// If only one repeated group exists and no other repeatable components, match it
 			const repeatableAttrs = Object.values(attributes).filter(
 				(a) => a.type === 'component' && a.repeatable
 			);
 			if (repeatableAttrs.length === 1 && repeatedGroups.length === 1) {
 				matchingGroup = repeatedGroups[0];
+			}
+		}
+
+		// Generic section extraction for compatible repeatable components. This is
+		// deliberately based on the component's actual fields, never on a component
+		// name such as contentNew.
+		const titleField = Object.keys(compAttributes).find((name) => ['title', 'heading', 'name'].includes(normalizeKey(name)));
+		const contentField = Object.keys(compAttributes).find((name) => ['content', 'body', 'description', 'text'].includes(normalizeKey(name)));
+		if (!matchingGroup && titleField && contentField && sections.length > 1) {
+			const documentTitle = blocks.find((block) => block.type === 'heading')?.text || '';
+			for (const section of sections.filter((candidate) => normalizeKey(candidate.heading) !== normalizeKey(documentTitle))) {
+				const sectionBlocks = blocks.filter((block) => section.blockIds?.includes(block.id));
+				const body = sectionBlocks
+					.filter((block) => block.id !== sectionBlocks[0]?.id)
+					.map((block) => block.html || `<p>${block.text || ''}</p>`)
+					.filter(Boolean)
+					.join('\n');
+				if (!section.heading || !body.trim()) continue;
+				const item = { [titleField]: section.heading, [contentField]: body };
+				const mappedItem = mapComponentObject(compSchema, item, attrName, new Set(), docContext);
+				if (mappedItem) {
+					items.push(mappedItem);
+					compBlockIds.push(...section.blockIds);
+				}
 			}
 		}
 

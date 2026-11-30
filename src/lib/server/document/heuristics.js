@@ -64,6 +64,7 @@ export function isPromotableHeading(block) {
 	if (block.type !== 'paragraph') return false;
 	const text = block.text.trim();
 	if (!text || text.length > 80) return false;
+	const formatting = block.formatting || {};
 
 	// Ignore if it ends with sentence punctuation (. ? !)
 	if (/[.?!]$/.test(text)) return false;
@@ -71,6 +72,9 @@ export function isPromotableHeading(block) {
 	// 1. Entirely bold: html is <strong>text</strong> or <p><strong>text</strong></p>
 	const cleanHtml = block.html.replace(/<\/?p>/g, '').trim();
 	if (/^<(strong|b)>.*?<\/(strong|b)>$/i.test(cleanHtml)) {
+		return true;
+	}
+	if ((formatting.isBold || (formatting.fontSize || 0) >= 16) && !/[.?!:]$/.test(text)) {
 		return true;
 	}
 
@@ -93,8 +97,10 @@ export function applyHeuristics(blocks) {
 	const hints = [];
 
 	// First pass: promote headings
+	const firstContentIndex = blocks.findIndex((block) => block.text?.trim());
 	const processedBlocks = blocks.map((b, idx) => {
-		if (isPromotableHeading(b)) {
+		const looksLikeUnstyledTitle = idx === firstContentIndex && b.type === 'paragraph' && b.text.trim().length <= 140 && !/[.?!:]$/.test(b.text.trim()) && !b.formatting?.numbering;
+		if (isPromotableHeading(b) || looksLikeUnstyledTitle) {
 			// If it's the very first block, treat it as Level 1 (Title), otherwise Level 2
 			const level = idx === 0 ? 1 : 2;
 			hints.push({

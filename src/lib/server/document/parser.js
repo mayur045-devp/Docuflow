@@ -53,15 +53,55 @@ export async function parseDocx(docxBuffer, options = {}) {
 	});
 
 	const styleMap = [...DEFAULT_STYLE_MAP, ...(options.customStyleMap || [])];
+	/** @type {any[]} */
+	const paragraphMetadata = [];
+	function collectParagraphMetadata(node) {
+		if (!node || typeof node !== 'object') return;
+		if (node.type === 'paragraph') {
+			const runs = [];
+			const visit = (child) => {
+				if (!child || typeof child !== 'object') return;
+				if (child.type === 'run') runs.push(child);
+				for (const nested of child.children || []) visit(nested);
+			};
+			for (const child of node.children || []) visit(child);
+			const text = runs.flatMap((run) => (run.children || []).filter((child) => child.type === 'text').map((child) => child.value || '')).join('').trim();
+			const sizes = runs.map((run) => run.fontSize).filter((size) => Number.isFinite(size));
+			paragraphMetadata.push({
+				text,
+				styleId: node.styleId || null,
+				styleName: node.styleName || null,
+				numbering: node.numbering || null,
+				alignment: node.alignment || null,
+				fontSize: sizes.length ? Math.max(...sizes) : null,
+				isBold: runs.length > 0 && runs.every((run) => run.isBold === true),
+				isItalic: runs.length > 0 && runs.every((run) => run.isItalic === true)
+			});
+		}
+		for (const child of node.children || []) collectParagraphMetadata(child);
+	}
 
 	// Run mammoth conversion
 	const mammothResult = await mammoth.convertToHtml(
 		{ buffer: docxBuffer },
 		{
 			styleMap,
-			convertImage
+			convertImage,
+			transformDocument: (document) => {
+				paragraphMetadata.length = 0;
+				collectParagraphMetadata(document);
+				return document;
+			}
 		}
 	);
+	const metadataByText = new Map();
+	for (const metadata of paragraphMetadata) {
+		if (!metadata.text) continue;
+		const key = metadata.text.replace(/\s+/g, ' ').trim();
+		const entries = metadataByText.get(key) || [];
+		entries.push(metadata);
+		metadataByText.set(key, entries);
+	}
 
 	/** @type {string[]} */
 	const warnings = mammothResult.messages.map((m) => m.message);
@@ -191,6 +231,11 @@ export async function parseDocx(docxBuffer, options = {}) {
 		return `b${blockCounter}`;
 	}
 
+	function metadataFor(text) {
+		const entries = metadataByText.get(String(text || '').replace(/\s+/g, ' ').trim());
+		return entries?.length ? entries.shift() : null;
+	}
+
 	/**
 	 * Extracts list items recursively, handling nested lists.
 	 * @param {any} listEl
@@ -257,12 +302,14 @@ export async function parseDocx(docxBuffer, options = {}) {
 			const text = $el.text().trim();
 			const html = $el.html()?.trim() || text;
 			if (text) {
+				const formatting = metadataFor(text);
 				rawBlocks.push({
 					id: nextBlockId(),
 					type: 'heading',
 					level,
 					text,
 					html,
+					formatting,
 					sectionPath: []
 				});
 			}
@@ -387,11 +434,13 @@ export async function parseDocx(docxBuffer, options = {}) {
 		const html = cloneForText.html()?.trim() || text;
 
 		if (text) {
+			const formatting = metadataFor(text);
 			rawBlocks.push({
 				id: nextBlockId(),
 				type: 'paragraph',
 				text,
 				html,
+				formatting,
 				sectionPath: []
 			});
 		}
