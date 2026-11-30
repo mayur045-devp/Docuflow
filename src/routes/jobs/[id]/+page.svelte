@@ -284,11 +284,6 @@
 				</div>
 			{/if}
 
-			<!-- Import Result Success State -->
-			{#if importResult && importResult.success}
-				<ImportResult result={importResult} />
-			{/if}
-
 			<!-- Duplicate Detection Alert -->
 			{#if duplicatePrompt}
 				<div
@@ -380,55 +375,60 @@
 			<!-- Payload Preview (Collapsible) -->
 			<PayloadPreview payload={dryRunResult?.payload || formData} />
 
-			<!-- Approval & Import Card -->
-			<div class="df-card space-y-4 p-4 sm:p-5">
-				<label class="flex cursor-pointer items-start gap-3 select-none">
-					<input
-						type="checkbox"
-						bind:checked={approved}
-						class="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-700 bg-[#0b0e14] text-indigo-600 focus:ring-indigo-500"
-					/>
-					<div class="text-xs leading-relaxed">
-						<span class="font-semibold text-white">Human Approval Verified</span>
-						<p class="mt-0.5 text-slate-400">
-							I have reviewed the extracted content and confirm this entry is ready to be created as
-							a <strong class="text-slate-200">draft</strong> in Strapi.
-						</p>
-					</div>
-				</label>
+			<!-- Show completion actions where the import was submitted -->
+			{#if importResult && importResult.success}
+				<ImportResult result={importResult} />
+			{:else}
+				<!-- Approval & Import Card -->
+				<div class="df-card space-y-4 p-4 sm:p-5">
+					<label class="flex cursor-pointer items-start gap-3 select-none">
+						<input
+							type="checkbox"
+							bind:checked={approved}
+							class="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-700 bg-[#0b0e14] text-indigo-600 focus:ring-indigo-500"
+						/>
+						<div class="text-xs leading-relaxed">
+							<span class="font-semibold text-white">Human Approval Verified</span>
+							<p class="mt-0.5 text-slate-400">
+								I have reviewed the extracted content and confirm this entry is ready to be created
+								as a <strong class="text-slate-200">draft</strong> in Strapi.
+							</p>
+						</div>
+					</label>
 
-				<div class="pt-1">
-					<button
-						type="button"
-						disabled={!approved || importing || job.state === 'imported'}
-						class="df-btn-primary w-full px-6 py-3 text-xs sm:text-sm"
-						onclick={() => runImport('cancel')}
-					>
-						{#if importing}
-							<svg class="h-4 w-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
-								<circle
-									class="opacity-25"
-									cx="12"
-									cy="12"
-									r="10"
-									stroke="currentColor"
-									stroke-width="4"
-								></circle>
-								<path
-									class="opacity-75"
-									fill="currentColor"
-									d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-								></path>
-							</svg>
-							<span>Importing Draft to Strapi...</span>
-						{:else if job.state === 'imported'}
-							<span>Already Imported</span>
-						{:else}
-							<span>Approve &amp; Create Draft in Strapi</span>
-						{/if}
-					</button>
+					<div class="pt-1">
+						<button
+							type="button"
+							disabled={!approved || importing || job.state === 'imported'}
+							class="df-btn-primary w-full px-6 py-3 text-xs sm:text-sm"
+							onclick={() => runImport('cancel')}
+						>
+							{#if importing}
+								<svg class="h-4 w-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
+									<circle
+										class="opacity-25"
+										cx="12"
+										cy="12"
+										r="10"
+										stroke="currentColor"
+										stroke-width="4"
+									></circle>
+									<path
+										class="opacity-75"
+										fill="currentColor"
+										d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+									></path>
+								</svg>
+								<span>Importing Draft to Strapi...</span>
+							{:else if job.state === 'imported'}
+								<span>Already Imported</span>
+							{:else}
+								<span>Approve &amp; Create Draft in Strapi</span>
+							{/if}
+						</button>
+					</div>
 				</div>
-			</div>
+			{/if}
 		</div>
 	</div>
 </div>

@@ -1,4 +1,6 @@
-import { redirect, json } from '@sveltejs/kit';
+import { redirect, json, error } from '@sveltejs/kit';
+import { requireContentTypeAccess } from '$lib/server/security/permissions.js';
+import { getJob } from '$lib/server/jobs/store.js';
 import { verifySessionToken, SESSION_COOKIE_NAME } from '$lib/server/security/auth.js';
 import { building } from '$app/env';
 import { startJobCleanup } from '$lib/server/jobs/retention.js';
@@ -37,8 +39,18 @@ export async function handle({ event, resolve }) {
 		throw redirect(303, `/login?redirect=${redirectTo}`);
 	}
 
-	if (session && isLoginRoute) {
+	if (session && isLoginRoute && event.request.method === 'GET') {
 		throw redirect(303, '/');
+	}
+
+	if (session) {
+		const routePath = event.route.id || pathname;
+		// Covers job pages, images, extraction, review, import and deletion.
+		if (event.params.id && /^\/(api\/)?jobs\//.test(routePath)) {
+			if (!/^[a-zA-Z0-9_-]+$/.test(event.params.id)) error(400, 'Invalid job ID.');
+			const job = getJob(event.params.id);
+			if (job) requireContentTypeAccess(session, job.contentTypeUid);
+		}
 	}
 
 	const modifiesJob =

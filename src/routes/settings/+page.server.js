@@ -2,8 +2,9 @@ import { resolveAvailableSchemas } from '$lib/server/schema/resolve.js';
 import { detectStrapiVersion } from '$lib/server/strapi/detect-version.js';
 import { getEnv } from '$lib/server/env.js';
 import { getActiveConnection } from '$lib/server/strapi/connection.js';
+import { filterContentTypes } from '$lib/server/security/permissions.js';
 
-export async function load() {
+export async function load({ locals }) {
 	const env = getEnv();
 	const activeConn = getActiveConnection();
 
@@ -26,6 +27,6 @@ export async function load() {
 			geminiModel: env.GEMINI_MODEL
 		},
 		schemaSource: schemas.source,
-		contentTypes: Object.values(schemas.contentTypes || {})
+		contentTypes: Object.values(filterContentTypes(locals.session, schemas.contentTypes))
 	};
 }

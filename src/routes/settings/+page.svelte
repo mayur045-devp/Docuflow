@@ -1,4 +1,5 @@
 <script>
+	import { invalidateAll } from '$app/navigation';
 	let { data } = $props();
 
 	let config = $state(data.config);
@@ -51,6 +52,7 @@
 				inputStrapiUrl = json.normalizedUrl;
 				config.hasToken = Boolean(inputApiToken.trim() || config.hasToken);
 				inputApiToken = ''; // Clear secret from form input
+				await invalidateAll();
 
 				// Refresh live schema list from newly active Strapi environment
 				const refreshRes = await fetch('/api/schema?refresh=true');

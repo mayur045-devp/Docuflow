@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import { getEnv } from '../env.js';
+import { SUPER_ADMIN, MARKETING } from './permissions.js';
 
 export const SESSION_COOKIE_NAME = 'docuflow_session';
 
@@ -75,11 +76,28 @@ export function verifySessionToken(token) {
 
 	try {
 		const data = JSON.parse(Buffer.from(encodedData, 'base64url').toString('utf8'));
-		if (data.exp && Date.now() > data.exp) {
+		if (!Number.isFinite(data.exp) || Date.now() >= data.exp) {
 			return null;
 		}
+		if (![SUPER_ADMIN, MARKETING].includes(data.role)) return null;
 		return data;
 	} catch {
 		return null;
 	}
+}
+
+/** Authenticate configured accounts; roles are assigned only by the server. */
+export function authenticateUser(username, password) {
+	const env = getEnv();
+	if (typeof username !== 'string' || typeof password !== 'string') return null;
+	const adminMatch = safeCompare(username, env.SUPER_ADMIN_USERNAME);
+	const adminPasswordMatch = safeCompare(password, env.APP_PASSWORD);
+	const marketingMatch = safeCompare(username, env.MARKETING_USERNAME);
+	const marketingPasswordMatch = safeCompare(password, env.MARKETING_PASSWORD);
+	if (adminMatch && adminPasswordMatch)
+		return { user: env.SUPER_ADMIN_USERNAME, role: SUPER_ADMIN };
+	if (env.MARKETING_PASSWORD && marketingMatch && marketingPasswordMatch) {
+		return { user: env.MARKETING_USERNAME, role: MARKETING };
+	}
+	return null;
 }

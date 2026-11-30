@@ -9,8 +9,9 @@ import {
 } from '$lib/server/jobs/store.js';
 import { getContentTypeSchema } from '$lib/server/schema/resolve.js';
 import { runExtraction } from '$lib/server/ai/extract.js';
+import { requireContentTypeAccess } from '$lib/server/security/permissions.js';
 
-export async function POST({ params, request, getClientAddress }) {
+export async function POST({ params, request, getClientAddress, locals }) {
 	const ip = getClientAddress ? getClientAddress() : '127.0.0.1';
 	const rateCheck = actionLimiter.check(ip);
 	if (!rateCheck.allowed) {
@@ -41,6 +42,7 @@ export async function POST({ params, request, getClientAddress }) {
 
 	// Allow switching target collection before extraction
 	const targetContentTypeUid = body.contentType || job.contentTypeUid;
+	requireContentTypeAccess(locals.session, targetContentTypeUid);
 	if (body.contentType && body.contentType !== job.contentTypeUid) {
 		job.contentTypeUid = body.contentType;
 		updateJobState(job.id, 'parsed', { contentTypeUid: body.contentType });

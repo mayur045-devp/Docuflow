@@ -67,11 +67,7 @@ export function registerUploadedSchema(contentTypeSchema, componentsMap = {}) {
 
 	Object.assign(uploadedComponents, componentsMap);
 
-	const singular =
-		contentTypeSchema.info?.singularName ||
-		contentTypeSchema.collectionName ||
-		'custom-content-type';
-	const uid = contentTypeSchema.uid || `api::${singular}.${singular}`;
+	const uid = getUploadedSchemaUid(contentTypeSchema);
 	contentTypeSchema.uid = uid;
 
 	const normalized = normalizeContentType(contentTypeSchema, uploadedComponents);
@@ -79,6 +75,12 @@ export function registerUploadedSchema(contentTypeSchema, componentsMap = {}) {
 
 	saveToDisk();
 	return normalized;
+}
+
+/** Resolve the UID before registration so authorization precedes all writes. */
+export function getUploadedSchemaUid(schema) {
+	const singular = schema.info?.singularName || schema.collectionName || 'custom-content-type';
+	return schema.uid || `api::${singular}.${singular}`;
 }
 
 /**

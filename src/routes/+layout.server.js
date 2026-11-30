@@ -1,14 +1,17 @@
 import { getActiveConnection } from '$lib/server/strapi/connection.js';
 
-export async function load() {
+export async function load({ locals }) {
+	const session = locals.session ? { user: locals.session.user, role: locals.session.role } : null;
 	try {
 		const conn = getActiveConnection();
 		return {
-			strapiUrl: conn.strapiUrl
+			strapiUrl: conn.strapiUrl,
+			session
 		};
 	} catch {
 		return {
-			strapiUrl: ''
+			strapiUrl: '',
+			session
 		};
 	}
 }

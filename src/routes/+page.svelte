@@ -102,11 +102,8 @@
 					message: 'Strapi connection successful'
 				};
 
-				if (
-					contentTypes.length > 0 &&
-					(!selectedContentTypeUid || !contentTypes.some((ct) => ct.uid === selectedContentTypeUid))
-				) {
-					selectedContentTypeUid = contentTypes[0].uid;
+				if (!contentTypes.some((ct) => ct.uid === selectedContentTypeUid)) {
+					selectedContentTypeUid = contentTypes[0]?.uid || '';
 				}
 			} else {
 				const errJson = await res.json();
@@ -430,6 +427,53 @@
 				{#if !uploadedJob}
 					<!-- Upload Form -->
 					<div class="space-y-5">
+						<div class="space-y-2">
+							<label for="upload-content-type" class="block text-sm font-semibold text-slate-200">
+								Target Strapi Content Type
+							</label>
+							<select
+								id="upload-content-type"
+								bind:value={selectedContentTypeUid}
+								onchange={(event) => onSelectCollection(event.currentTarget.value)}
+								disabled={loadingSchemas ||
+									refreshingSchemas ||
+									uploading ||
+									contentTypes.length === 0}
+								class="df-input min-h-12 px-4 py-3 text-sm [color-scheme:dark] disabled:opacity-50"
+							>
+								{#if contentTypes.length === 0}
+									<option value=""
+										>{loadingSchemas
+											? 'Loading content types...'
+											: 'No available content types'}</option
+									>
+								{/if}
+								{#if collectionTypes.length > 0}
+									<optgroup label="Collection Types">
+										{#each collectionTypes as ct}
+											<option value={ct.uid}>{ct.displayName || ct.singularName}</option>
+										{/each}
+									</optgroup>
+								{/if}
+								{#if singleTypes.length > 0}
+									<optgroup label="Single Types">
+										{#each singleTypes as ct}
+											<option value={ct.uid}>{ct.displayName || ct.singularName}</option>
+										{/each}
+									</optgroup>
+								{/if}
+							</select>
+							{#if !loadingSchemas && !refreshingSchemas && connectionStatus?.success && contentTypes.length === 0}
+								<p
+									role="status"
+									class="rounded-xl border border-amber-400/30 bg-amber-500/10 p-3 text-sm text-amber-200"
+								>
+									The CMS is connected, but no content types are available for your account. Check
+									the connection in <a href="/settings" class="underline">Settings</a> or ask your administrator
+									to enable the required content types before uploading.
+								</p>
+							{/if}
+						</div>
 						<div class="space-y-3">
 							<label
 								for="dropzone-input"
@@ -518,7 +562,11 @@
 						<!-- Submit Button -->
 						<button
 							type="button"
-							disabled={!file || !selectedContentTypeUid || uploading}
+							disabled={!file ||
+								!selectedContentType ||
+								uploading ||
+								loadingSchemas ||
+								refreshingSchemas}
 							class="inline-flex min-h-13 w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[image:linear-gradient(to_bottom,#8f7cf9,#6446e6)] px-6 text-sm font-semibold text-white shadow-[0_14px_36px_-14px_rgba(124,92,255,0.95)] ring-1 ring-white/20 transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none disabled:hover:brightness-100"
 							onclick={uploadAndParse}
 						>

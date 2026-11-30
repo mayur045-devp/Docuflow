@@ -93,7 +93,7 @@ npm run fixtures
 npm run dev
 ```
 
-Visit `http://localhost:5173` and log in with your configured `APP_PASSWORD`. Set a unique password and generate a fresh `SESSION_SECRET` before starting the application.
+Visit `http://localhost:5173` and log in as `superadmin` (or `SUPER_ADMIN_USERNAME`) with your configured `APP_PASSWORD`. Set a unique password and generate a fresh `SESSION_SECRET` before starting the application.
 
 ### Production deployment
 
@@ -250,3 +250,17 @@ Logged-in operators can connect to public and private/internal CMS addresses usi
 History entries and their original documents, images, extraction data, review data, and result files expire 10 days after upload by default (`JOB_TTL_DAYS=10`). Cleanup runs when the server initializes, every minute while it is running, and when history is listed. If the server is stopped, expired files are removed when it starts again. Production builds do not run cleanup.
 
 The History page includes a one-click Delete button on desktop and mobile. It permanently removes that job folder immediately; imported Strapi records/media are kept. Active uploads, extractions, reviews, and imports are protected from deletion until processing finishes. This activity tracking applies to this single server process, matching the existing file-based deployment model. The page refreshes visible history every minute. Backups have their own retention and are not deleted by this feature.
+
+### Role-based access
+
+Super admins can access all content types and manage connection settings. Marketing users can select, upload, review, import, and view history only for the exact content type UIDs in `MARKETING_CONTENT_TYPE_UIDS` (Article, Blog, and CaseStudy on 12th Wonder; Titan Blogs, Titan Case Studies, and Titan News & Events on TestLifecycle). Direct job URLs, images, deletion, schema requests, and relation searches enforce the same restrictions. Both roles can access Settings, test connections, and switch between CMS environments using that environment's URL and API token. Marketing can register custom schemas only for its allowed content types.
+
+Set `MARKETING_USERNAME` (default `marketing`) and a unique `MARKETING_PASSWORD` in `.env`, then restart DocuFlow. Marketing login stays disabled while its password is empty. `SUPER_ADMIN_USERNAME` defaults to `superadmin`; `APP_PASSWORD` remains its password. Both accounts must have different usernames and passwords. Use the login selector to choose Super admin or User (Marketing), then enter that account's credentials. The header includes Switch to admin / Switch to user; switching signs out the current account and requires the other account's password. Existing sessions without a role must sign in again.
+
+`MARKETING_CONTENT_TYPE_UIDS` defaults to `api::article.article,api::blog.blog,api::casestudy.casestudy,api::titan-blog.titan-blog,api::titan-case-study.titan-case-study,api::titan-news-and-event.titan-news-and-event`. Adjust these exact UIDs to match your connected CMS. Missing content types are not created automatically. Marketing history is shared across the allowed content types. Relations to other collections are blocked for marketing.
+
+These accounts control access inside DocuFlow. They do not create or change accounts or roles in the external Strapi admin dashboard. DocuFlow continues to use its server-side Strapi API token.
+
+The active Strapi connection remains shared by this server process, as before. Switching from 12th Wonder to TestLifecycle changes the active CMS for all users. Marketing's content type restrictions apply to both the upload selector and Settings, including after a CMS switch.
+
+The default marketing list permits Article, Blog, and CaseStudy on 12th Wonder, and Titan Blogs, Titan Case Studies, and Titan News & Events on TestLifecycle. Content types must exist in the selected CMS; TestLifecycle currently has no Article type. Select a target before uploading a document. An empty content list shows an explanation instead of leaving the disabled upload button unexplained.

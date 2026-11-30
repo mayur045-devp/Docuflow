@@ -8,7 +8,8 @@ vi.mock('../src/lib/server/env.js', () => ({ getEnv: () => env }));
 vi.mock('$app/env', () => environment);
 vi.mock('../src/lib/server/security/auth.js', () => ({
 	SESSION_COOKIE_NAME: 'test-session',
-	verifySessionToken: (token) => (token === 'valid' ? { user: 'operator' } : null)
+	verifySessionToken: (token) =>
+		token === 'valid' ? { user: 'operator', role: 'super_admin' } : null
 }));
 vi.mock('../src/lib/server/schema/resolve.js', () => ({ getContentTypeSchema: vi.fn() }));
 

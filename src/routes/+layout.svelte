@@ -147,9 +147,12 @@
 
 				<!-- Right: Strapi connection + mobile menu button -->
 				<div class="flex shrink-0 items-center gap-2 justify-self-end text-xs">
+					<span class="hidden text-slate-300 xl:inline"
+						>{data?.session?.role === 'super_admin' ? 'Super admin' : 'Marketing'}</span
+					>
 					{#if data?.strapiUrl}
 						<div
-							class="hidden items-center gap-2 rounded-full bg-[image:linear-gradient(to_bottom,#8f7cf9,#6446e6)] px-4 py-2.5 text-[12px] shadow-[0_10px_30px_-12px_rgba(124,92,255,0.9)] ring-1 ring-white/20 sm:flex"
+							class="hidden items-center gap-2 rounded-full bg-[image:linear-gradient(to_bottom,#8f7cf9,#6446e6)] px-4 py-2.5 text-[12px] shadow-[0_10px_30px_-12px_rgba(124,92,255,0.9)] ring-1 ring-white/20 xl:flex"
 							title={`Connected to ${data.strapiUrl}`}
 						>
 							<span class="relative flex h-2 w-2 shrink-0">
@@ -159,14 +162,26 @@
 								<span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-300"></span>
 							</span>
 							<span class="text-violet-100/80">Strapi:</span>
-							<span
-								class="max-w-[90px] truncate font-mono font-medium text-white lg:max-w-[200px] xl:max-w-[260px]"
-							>
+							<span class="max-w-[130px] truncate font-mono font-medium text-white">
 								{data.strapiUrl.replace(/^https?:\/\//, '')}
 							</span>
 						</div>
 					{/if}
 
+					<form method="POST" action="/login?/switchAccount">
+						<button
+							type="submit"
+							name="account"
+							value={data?.session?.role === 'super_admin' ? 'marketing' : 'super_admin'}
+							class="cursor-pointer rounded-full border border-white/20 px-3 py-2 text-xs whitespace-nowrap text-slate-200 transition hover:bg-white/10"
+						>
+							<span class="sm:hidden">Switch account</span><span class="hidden sm:inline"
+								>{data?.session?.role === 'super_admin'
+									? 'Switch to user'
+									: 'Switch to admin'}</span
+							>
+						</button>
+					</form>
 					<!-- Mobile menu button -->
 					<button
 						type="button"
@@ -294,6 +309,16 @@
 							</div>
 						{/if}
 
+						<form method="POST" action="/login?/switchAccount">
+							<button
+								type="submit"
+								name="account"
+								value={data?.session?.role === 'super_admin' ? 'marketing' : 'super_admin'}
+								class="cursor-pointer rounded-full border border-white/20 px-3 py-2 text-xs whitespace-nowrap text-slate-200 transition hover:bg-white/10"
+							>
+								{data?.session?.role === 'super_admin' ? 'Switch to user' : 'Switch to admin'}
+							</button>
+						</form>
 						<form method="POST" action="/login?/logout" class="mt-2 border-t border-white/10 pt-2">
 							<button
 								type="submit"

@@ -1,5 +1,8 @@
 <script>
-	let { form } = $props();
+	import { untrack } from 'svelte';
+	let { form, data } = $props();
+	let selectedAccount = $state(untrack(() => data.selectedAccount));
+	let username = $state(untrack(() => data.accounts[data.selectedAccount]));
 	let loading = $state(false);
 	let showPassword = $state(false);
 </script>
@@ -52,10 +55,45 @@
 			<form method="POST" action="?/login" class="space-y-5" onsubmit={() => (loading = true)}>
 				<div>
 					<label
+						for="account"
+						class="block text-xs font-semibold tracking-wide text-slate-300 uppercase"
+						>Sign in as</label
+					>
+					<select
+						id="account"
+						bind:value={selectedAccount}
+						onchange={() => {
+							username = data.accounts[selectedAccount];
+						}}
+						class="df-input mt-2 px-3.5 py-2.5 text-sm"
+					>
+						<option value="super_admin">Super admin</option>
+						<option value="marketing">User (Marketing)</option>
+					</select>
+				</div>
+				<div>
+					<label
+						for="username"
+						class="block text-xs font-semibold tracking-wide text-slate-300 uppercase"
+						>Username</label
+					>
+					<input
+						id="username"
+						name="username"
+						type="text"
+						bind:value={username}
+						required
+						autocomplete="username"
+						placeholder="Enter username..."
+						class="df-input mt-2 px-3.5 py-2.5 text-sm"
+					/>
+				</div>
+				<div>
+					<label
 						for="password"
 						class="block text-xs font-semibold tracking-wide text-slate-300 uppercase"
 					>
-						Application Password
+						Password
 					</label>
 					<div class="relative mt-2">
 						<input

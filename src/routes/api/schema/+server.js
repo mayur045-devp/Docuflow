@@ -1,16 +1,24 @@
 import crypto from 'node:crypto';
+import {
+	filterContentTypes,
+	requireContentTypeAccess,
+	isSuperAdmin
+} from '$lib/server/security/permissions.js';
+import { normalizeContentType } from '$lib/server/schema/normalize.js';
 import { json } from '@sveltejs/kit';
 import { resolveAvailableSchemas, getContentTypeSchema } from '$lib/server/schema/resolve.js';
-import { registerUploadedSchema } from '$lib/server/schema/loader-upload.js';
+import { registerUploadedSchema, getUploadedSchemaUid } from '$lib/server/schema/loader-upload.js';
 import { getActiveConnection } from '$lib/server/strapi/connection.js';
 
-export async function GET({ url }) {
+export async function GET({ url, locals }) {
 	const forceRefresh = url.searchParams.get('refresh') === 'true';
 	const targetUid = url.searchParams.get('uid');
+	if (targetUid) requireContentTypeAccess(locals.session, targetUid);
 	const active = getActiveConnection();
 
 	try {
 		const resolved = await resolveAvailableSchemas({ forceRefresh });
+		const contentTypes = filterContentTypes(locals.session, resolved.contentTypes);
 
 		let selectedSchema = null;
 		let fingerprint = null;
@@ -28,10 +36,9 @@ export async function GET({ url }) {
 			source: resolved.source,
 			strapiUrl: resolved.normalizedUrl || active.strapiUrl,
 			strapiVersion: resolved.strapiVersion || '5',
-			contentTypesCount:
-				resolved.contentTypesCount || Object.keys(resolved.contentTypes || {}).length,
+			contentTypesCount: Object.keys(contentTypes).length,
 			componentsCount: resolved.componentsCount || 0,
-			contentTypes: resolved.contentTypes,
+			contentTypes,
 			selectedSchema,
 			fingerprint
 		});
@@ -50,7 +57,7 @@ export async function GET({ url }) {
 	}
 }
 
-export async function POST({ request }) {
+export async function POST({ request, locals }) {
 	let body;
 	try {
 		body = await request.json();
@@ -61,7 +68,7 @@ export async function POST({ request }) {
 		);
 	}
 
-	const { schema, components } = body;
+	const { schema, components } = body || {};
 	if (!schema || !schema.attributes) {
 		return json(
 			{ error: { code: 'INVALID_SCHEMA', message: 'Schema must contain attributes definition.' } },
@@ -69,6 +76,27 @@ export async function POST({ request }) {
 		);
 	}
 
+	const uid = getUploadedSchemaUid(schema);
+	requireContentTypeAccess(locals.session, uid);
+	if (!isSuperAdmin(locals.session)) {
+		// An allowed UID must not be used to register an endpoint for another collection.
+		const canonical = await getContentTypeSchema(uid);
+		const candidate = normalizeContentType({ ...schema, uid }, components || {});
+		if (
+			!canonical ||
+			['uid', 'kind', 'singularName', 'pluralName'].some((key) => candidate[key] !== canonical[key])
+		) {
+			return json(
+				{
+					error: {
+						code: 'SCHEMA_TARGET_MISMATCH',
+						message: 'Use a schema matching the allowed content type in the connected CMS.'
+					}
+				},
+				{ status: 403 }
+			);
+		}
+	}
 	const normalized = registerUploadedSchema(schema, components || {});
 	return json({
 		success: true,

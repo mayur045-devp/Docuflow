@@ -30,7 +30,11 @@ import { POST } from '../src/routes/api/jobs/+server.js';
 
 function eventFor(request) {
 	return /** @type {Parameters<typeof POST>[0]} */ (
-		/** @type {unknown} */ ({ request, getClientAddress: () => '127.0.0.1' })
+		/** @type {unknown} */ ({
+			request,
+			getClientAddress: () => '127.0.0.1',
+			locals: { session: { role: 'super_admin' } }
+		})
 	);
 }
 

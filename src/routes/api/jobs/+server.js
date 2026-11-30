@@ -1,4 +1,5 @@
 import { json } from '@sveltejs/kit';
+import { filterJobs, requireContentTypeAccess } from '$lib/server/security/permissions.js';
 import { uploadLimiter } from '$lib/server/security/rate-limit.js';
 import { validateDocx } from '$lib/server/security/docx-guard.js';
 import { parseDocx } from '$lib/server/document/parser.js';
@@ -11,12 +12,12 @@ import {
 } from '$lib/server/jobs/store.js';
 import { getContentTypeSchema } from '$lib/server/schema/resolve.js';
 
-export async function GET() {
-	const jobs = listJobs();
+export async function GET({ locals }) {
+	const jobs = filterJobs(locals.session, listJobs());
 	return json({ jobs });
 }
 
-export async function POST({ request, getClientAddress }) {
+export async function POST({ request, getClientAddress, locals }) {
 	const ip = getClientAddress ? getClientAddress() : '127.0.0.1';
 	const rateCheck = uploadLimiter.check(ip);
 	if (!rateCheck.allowed) {
@@ -73,6 +74,7 @@ export async function POST({ request, getClientAddress }) {
 	}
 
 	// Verify target content type exists
+	requireContentTypeAccess(locals.session, contentTypeUid);
 	const schema = await getContentTypeSchema(contentTypeUid);
 	if (!schema) {
 		return json(
@@ -86,6 +88,7 @@ export async function POST({ request, getClientAddress }) {
 		);
 	}
 
+	requireContentTypeAccess(locals.session, schema.uid);
 	const buffer = Buffer.from(await file.arrayBuffer());
 
 	// 1. Guard check

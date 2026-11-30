@@ -12,6 +12,7 @@ export function redact(val, extraSecrets = []) {
 			process.env.STRAPI_API_TOKEN,
 			process.env.GEMINI_API_KEY,
 			process.env.APP_PASSWORD,
+			process.env.MARKETING_PASSWORD,
 			process.env.SESSION_SECRET,
 			process.env.STRAPI_ADMIN_PASSWORD,
 			...extraSecrets

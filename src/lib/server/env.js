@@ -42,12 +42,34 @@ const envSchema = z
 		AI_MAX_RETRIES: z.coerce.number().int().min(0).max(5).default(2),
 
 		APP_PASSWORD: z.string().min(1, 'APP_PASSWORD is required for security'),
+		SUPER_ADMIN_USERNAME: z.string().trim().min(1).default('superadmin'),
+		MARKETING_USERNAME: z.string().trim().min(1).default('marketing'),
+		MARKETING_PASSWORD: z.string().default(''),
+		MARKETING_CONTENT_TYPE_UIDS: z
+			.string()
+			.default(
+				'api::article.article,api::blog.blog,api::casestudy.casestudy,api::titan-blog.titan-blog,api::titan-case-study.titan-case-study,api::titan-news-and-event.titan-news-and-event'
+			),
 		SESSION_SECRET: z.string().min(32, 'SESSION_SECRET must be at least 32 characters long'),
 		MAX_UPLOAD_MB: z.coerce.number().positive().default(100),
 		DATA_DIR: z.string().default('.data'),
 		JOB_TTL_DAYS: z.coerce.number().positive().default(10)
 	})
 	.superRefine((data, ctx) => {
+		if (data.SUPER_ADMIN_USERNAME === data.MARKETING_USERNAME) {
+			ctx.addIssue({
+				code: z.ZodIssueCode.custom,
+				message: 'Login usernames must be different',
+				path: ['MARKETING_USERNAME']
+			});
+		}
+		if (data.MARKETING_PASSWORD && data.MARKETING_PASSWORD === data.APP_PASSWORD) {
+			ctx.addIssue({
+				code: z.ZodIssueCode.custom,
+				message: 'Marketing must use a different password from the super admin',
+				path: ['MARKETING_PASSWORD']
+			});
+		}
 		if (data.AI_PROVIDER === 'gemini' && !data.GEMINI_API_KEY) {
 			ctx.addIssue({
 				code: z.ZodIssueCode.custom,
