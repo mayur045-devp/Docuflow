@@ -5,6 +5,7 @@ import { verifySessionToken, SESSION_COOKIE_NAME } from '$lib/server/security/au
 import { building } from '$app/env';
 import { startJobCleanup } from '$lib/server/jobs/retention.js';
 import { beginJobActivity } from '$lib/server/jobs/store.js';
+import { previewOrigins } from '$lib/server/smart-publishing/sites.js';
 
 export function init() {
 	if (!building) startJobCleanup();
@@ -18,12 +19,13 @@ export async function handle({ event, resolve }) {
 	// Public routes
 	const isHealthApi = pathname === '/api/health';
 	const isLoginRoute = pathname === '/login';
+	const isSignedWebsitePreview = /^\/api\/smart-publishing\/website-preview\/[a-f0-9-]{36}$/.test(pathname) && event.request.method === 'GET';
 
 	const token = cookies.get(SESSION_COOKIE_NAME);
 	const session = verifySessionToken(token);
 	event.locals.session = session;
 
-	if (!session && !isLoginRoute && !isHealthApi) {
+	if (!session && !isLoginRoute && !isHealthApi && !isSignedWebsitePreview) {
 		if (pathname.startsWith('/api/')) {
 			return json(
 				{
@@ -70,8 +72,9 @@ export async function handle({ event, resolve }) {
 	response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
 	response.headers.set(
 		'Content-Security-Policy',
-		"default-src 'self'; img-src 'self' data: blob: docimg:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self';"
+		`default-src 'self'; img-src 'self' data: blob: docimg: https:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self'; frame-src 'self' ${previewOrigins()};`
 	);
+	if (pathname.startsWith('/api/smart-publishing/')) response.headers.set('Cache-Control', 'private, no-store');
 
 	return response;
 }

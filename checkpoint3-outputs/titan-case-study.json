@@ -1,0 +1,244 @@
+{
+  "caseName": "TestLifecycle Titan Case Study",
+  "sourceKind": "synthetic-fixture",
+  "schemaSource": "test-only-fixture (fixtures/schemas/test-only/content-types/titan-case-study/schema.json) — pre-prod Strapi unreachable",
+  "durationMs": 20,
+  "contentType": {
+    "uid": "api::titan-case-study.titan-case-study",
+    "displayName": "Titan Case Study (Test Fixture)",
+    "website": "TestLifecycle"
+  },
+  "payload": {
+    "title": "High-Voltage Battery Lab Traceability",
+    "slug": "high-voltage-battery-lab-traceability",
+    "description": "European EV battery test house.",
+    "clientOverview": "European EV battery test house.",
+    "businessChallenges": "Manual spreadsheet exports.",
+    "implementation": "Automated chamber telemetry.",
+    "results": "Certification time dropped 42%.",
+    "coverImage": null,
+    "seo": {
+      "metaTitle": "High-Voltage Battery Lab Traceability",
+      "metaDescription": "European EV battery test house.",
+      "keywords": "high-voltage, battery, lab, traceability, client, overview"
+    }
+  },
+  "metadataReport": {
+    "title": {
+      "value": "High-Voltage Battery Lab Traceability",
+      "source": "extracted",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "reason": "Extracted from primary document title block."
+    },
+    "slug": {
+      "value": "high-voltage-battery-lab-traceability",
+      "source": "generated",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "reason": "Generated deterministically from extracted title."
+    },
+    "description": {
+      "value": "European EV battery test house.",
+      "source": "generated",
+      "sourceBlockIds": [
+        "b3"
+      ],
+      "reason": "Generated via extractive sentence ranking from document opening content."
+    },
+    "excerpt": {
+      "value": "European EV battery test house.",
+      "source": "generated",
+      "sourceBlockIds": [
+        "b3"
+      ],
+      "reason": "Generated via extractive sentence ranking from document opening content."
+    },
+    "seoTitle": {
+      "value": "High-Voltage Battery Lab Traceability",
+      "source": "generated",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "reason": "Derived deterministically from extracted title within SEO title limit."
+    },
+    "seoDescription": {
+      "value": "European EV battery test house.",
+      "source": "generated",
+      "sourceBlockIds": [
+        "b3"
+      ],
+      "reason": "Generated via extractive summarization within SEO description limit."
+    },
+    "readingTime": {
+      "value": "1 min read",
+      "minutes": 1,
+      "source": "generated",
+      "sourceBlockIds": [],
+      "reason": "Calculated deterministically at 200 words/minute."
+    },
+    "keywords": {
+      "value": "high-voltage, battery, lab, traceability, client, overview",
+      "terms": [
+        "high-voltage",
+        "battery",
+        "lab",
+        "traceability",
+        "client",
+        "overview"
+      ],
+      "source": "generated",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "reason": "Extracted top TF keywords from title and headings."
+    },
+    "author": {
+      "value": null,
+      "source": "unresolved",
+      "sourceBlockIds": [],
+      "reason": "No author present in document and no default configured."
+    },
+    "date": {
+      "value": null,
+      "source": "unresolved",
+      "sourceBlockIds": [],
+      "reason": "No explicit publish date in document."
+    },
+    "category": {
+      "value": null,
+      "source": "unresolved",
+      "sourceBlockIds": [],
+      "reason": "No category resolved from document or defaults."
+    }
+  },
+  "mediaPlan": {
+    "dryRun": true,
+    "allMediaFieldsInSchema": [
+      "coverImage"
+    ],
+    "coverImagePlan": null,
+    "embeddedImagePlans": [],
+    "ambiguities": [],
+    "hasErrors": false
+  },
+  "fieldMappings": [
+    {
+      "destinationPath": "title",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "value": "High-Voltage Battery Lab Traceability",
+      "mappingMethod": "extracted",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "slug",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "value": "high-voltage-battery-lab-traceability",
+      "mappingMethod": "generated",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "description",
+      "sourceBlockIds": [
+        "b3"
+      ],
+      "value": "European EV battery test house.",
+      "mappingMethod": "generated",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "clientOverview",
+      "sourceBlockIds": [
+        "b2",
+        "b3"
+      ],
+      "value": "European EV battery test house.",
+      "mappingMethod": "extracted",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "businessChallenges",
+      "sourceBlockIds": [
+        "b4",
+        "b5"
+      ],
+      "value": "Manual spreadsheet exports.",
+      "mappingMethod": "extracted",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "implementation",
+      "sourceBlockIds": [
+        "b6",
+        "b7"
+      ],
+      "value": "Automated chamber telemetry.",
+      "mappingMethod": "extracted",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "results",
+      "sourceBlockIds": [
+        "b8",
+        "b9"
+      ],
+      "value": "Certification time dropped 42%.",
+      "mappingMethod": "extracted",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "seo",
+      "sourceBlockIds": [
+        "b1",
+        "b3"
+      ],
+      "value": {
+        "metaTitle": "High-Voltage Battery Lab Traceability",
+        "metaDescription": "European EV battery test house.",
+        "keywords": "high-voltage, battery, lab, traceability, client, overview"
+      },
+      "mappingMethod": "generated",
+      "validationStatus": "valid",
+      "issues": []
+    }
+  ],
+  "unresolvedFields": [
+    {
+      "field": "coverImage",
+      "type": "media",
+      "required": false,
+      "reason": "No media asset mapped to this media field."
+    }
+  ],
+  "coverage": {
+    "totalRecognizedBlocks": 9,
+    "mappedSourceBlocks": 9,
+    "unmappedBlockIds": [],
+    "isComplete": true
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "missingRequiredFields": []
+  },
+  "eligibility": {
+    "recognitionEligible": true,
+    "payloadReady": true,
+    "finalPublicationEligible": true,
+    "blockingReasons": []
+  }
+}

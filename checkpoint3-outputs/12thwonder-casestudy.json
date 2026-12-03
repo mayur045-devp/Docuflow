@@ -1,0 +1,223 @@
+{
+  "caseName": "12thWonder Case Study",
+  "sourceKind": "synthetic-fixture",
+  "schemaSource": "test-only-fixture (fixtures/schemas/test-only/content-types/casestudy/schema.json) — pre-prod Strapi unreachable",
+  "durationMs": 25,
+  "contentType": {
+    "uid": "api::casestudy.casestudy",
+    "displayName": "Case Study (Test Fixture)",
+    "website": "12thWonder"
+  },
+  "payload": {
+    "title": "EV Powertrain Telemetry Modernization",
+    "slug": "ev-powertrain-telemetry-modernization",
+    "summary": null,
+    "clientOverview": "Tier-1 automotive supplier.",
+    "businessChallenges": "Siloed bench logs.",
+    "solution": "Unified ingestion pipeline.",
+    "results": "| Metric | Value |\n| --- | --- |\n| Turnaround | 65% faster |",
+    "coverImage": null,
+    "sections": []
+  },
+  "metadataReport": {
+    "title": {
+      "value": "EV Powertrain Telemetry Modernization",
+      "source": "extracted",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "reason": "Extracted from primary document title block."
+    },
+    "slug": {
+      "value": "ev-powertrain-telemetry-modernization",
+      "source": "generated",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "reason": "Generated deterministically from extracted title."
+    },
+    "description": {
+      "value": null,
+      "source": "unresolved",
+      "sourceBlockIds": [],
+      "reason": "Insufficient body text for extractive summary."
+    },
+    "excerpt": {
+      "value": null,
+      "source": "unresolved",
+      "sourceBlockIds": [],
+      "reason": "Insufficient body text for extractive summary."
+    },
+    "seoTitle": {
+      "value": "EV Powertrain Telemetry Modernization",
+      "source": "generated",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "reason": "Derived deterministically from extracted title within SEO title limit."
+    },
+    "seoDescription": {
+      "value": null,
+      "source": "unresolved",
+      "sourceBlockIds": [],
+      "reason": "Insufficient content for SEO description."
+    },
+    "readingTime": {
+      "value": "1 min read",
+      "minutes": 1,
+      "source": "generated",
+      "sourceBlockIds": [],
+      "reason": "Calculated deterministically at 200 words/minute."
+    },
+    "keywords": {
+      "value": "powertrain, telemetry, modernization, client, overview, business",
+      "terms": [
+        "powertrain",
+        "telemetry",
+        "modernization",
+        "client",
+        "overview",
+        "business"
+      ],
+      "source": "generated",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "reason": "Extracted top TF keywords from title and headings."
+    },
+    "author": {
+      "value": null,
+      "source": "unresolved",
+      "sourceBlockIds": [],
+      "reason": "No author present in document and no default configured."
+    },
+    "date": {
+      "value": null,
+      "source": "unresolved",
+      "sourceBlockIds": [],
+      "reason": "No explicit publish date in document."
+    },
+    "category": {
+      "value": null,
+      "source": "unresolved",
+      "sourceBlockIds": [],
+      "reason": "No category resolved from document or defaults."
+    }
+  },
+  "mediaPlan": {
+    "dryRun": true,
+    "allMediaFieldsInSchema": [
+      "coverImage"
+    ],
+    "coverImagePlan": null,
+    "embeddedImagePlans": [],
+    "ambiguities": [],
+    "hasErrors": false
+  },
+  "fieldMappings": [
+    {
+      "destinationPath": "title",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "value": "EV Powertrain Telemetry Modernization",
+      "mappingMethod": "extracted",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "slug",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "value": "ev-powertrain-telemetry-modernization",
+      "mappingMethod": "generated",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "clientOverview",
+      "sourceBlockIds": [
+        "b2",
+        "b3"
+      ],
+      "value": "Tier-1 automotive supplier.",
+      "mappingMethod": "extracted",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "businessChallenges",
+      "sourceBlockIds": [
+        "b4",
+        "b5"
+      ],
+      "value": "Siloed bench logs.",
+      "mappingMethod": "extracted",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "solution",
+      "sourceBlockIds": [
+        "b6",
+        "b7"
+      ],
+      "value": "Unified ingestion pipeline.",
+      "mappingMethod": "extracted",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "results",
+      "sourceBlockIds": [
+        "b8",
+        "b9"
+      ],
+      "value": "| Metric | Value |\n| --- | --- |\n| Turnaround | 65% faster |",
+      "mappingMethod": "extracted",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "sections",
+      "sourceBlockIds": [],
+      "value": [],
+      "mappingMethod": "component_assembled",
+      "validationStatus": "valid",
+      "issues": []
+    }
+  ],
+  "unresolvedFields": [
+    {
+      "field": "summary",
+      "type": "text",
+      "required": false,
+      "reason": "No description extracted or generated."
+    },
+    {
+      "field": "coverImage",
+      "type": "media",
+      "required": false,
+      "reason": "No media asset mapped to this media field."
+    }
+  ],
+  "coverage": {
+    "totalRecognizedBlocks": 9,
+    "mappedSourceBlocks": 9,
+    "unmappedBlockIds": [],
+    "isComplete": true
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "missingRequiredFields": []
+  },
+  "eligibility": {
+    "recognitionEligible": true,
+    "payloadReady": true,
+    "finalPublicationEligible": true,
+    "blockingReasons": []
+  }
+}

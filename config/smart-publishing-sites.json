@@ -1,0 +1,18 @@
+{
+	"12thWonder": {
+		"pageUrl": "",
+		"previewUrl": "",
+		"sectionPreviewUrl": "",
+		"revalidateUrl": "",
+		"revalidateSecretEnv": "DOCUFLOW_WEBSITE_REFRESH_SECRET",
+		"contentTypes": {}
+	},
+	"TestLifecycle": {
+		"pageUrl": "",
+		"previewUrl": "",
+		"sectionPreviewUrl": "",
+		"revalidateUrl": "",
+		"revalidateSecretEnv": "DOCUFLOW_WEBSITE_REFRESH_SECRET",
+		"contentTypes": {}
+	}
+}

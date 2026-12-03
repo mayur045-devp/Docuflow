@@ -143,6 +143,23 @@
 						</svg>
 						<span>Settings</span>
 					</a>
+					<a
+						href="/smart-publishing"
+						class="flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-all {currentPath.startsWith(
+							'/smart-publishing'
+						)
+							? 'bg-gradient-to-r from-indigo-500/20 to-violet-500/20 text-white shadow-sm ring-1 ring-indigo-500/30'
+							: 'text-slate-400 hover:bg-white/[0.04] hover:text-slate-200'}"
+					>
+						<svg class="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"
+							/>
+						</svg>
+						<span>Smart Publishing</span>
+					</a>
 				</nav>
 
 				<!-- Right: Strapi connection + mobile menu button -->
@@ -295,6 +312,24 @@
 								/>
 							</svg>
 							<span>Settings</span>
+						</a>
+						<a
+							href="/smart-publishing"
+							onclick={() => (mobileMenuOpen = false)}
+							class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all {currentPath.startsWith(
+								'/smart-publishing'
+							)
+								? 'bg-gradient-to-r from-indigo-500/20 to-violet-500/20 text-white ring-1 ring-indigo-500/30'
+								: 'text-slate-400 hover:bg-white/[0.04] hover:text-slate-200'}"
+						>
+							<svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+								<path
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"
+								/>
+							</svg>
+							<span>Smart Publishing</span>
 						</a>
 
 						{#if data?.strapiUrl}

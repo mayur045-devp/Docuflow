@@ -1,0 +1,22 @@
+{
+	"_notice": "TEST FIXTURE SCHEMA ONLY (pre-prod Strapi unreachable). Do not treat as verified production schema.",
+	"kind": "collectionType",
+	"collectionName": "titan_news_and_events",
+	"info": {
+		"singularName": "titan-news-and-event",
+		"pluralName": "titan-news-and-events",
+		"displayName": "Titan News & Events (Test Fixture)"
+	},
+	"attributes": {
+		"title": { "type": "string", "required": true, "maxLength": 200 },
+		"slug": { "type": "uid", "targetField": "title", "required": true },
+		"description": { "type": "text" },
+		"eventDate": { "type": "string" },
+		"venue": { "type": "string" },
+		"location": { "type": "string" },
+		"eventHighlights": { "type": "richtext" },
+		"speakers": { "type": "richtext" },
+		"registrationDetails": { "type": "richtext" },
+		"coverImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] }
+	}
+}

@@ -1,0 +1,23 @@
+{
+	"_notice": "TEST FIXTURE SCHEMA ONLY (pre-prod Strapi unreachable). Do not treat as verified production schema.",
+	"kind": "collectionType",
+	"collectionName": "titan_blogs",
+	"info": {
+		"singularName": "titan-blog",
+		"pluralName": "titan-blogs",
+		"displayName": "Titan Blog (Test Fixture)"
+	},
+	"attributes": {
+		"title": { "type": "string", "required": true, "maxLength": 200 },
+		"description": { "type": "text" },
+		"slug": { "type": "uid", "targetField": "title", "required": true },
+		"content": { "type": "richtext" },
+		"readingTime": { "type": "string" },
+		"coverImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+		"contentNew": { "type": "component", "repeatable": true, "component": "component.content-new" },
+		"faqs": { "type": "component", "repeatable": true, "component": "default.faq-item" },
+		"seo": { "type": "component", "repeatable": false, "component": "component.seo" },
+		"buttonTitle": { "type": "string" },
+		"buttonSubtitle": { "type": "string" }
+	}
+}

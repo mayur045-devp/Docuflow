@@ -1,0 +1,32 @@
+@import "tailwindcss";
+ 
+@theme {
+  /* Outfit becomes the default font (font-sans) */
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-fjalla: "Fjalla One", sans-serif;
+ 
+  --color-brand: #1c9bfa;
+  --color-night: #0d111d;
+ 
+  /* Up-and-down movement for "Scroll to explore" */
+  --animate-float: float 1.6s ease-in-out infinite;
+ 
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(10px);
+    }
+  }
+}
+html {
+  scroll-behavior: smooth;
+}
+ 
+body {
+  background: #000;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+}

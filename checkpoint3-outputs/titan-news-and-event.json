@@ -1,0 +1,235 @@
+{
+  "caseName": "TestLifecycle Titan News & Events",
+  "sourceKind": "synthetic-fixture",
+  "schemaSource": "test-only-fixture (fixtures/schemas/test-only/content-types/titan-news-and-event/schema.json) — pre-prod Strapi unreachable",
+  "durationMs": 22,
+  "contentType": {
+    "uid": "api::titan-news-and-event.titan-news-and-event",
+    "displayName": "Titan News & Events (Test Fixture)",
+    "website": "TestLifecycle"
+  },
+  "payload": {
+    "title": "Annual Battery Testing Summit 2026",
+    "slug": "annual-battery-testing-summit-2026",
+    "description": null,
+    "eventDate": "October 14, 2026",
+    "venue": "Hall B, Innovation Center",
+    "location": "Detroit, Michigan",
+    "eventHighlights": "- Live thermal runaway telemetry demo",
+    "speakers": "Dr. Elena Rostova",
+    "registrationDetails": "Register online prior to September 30.",
+    "coverImage": null
+  },
+  "metadataReport": {
+    "title": {
+      "value": "Annual Battery Testing Summit 2026",
+      "source": "extracted",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "reason": "Extracted from primary document title block."
+    },
+    "slug": {
+      "value": "annual-battery-testing-summit-2026",
+      "source": "generated",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "reason": "Generated deterministically from extracted title."
+    },
+    "description": {
+      "value": null,
+      "source": "unresolved",
+      "sourceBlockIds": [],
+      "reason": "Insufficient body text for extractive summary."
+    },
+    "excerpt": {
+      "value": null,
+      "source": "unresolved",
+      "sourceBlockIds": [],
+      "reason": "Insufficient body text for extractive summary."
+    },
+    "seoTitle": {
+      "value": "Annual Battery Testing Summit 2026",
+      "source": "generated",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "reason": "Derived deterministically from extracted title within SEO title limit."
+    },
+    "seoDescription": {
+      "value": null,
+      "source": "unresolved",
+      "sourceBlockIds": [],
+      "reason": "Insufficient content for SEO description."
+    },
+    "readingTime": {
+      "value": "1 min read",
+      "minutes": 1,
+      "source": "generated",
+      "sourceBlockIds": [],
+      "reason": "Calculated deterministically at 200 words/minute."
+    },
+    "keywords": {
+      "value": "annual, battery, testing, summit, 2026, event",
+      "terms": [
+        "annual",
+        "battery",
+        "testing",
+        "summit",
+        "2026",
+        "event"
+      ],
+      "source": "generated",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "reason": "Extracted top TF keywords from title and headings."
+    },
+    "author": {
+      "value": null,
+      "source": "unresolved",
+      "sourceBlockIds": [],
+      "reason": "No author present in document and no default configured."
+    },
+    "date": {
+      "value": null,
+      "source": "unresolved",
+      "sourceBlockIds": [],
+      "reason": "No explicit publish date in document."
+    },
+    "category": {
+      "value": null,
+      "source": "unresolved",
+      "sourceBlockIds": [],
+      "reason": "No category resolved from document or defaults."
+    }
+  },
+  "mediaPlan": {
+    "dryRun": true,
+    "allMediaFieldsInSchema": [
+      "coverImage"
+    ],
+    "coverImagePlan": null,
+    "embeddedImagePlans": [],
+    "ambiguities": [],
+    "hasErrors": false
+  },
+  "fieldMappings": [
+    {
+      "destinationPath": "title",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "value": "Annual Battery Testing Summit 2026",
+      "mappingMethod": "extracted",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "slug",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "value": "annual-battery-testing-summit-2026",
+      "mappingMethod": "generated",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "eventDate",
+      "sourceBlockIds": [
+        "b2"
+      ],
+      "value": "October 14, 2026",
+      "mappingMethod": "extracted",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "venue",
+      "sourceBlockIds": [
+        "b3"
+      ],
+      "value": "Hall B, Innovation Center",
+      "mappingMethod": "extracted",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "location",
+      "sourceBlockIds": [
+        "b4"
+      ],
+      "value": "Detroit, Michigan",
+      "mappingMethod": "extracted",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "eventHighlights",
+      "sourceBlockIds": [
+        "b5",
+        "b6"
+      ],
+      "value": "- Live thermal runaway telemetry demo",
+      "mappingMethod": "extracted",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "speakers",
+      "sourceBlockIds": [
+        "b7",
+        "b8"
+      ],
+      "value": "Dr. Elena Rostova",
+      "mappingMethod": "extracted",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "registrationDetails",
+      "sourceBlockIds": [
+        "b9",
+        "b10"
+      ],
+      "value": "Register online prior to September 30.",
+      "mappingMethod": "extracted",
+      "validationStatus": "valid",
+      "issues": []
+    }
+  ],
+  "unresolvedFields": [
+    {
+      "field": "description",
+      "type": "text",
+      "required": false,
+      "reason": "No description extracted or generated."
+    },
+    {
+      "field": "coverImage",
+      "type": "media",
+      "required": false,
+      "reason": "No media asset mapped to this media field."
+    }
+  ],
+  "coverage": {
+    "totalRecognizedBlocks": 7,
+    "mappedSourceBlocks": 10,
+    "unmappedBlockIds": [],
+    "isComplete": true
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "missingRequiredFields": []
+  },
+  "eligibility": {
+    "recognitionEligible": true,
+    "payloadReady": true,
+    "finalPublicationEligible": true,
+    "blockingReasons": []
+  }
+}

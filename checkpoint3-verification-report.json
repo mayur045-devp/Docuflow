@@ -1,0 +1,135 @@
+{
+  "verifiedAt": "2026-11-30T13:08:22.413Z",
+  "engineMode": "deterministic-model-free",
+  "aiModelUsed": "none",
+  "dryRunOnly": true,
+  "liveStrapiBlocker": "Pre-production Strapi (https://strapi-preprod.12thwonder.com) is unreachable from this offline environment (fetch failed); verified local cms/ schemas were used for Blog & Article, and clearly-labeled test-only fixture schemas were used for Case Study, Titan Blog, Titan Case Study, and Titan News & Events.",
+  "cases": [
+    {
+      "caseName": "TestLifecycle Titan Blog (Formatted Real Doc)",
+      "outputFile": "checkpoint3-outputs/titan-blog-real-formatted.json",
+      "sourceKind": "real-company-document",
+      "schemaSource": "test-only-fixture (fixtures/schemas/test-only/content-types/titan-blog/schema.json) — pre-prod Strapi unreachable",
+      "durationMs": 273,
+      "payloadFieldsMapped": 10,
+      "unresolvedFieldsCount": 0,
+      "unresolvedRequiredFields": [],
+      "mediaPlanValid": true,
+      "coverageComplete": true,
+      "eligibility": {
+        "recognitionEligible": true,
+        "payloadReady": true,
+        "finalPublicationEligible": true,
+        "blockingReasons": []
+      }
+    },
+    {
+      "caseName": "TestLifecycle Titan Blog (Unformatted Copy)",
+      "outputFile": "checkpoint3-outputs/titan-blog-real-unformatted.json",
+      "sourceKind": "real-company-document-unformatted-copy",
+      "schemaSource": "test-only-fixture (fixtures/schemas/test-only/content-types/titan-blog/schema.json) — pre-prod Strapi unreachable",
+      "durationMs": 85,
+      "payloadFieldsMapped": 10,
+      "unresolvedFieldsCount": 0,
+      "unresolvedRequiredFields": [],
+      "mediaPlanValid": true,
+      "coverageComplete": true,
+      "eligibility": {
+        "recognitionEligible": true,
+        "payloadReady": true,
+        "finalPublicationEligible": true,
+        "blockingReasons": []
+      }
+    },
+    {
+      "caseName": "12thWonder Blog (Local CMS Schema)",
+      "outputFile": "checkpoint3-outputs/12thwonder-blog.json",
+      "sourceKind": "real-company-document-cross-schema",
+      "schemaSource": "verified-local-cms (cms/src/api/blog/content-types/blog/schema.json)",
+      "durationMs": 76,
+      "payloadFieldsMapped": 9,
+      "unresolvedFieldsCount": 4,
+      "unresolvedRequiredFields": [],
+      "mediaPlanValid": true,
+      "coverageComplete": true,
+      "eligibility": {
+        "recognitionEligible": true,
+        "payloadReady": true,
+        "finalPublicationEligible": true,
+        "blockingReasons": []
+      }
+    },
+    {
+      "caseName": "12thWonder Article (Local CMS Schema)",
+      "outputFile": "checkpoint3-outputs/12thwonder-article.json",
+      "sourceKind": "synthetic-fixture",
+      "schemaSource": "verified-local-cms (cms/src/api/article/content-types/article/schema.json)",
+      "durationMs": 25,
+      "payloadFieldsMapped": 6,
+      "unresolvedFieldsCount": 1,
+      "unresolvedRequiredFields": [],
+      "mediaPlanValid": null,
+      "coverageComplete": true,
+      "eligibility": {
+        "recognitionEligible": true,
+        "payloadReady": true,
+        "finalPublicationEligible": true,
+        "blockingReasons": []
+      }
+    },
+    {
+      "caseName": "12thWonder Case Study",
+      "outputFile": "checkpoint3-outputs/12thwonder-casestudy.json",
+      "sourceKind": "synthetic-fixture",
+      "schemaSource": "test-only-fixture (fixtures/schemas/test-only/content-types/casestudy/schema.json) — pre-prod Strapi unreachable",
+      "durationMs": 25,
+      "payloadFieldsMapped": 6,
+      "unresolvedFieldsCount": 2,
+      "unresolvedRequiredFields": [],
+      "mediaPlanValid": null,
+      "coverageComplete": true,
+      "eligibility": {
+        "recognitionEligible": true,
+        "payloadReady": true,
+        "finalPublicationEligible": true,
+        "blockingReasons": []
+      }
+    },
+    {
+      "caseName": "TestLifecycle Titan Case Study",
+      "outputFile": "checkpoint3-outputs/titan-case-study.json",
+      "sourceKind": "synthetic-fixture",
+      "schemaSource": "test-only-fixture (fixtures/schemas/test-only/content-types/titan-case-study/schema.json) — pre-prod Strapi unreachable",
+      "durationMs": 20,
+      "payloadFieldsMapped": 8,
+      "unresolvedFieldsCount": 1,
+      "unresolvedRequiredFields": [],
+      "mediaPlanValid": null,
+      "coverageComplete": true,
+      "eligibility": {
+        "recognitionEligible": true,
+        "payloadReady": true,
+        "finalPublicationEligible": true,
+        "blockingReasons": []
+      }
+    },
+    {
+      "caseName": "TestLifecycle Titan News & Events",
+      "outputFile": "checkpoint3-outputs/titan-news-and-event.json",
+      "sourceKind": "synthetic-fixture",
+      "schemaSource": "test-only-fixture (fixtures/schemas/test-only/content-types/titan-news-and-event/schema.json) — pre-prod Strapi unreachable",
+      "durationMs": 22,
+      "payloadFieldsMapped": 8,
+      "unresolvedFieldsCount": 2,
+      "unresolvedRequiredFields": [],
+      "mediaPlanValid": null,
+      "coverageComplete": true,
+      "eligibility": {
+        "recognitionEligible": true,
+        "payloadReady": true,
+        "finalPublicationEligible": true,
+        "blockingReasons": []
+      }
+    }
+  ]
+}

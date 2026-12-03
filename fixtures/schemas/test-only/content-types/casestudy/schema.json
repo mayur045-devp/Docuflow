@@ -1,0 +1,21 @@
+{
+	"_notice": "TEST FIXTURE SCHEMA ONLY (pre-prod Strapi unreachable). Do not treat as verified production schema.",
+	"kind": "collectionType",
+	"collectionName": "casestudies",
+	"info": {
+		"singularName": "casestudy",
+		"pluralName": "casestudies",
+		"displayName": "Case Study (Test Fixture)"
+	},
+	"attributes": {
+		"title": { "type": "string", "required": true, "maxLength": 200 },
+		"slug": { "type": "uid", "targetField": "title", "required": true },
+		"summary": { "type": "text" },
+		"clientOverview": { "type": "richtext" },
+		"businessChallenges": { "type": "richtext" },
+		"solution": { "type": "richtext" },
+		"results": { "type": "richtext" },
+		"coverImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+		"sections": { "type": "dynamiczone", "components": ["default.cta-banner"] }
+	}
+}

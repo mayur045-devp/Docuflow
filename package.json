@@ -5,6 +5,8 @@
 	"type": "module",
 	"scripts": {
 		"dev": "vite dev",
+		"dev:publishing": "node scripts/dev-publishing.mjs",
+		"build:titan": "npm --prefix integrations/titan-website run build",
 		"build": "vite build",
 		"start": "node scripts/start.js",
 		"preview": "vite preview",

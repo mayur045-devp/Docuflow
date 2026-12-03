@@ -1,0 +1,215 @@
+{
+  "caseName": "12thWonder Article (Local CMS Schema)",
+  "sourceKind": "synthetic-fixture",
+  "schemaSource": "verified-local-cms (cms/src/api/article/content-types/article/schema.json)",
+  "durationMs": 25,
+  "contentType": {
+    "uid": "api::article.article",
+    "displayName": "Article",
+    "website": "12thWonder"
+  },
+  "payload": {
+    "title": "Deterministic Pipelines for Regulated Labs",
+    "slug": "deterministic-pipelines-for-regulated-labs",
+    "summary": "Regulated laboratories require repeatable document ingestion. Every critical claim must map back to an immutable source block.",
+    "body": "Regulated laboratories require repeatable document ingestion.\n\n## Why Auditability Matters\n\nEvery critical claim must map back to an immutable source block.",
+    "status": "draft",
+    "authorName": "Marcus Vance",
+    "featuredImage": null
+  },
+  "metadataReport": {
+    "title": {
+      "value": "Deterministic Pipelines for Regulated Labs",
+      "source": "extracted",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "reason": "Extracted from primary document title block."
+    },
+    "slug": {
+      "value": "deterministic-pipelines-for-regulated-labs",
+      "source": "generated",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "reason": "Generated deterministically from extracted title."
+    },
+    "description": {
+      "value": "Regulated laboratories require repeatable document ingestion. Every critical claim must map back to an immutable source block.",
+      "source": "generated",
+      "sourceBlockIds": [
+        "b3",
+        "b5"
+      ],
+      "reason": "Generated via extractive sentence ranking from document opening content."
+    },
+    "excerpt": {
+      "value": "Regulated laboratories require repeatable document ingestion. Every critical claim must map back to an immutable source block.",
+      "source": "generated",
+      "sourceBlockIds": [
+        "b3",
+        "b5"
+      ],
+      "reason": "Generated via extractive sentence ranking from document opening content."
+    },
+    "seoTitle": {
+      "value": "Deterministic Pipelines for Regulated Labs",
+      "source": "generated",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "reason": "Derived deterministically from extracted title within SEO title limit."
+    },
+    "seoDescription": {
+      "value": "Regulated laboratories require repeatable document ingestion. Every critical claim must map back to an immutable source block.",
+      "source": "generated",
+      "sourceBlockIds": [
+        "b3",
+        "b5"
+      ],
+      "reason": "Generated via extractive summarization within SEO description limit."
+    },
+    "readingTime": {
+      "value": "1 min read",
+      "minutes": 1,
+      "source": "generated",
+      "sourceBlockIds": [],
+      "reason": "Calculated deterministically at 200 words/minute."
+    },
+    "keywords": {
+      "value": "regulated, deterministic, pipelines, labs, auditability, matters",
+      "terms": [
+        "regulated",
+        "deterministic",
+        "pipelines",
+        "labs",
+        "auditability",
+        "matters"
+      ],
+      "source": "generated",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "reason": "Extracted top TF keywords from title and headings."
+    },
+    "author": {
+      "value": "Marcus Vance",
+      "source": "extracted",
+      "sourceBlockIds": [
+        "b2"
+      ],
+      "reason": "Extracted from document author line."
+    },
+    "date": {
+      "value": null,
+      "source": "unresolved",
+      "sourceBlockIds": [],
+      "reason": "No explicit publish date in document."
+    },
+    "category": {
+      "value": null,
+      "source": "unresolved",
+      "sourceBlockIds": [],
+      "reason": "No category resolved from document or defaults."
+    }
+  },
+  "mediaPlan": {
+    "dryRun": true,
+    "allMediaFieldsInSchema": [
+      "featuredImage"
+    ],
+    "coverImagePlan": null,
+    "embeddedImagePlans": [],
+    "ambiguities": [],
+    "hasErrors": false
+  },
+  "fieldMappings": [
+    {
+      "destinationPath": "title",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "value": "Deterministic Pipelines for Regulated Labs",
+      "mappingMethod": "extracted",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "slug",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "value": "deterministic-pipelines-for-regulated-labs",
+      "mappingMethod": "generated",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "summary",
+      "sourceBlockIds": [
+        "b3",
+        "b5"
+      ],
+      "value": "Regulated laboratories require repeatable document ingestion. Every critical claim must map back to an immutable source block.",
+      "mappingMethod": "generated",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "body",
+      "sourceBlockIds": [
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "value": "Regulated laboratories require repeatable document ingestion.\n\n## Why Auditability Matters\n\nEvery critical claim must map back to an immutable source block.",
+      "mappingMethod": "extracted",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "status",
+      "sourceBlockIds": [],
+      "value": "draft",
+      "mappingMethod": "default",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "authorName",
+      "sourceBlockIds": [
+        "b2"
+      ],
+      "value": "Marcus Vance",
+      "mappingMethod": "extracted",
+      "validationStatus": "valid",
+      "issues": []
+    }
+  ],
+  "unresolvedFields": [
+    {
+      "field": "featuredImage",
+      "type": "media",
+      "required": false,
+      "reason": "No media asset mapped to this media field."
+    }
+  ],
+  "coverage": {
+    "totalRecognizedBlocks": 4,
+    "mappedSourceBlocks": 5,
+    "unmappedBlockIds": [],
+    "isComplete": true
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "missingRequiredFields": []
+  },
+  "eligibility": {
+    "recognitionEligible": true,
+    "payloadReady": true,
+    "finalPublicationEligible": true,
+    "blockingReasons": []
+  }
+}

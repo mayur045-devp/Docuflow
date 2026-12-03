@@ -1,0 +1,628 @@
+{
+  "caseName": "12thWonder Blog (Local CMS Schema)",
+  "sourceKind": "real-company-document-cross-schema",
+  "schemaSource": "verified-local-cms (cms/src/api/blog/content-types/blog/schema.json)",
+  "durationMs": 76,
+  "contentType": {
+    "uid": "api::blog.blog",
+    "displayName": "Blog",
+    "website": "12thWonder"
+  },
+  "payload": {
+    "title": "Tire Testing Lab Data Management",
+    "description": "Every one of those figures lands on a tire testing lab as a request for data. Tire testing lab data management works when one record can answer all 4.",
+    "slug": "tire-testing-lab-data-management",
+    "content": [
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Few vehicle components face as many separate tests and rules as the tire, and the pressure keeps rising:"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "format": "unordered",
+        "children": [
+          {
+            "type": "list-item",
+            "children": [
+              {
+                "type": "text",
+                "text": "450,000 tonnes",
+                "bold": true
+              },
+              {
+                "type": "text",
+                "text": " of tire wear particles are shed across the EU every year, making tires the second largest source of microplastic pollution in the bloc, according to "
+              },
+              {
+                "type": "link",
+                "url": "https://www.pew.org/en/about/news-room/press-releases-and-statements/2024/03/14/pew-applauds-eus-first-of-its-kind-legislation-to-tackle-microplastics-emissions-from-tyres",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Pew's analysis of the Euro 7 regulation"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "list-item",
+            "children": [
+              {
+                "type": "text",
+                "text": "1 July 2028",
+                "bold": true
+              },
+              {
+                "type": "text",
+                "text": " is when Euro 7 tire abrasion limits become a type approval requirement for new passenger car tires"
+              }
+            ]
+          },
+          {
+            "type": "list-item",
+            "children": [
+              {
+                "type": "text",
+                "text": "About 33,000",
+                "bold": true
+              },
+              {
+                "type": "text",
+                "text": " tire related passenger vehicle crashes happen in the US each year, causing roughly 19,000 injuries, according to a US National Transportation Safety Board safety report"
+              }
+            ]
+          },
+          {
+            "type": "list-item",
+            "children": [
+              {
+                "type": "text",
+                "text": "82 tire recalls",
+                "bold": true
+              },
+              {
+                "type": "text",
+                "text": " covering more than 1.1 million units were filed with NHTSA in 2025 alone"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Every one of those figures lands on a tire testing lab as a request for data. Rolling resistance for the label. Wet grip against a reference tire. Abrasion over thousands of kilometers. Endurance and high speed for FMVSS 139. Force and moment curves for a vehicle maker's simulation team."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Tire labs measure all of this well. The hard part is that 4 very different people need the same results, each asking a different question. Tire testing lab data management works when one record can answer all 4."
+          }
+        ]
+      }
+    ],
+    "date": null,
+    "seo": {
+      "metaTitle": "Tire Testing Lab Data Management",
+      "metaDescription": "Every one of those figures lands on a tire testing lab as a request for data. Tire testing lab data management works when one record can answer all 4.",
+      "keywords": "tire, wants, lab, vehicle, one, testing"
+    },
+    "coverImage": null,
+    "AuthorData": null,
+    "contentNew": [
+      {
+        "title": "The compound engineer wants the failure story",
+        "content": "A compound engineer reads tire test data looking for causes. When an endurance test fails at step 6 on the drum, a pass or fail flag tells them almost nothing. They need the inspection notes from every interval, the photographs of the shoulder blister at step 4, the drum temperature trace and the build details of that exact tire.\n\nTelemetry fills in what happened between inspections. A modern endurance drum logs load, speed and inflation pressure continuously, and many labs add infrared sensors on the shoulder and tread or in-tire sensors that record temperature and acceleration. A slow pressure loss or a shoulder temperature climbing 15°C in the hour before failure often explains a blister better than any photograph. Telemetry only helps when it stays linked to the tire, the step and the inspection notes from the same run.\n\nThat evidence is usually the first thing lost. Endurance and high speed tests under FMVSS 139 or UN R30 run for hours, and technicians record observations on paper sheets beside the drum. The sheet gets scanned weeks later, or never. The CSV from the drum controller ends up in a different folder with a different naming convention, and the telemetry file lands somewhere else again.\n\nAutomating the durability workflow closes most of those gaps:\n\n- **Step sequencing.** The drum controller runs the load and speed steps defined in FMVSS 139 or UN R30 directly from the test method, which removes manual setpoint entry between steps.\n- **Automatic stop limits.** Thresholds on pressure loss, shoulder temperature and vibration stop the drum before a failure destroys the evidence.\n- **Inspection prompts.** The system prompts the technician at each scheduled interval with a digital checklist, so no inspection gets skipped on a long night run.\n- **Photo capture at the drum.** Photographs attach to the test record the moment they are taken, tagged with the step and the time.\n- **Automatic file collection.** Drum controller logs and telemetry files move into the test record as they are written, under the same tire and test ID.\n\nSix months later the same engineer wants to know whether bead area failures cluster around one compound family. Pulling that answer from paper sheets and scattered CSV files costs someone a full week. With observations, telemetry and step data held together, the same question becomes a search.\n\nLabs that log observations straight into the test record at the drum give compound engineers a searchable failure history. An [electronic lab notebook](https://testlifecycle.com/solutions/electronic-lab-notebooks) tied to each test turns 3 years of endurance work into evidence a development team can mine.",
+        "image": []
+      },
+      {
+        "title": "The vehicle dynamics engineer wants the conditions behind the curve",
+        "content": "Force and moment testing produces the richest data in a tire programme. A flat belt machine sweeps slip angle, slip ratio, camber, vertical load and inflation pressure, often at several speeds. Engineers fit the results to a Pacejka Magic Formula or a similar tire model, and vehicle makers drop those models into ride and handling simulations.\n\nThe vehicle dynamics engineer trusts the model only as far as they trust the conditions behind it. Inflation pressure, tread state, belt surface and speed all shape the curve, and a model fitted at 2.2 bar behaves differently from one fitted at 2.5 bar. Those details often live in a file header or, worse, in the filename. Once the fitted parameter file travels to the customer, the link back to the raw measurement breaks.\n\nElectric vehicles make this harder. Heavier vehicles and instant torque push tire makers to test wider load ranges and more compounds per programme, and vehicle makers now ask for richer force and moment datasets to tune their models. More sweeps per tire means more files per programme and more ways for a model to lose its source.\n\nTwo habits keep that link intact. Test conditions belong in structured metadata stored with the file. The fitted model, the raw sweep data and the original test request belong in one linked record so anyone can walk back from model to measurement. Exchange formats like TYDEX were designed so tire data carries its conditions with it, and labs standardising broader channel data on ASAM ODS can hold tire results in the same structure as everything else they test.",
+        "image": []
+      },
+      {
+        "title": "The homologation manager wants one number that matches everywhere",
+        "content": "Labelling and type approval pull from almost every test in the programme. An EU tyre label needs rolling resistance to ISO 28580, wet grip measured against a Standard Reference Test Tire and pass-by noise, plus snow and ice grip where claimed. Regulation (EU) 2020/740 also requires tire data to be registered in the EPREL product database. The number in the lab report, the number on the label and the number in EPREL must match.\n\nMost labs still assemble that submission by copying values from 4 or 5 systems into a report template. Every copy is a chance for a transcription error that surfaces during a market surveillance check.\n\nThe cost of hand-built reports shows up outside tire testing too. An independent [battery and HV lab](https://testlifecycle.com/casestudy-post/digital-transformation-battery-test-management) running 3 UK sites had engineers spending days pulling thermal data, CAN logs and observations from disconnected systems into reports. Once observations lived inside the test record and reports were generated from it, reporting effort fell by about 45%. A tire homologation package draws on even more data streams, so the saving compounds.\n\nEuro 7 adds another stream from 2028. Tire abrasion testing measures mass loss over long distances against reference tires, and those results will need the same traceability as wet grip.",
+        "image": []
+      },
+      {
+        "title": "The lab manager wants to know which machine, which reference and when",
+        "content": "The lab manager asks the operational questions: which uniformity machine, F&M rig or drum ran the test, whether it was in calibration that day and which SRTT or control tire served as the reference, including how many runs that reference had already completed.\n\nReference tires matter more than most outsiders realise. Wet grip results are expressed relative to the SRTT, so a worn or aged reference shifts every candidate result tested against it. A wet grip test without a logged reference serial cannot be reproduced.\n\nProving grounds that track assets on paper struggle with this more than anyone. An independent proving ground that later moved to TITAN began with asset tracking on paper and bookings that never talked to billing. Connecting [proving ground assets and track bookings](https://testlifecycle.com/platform/proving-ground) in one live system is what makes a reference tire traceable from storage rack to wet braking surface. The same logic applies indoors, where each machine's [calibration state](https://testlifecycle.com/solutions/equipment-management) should sit on the test record automatically.",
+        "image": []
+      },
+      {
+        "title": "One record that answers all 4",
+        "content": "Put the 4 questions side by side and the data model writes itself.\n\n| Who is asking | What they need on the record |\n| --- | --- |\n| Compound engineer | Tire build details, inspection notes and photographs captured at the time |\n| Vehicle dynamics engineer | Test conditions as metadata, raw sweep data and the fitted model linked together |\n| Homologation manager | Standard and revision, final values and a report generated from the source data |\n| Lab manager | Machine, calibration state, reference tire serial and run history |\n\nMost tire labs run equipment from several manufacturers. A force and moment machine from MTS, a drum from ZF and test systems from Leonardo each write their own file formats to their own controller PCs. TITAN brings that raw data into one database. A [test data management](https://testlifecycle.com/solutions/test-data-management) layer collects files from every connected rig as they are written and tags each one with the tire, the test request and the test conditions. Raw files of any format or size stay attached to the request that produced them, and ASAM ODS support lets labs hold tire channels in the same structure as the rest of their test data. Engineers search by tire, compound, condition or result and compare runs from different machines side by side.",
+        "image": []
+      },
+      {
+        "title": "The record outlasts the tire",
+        "content": "A test tire ends its life in a skip behind the lab. Its data has to survive for years after that, through label audits, market surveillance checks, recall investigations and the next vehicle maker asking for force and moment data on a compound developed 3 programmes ago.\n\nThe labs that win repeat work are the ones that can answer the compound engineer, the dynamics engineer, the homologation manager and their own operations team from the same record in minutes. Start with the test that causes the most rework today, usually wet grip or endurance, and move it onto structured records first. Once one test type runs that way, every other test follows the same template, and the lab stops searching for its own results.",
+        "image": []
+      },
+      {
+        "title": "Frequently asked questions",
+        "content": "### **What tests are included in tire testing?**\n\nTire testing typically covers uniformity, force and moment, rolling resistance, wet grip, pass-by noise, endurance, high speed and wear or abrasion. Regulatory tests follow FMVSS 139 in the US, UN R30, R54 and R117 in UN markets and the EU tyre label regulation for consumer labelling.\n\n### **What is a Standard Reference Test Tire?**\n\nA Standard Reference Test Tire, or SRTT, is a tightly specified tire used as a benchmark in wet grip and other comparative tests. Candidate results are expressed relative to the SRTT so they can be compared across days, tracks and labs.\n\n### **When do Euro 7 tire abrasion limits apply?**\n\nEuro 7 tire abrasion limits apply to new C1 passenger car tire types from 1 July 2028. Light commercial and heavy commercial tires follow in 2030 and 2032."
+      }
+    ],
+    "button": null,
+    "buttonTitle": "Ready to Make Every Tire Result Traceable?",
+    "buttonSubtitle": "Bring tire test requests, machine data, reference tires and inspection evidence together with TITAN.",
+    "Time": "9 min read",
+    "categoryname": null
+  },
+  "metadataReport": {
+    "title": {
+      "value": "Tire Testing Lab Data Management",
+      "source": "extracted",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "reason": "Extracted from primary document title block."
+    },
+    "slug": {
+      "value": "tire-testing-lab-data-management",
+      "source": "generated",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "reason": "Generated deterministically from extracted title."
+    },
+    "description": {
+      "value": "Every one of those figures lands on a tire testing lab as a request for data. Tire testing lab data management works when one record can answer all 4.",
+      "source": "generated",
+      "sourceBlockIds": [
+        "b4",
+        "b5"
+      ],
+      "reason": "Generated via extractive sentence ranking from document opening content."
+    },
+    "excerpt": {
+      "value": "Every one of those figures lands on a tire testing lab as a request for data. Tire testing lab data management works when one record can answer all 4.",
+      "source": "generated",
+      "sourceBlockIds": [
+        "b4",
+        "b5"
+      ],
+      "reason": "Generated via extractive sentence ranking from document opening content."
+    },
+    "seoTitle": {
+      "value": "Tire Testing Lab Data Management",
+      "source": "generated",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "reason": "Derived deterministically from extracted title within SEO title limit."
+    },
+    "seoDescription": {
+      "value": "Every one of those figures lands on a tire testing lab as a request for data. Tire testing lab data management works when one record can answer all 4.",
+      "source": "generated",
+      "sourceBlockIds": [
+        "b4",
+        "b5"
+      ],
+      "reason": "Generated via extractive summarization within SEO description limit."
+    },
+    "readingTime": {
+      "value": "9 min read",
+      "minutes": 9,
+      "source": "generated",
+      "sourceBlockIds": [],
+      "reason": "Calculated deterministically at 200 words/minute."
+    },
+    "keywords": {
+      "value": "tire, wants, lab, vehicle, one, testing",
+      "terms": [
+        "tire",
+        "wants",
+        "lab",
+        "vehicle",
+        "one",
+        "testing"
+      ],
+      "source": "generated",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "reason": "Extracted top TF keywords from title and headings."
+    },
+    "author": {
+      "value": null,
+      "source": "unresolved",
+      "sourceBlockIds": [],
+      "reason": "No author present in document and no default configured."
+    },
+    "date": {
+      "value": null,
+      "source": "unresolved",
+      "sourceBlockIds": [],
+      "reason": "No explicit publish date in document."
+    },
+    "category": {
+      "value": null,
+      "source": "unresolved",
+      "sourceBlockIds": [],
+      "reason": "No category resolved from document or defaults."
+    }
+  },
+  "mediaPlan": {
+    "dryRun": true,
+    "allMediaFieldsInSchema": [
+      "coverImage"
+    ],
+    "coverImagePlan": {
+      "dryRun": true,
+      "destinationField": "coverImage",
+      "multiple": false,
+      "valid": true,
+      "errors": [],
+      "asset": {
+        "filename": "The Missing Link in Tire Testing.Data Traceability..jpg",
+        "format": "jpeg",
+        "mimeType": "image/jpeg",
+        "bytes": 128207,
+        "width": 1024,
+        "height": 576,
+        "sha256": "839eebc65b2264e8aa3b421b077145253776d245bb92c72db972b5fb22d3b44e"
+      },
+      "suggestedAltText": "Tire Testing Lab Data Management cover image",
+      "uploadedMediaId": null
+    },
+    "embeddedImagePlans": [],
+    "ambiguities": [],
+    "hasErrors": false
+  },
+  "fieldMappings": [
+    {
+      "destinationPath": "title",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "value": "Tire Testing Lab Data Management",
+      "mappingMethod": "extracted",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "description",
+      "sourceBlockIds": [
+        "b4",
+        "b5"
+      ],
+      "value": "Every one of those figures lands on a tire testing lab as a request for data. Tire testing lab data management works when one record can answer all 4.",
+      "mappingMethod": "generated",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "slug",
+      "sourceBlockIds": [
+        "b1"
+      ],
+      "value": "tire-testing-lab-data-management",
+      "mappingMethod": "generated",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "content",
+      "sourceBlockIds": [
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "value": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Few vehicle components face as many separate tests and rules as the tire, and the pressure keeps rising:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "450,000 tonnes",
+                  "bold": true
+                },
+                {
+                  "type": "text",
+                  "text": " of tire wear particles are shed across the EU every year, making tires the second largest source of microplastic pollution in the bloc, according to "
+                },
+                {
+                  "type": "link",
+                  "url": "https://www.pew.org/en/about/news-room/press-releases-and-statements/2024/03/14/pew-applauds-eus-first-of-its-kind-legislation-to-tackle-microplastics-emissions-from-tyres",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Pew's analysis of the Euro 7 regulation"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "1 July 2028",
+                  "bold": true
+                },
+                {
+                  "type": "text",
+                  "text": " is when Euro 7 tire abrasion limits become a type approval requirement for new passenger car tires"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "About 33,000",
+                  "bold": true
+                },
+                {
+                  "type": "text",
+                  "text": " tire related passenger vehicle crashes happen in the US each year, causing roughly 19,000 injuries, according to a US National Transportation Safety Board safety report"
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "82 tire recalls",
+                  "bold": true
+                },
+                {
+                  "type": "text",
+                  "text": " covering more than 1.1 million units were filed with NHTSA in 2025 alone"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Every one of those figures lands on a tire testing lab as a request for data. Rolling resistance for the label. Wet grip against a reference tire. Abrasion over thousands of kilometers. Endurance and high speed for FMVSS 139. Force and moment curves for a vehicle maker's simulation team."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Tire labs measure all of this well. The hard part is that 4 very different people need the same results, each asking a different question. Tire testing lab data management works when one record can answer all 4."
+            }
+          ]
+        }
+      ],
+      "mappingMethod": "extracted",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "seo",
+      "sourceBlockIds": [
+        "b1",
+        "b4",
+        "b5"
+      ],
+      "value": {
+        "metaTitle": "Tire Testing Lab Data Management",
+        "metaDescription": "Every one of those figures lands on a tire testing lab as a request for data. Tire testing lab data management works when one record can answer all 4.",
+        "keywords": "tire, wants, lab, vehicle, one, testing"
+      },
+      "mappingMethod": "generated",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "coverImage",
+      "sourceBlockIds": [],
+      "value": {
+        "dryRunPlan": {
+          "dryRun": true,
+          "destinationField": "coverImage",
+          "multiple": false,
+          "valid": true,
+          "errors": [],
+          "asset": {
+            "filename": "The Missing Link in Tire Testing.Data Traceability..jpg",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "bytes": 128207,
+            "width": 1024,
+            "height": 576,
+            "sha256": "839eebc65b2264e8aa3b421b077145253776d245bb92c72db972b5fb22d3b44e"
+          },
+          "suggestedAltText": "Tire Testing Lab Data Management cover image",
+          "uploadedMediaId": null
+        }
+      },
+      "mappingMethod": "dry_run_media",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "contentNew",
+      "sourceBlockIds": [
+        "b6",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14",
+        "b15",
+        "b16",
+        "b17",
+        "b18",
+        "b19",
+        "b20",
+        "b21",
+        "b22",
+        "b23",
+        "b24",
+        "b25",
+        "b26",
+        "b27",
+        "b28-h1",
+        "b28-c2",
+        "b29",
+        "b30",
+        "b31",
+        "b32",
+        "b33",
+        "b34",
+        "b35-h3",
+        "b35-c4",
+        "b36-h5",
+        "b36-c6",
+        "b37-h7",
+        "b37-c8"
+      ],
+      "value": [
+        {
+          "title": "The compound engineer wants the failure story",
+          "content": "A compound engineer reads tire test data looking for causes. When an endurance test fails at step 6 on the drum, a pass or fail flag tells them almost nothing. They need the inspection notes from every interval, the photographs of the shoulder blister at step 4, the drum temperature trace and the build details of that exact tire.\n\nTelemetry fills in what happened between inspections. A modern endurance drum logs load, speed and inflation pressure continuously, and many labs add infrared sensors on the shoulder and tread or in-tire sensors that record temperature and acceleration. A slow pressure loss or a shoulder temperature climbing 15°C in the hour before failure often explains a blister better than any photograph. Telemetry only helps when it stays linked to the tire, the step and the inspection notes from the same run.\n\nThat evidence is usually the first thing lost. Endurance and high speed tests under FMVSS 139 or UN R30 run for hours, and technicians record observations on paper sheets beside the drum. The sheet gets scanned weeks later, or never. The CSV from the drum controller ends up in a different folder with a different naming convention, and the telemetry file lands somewhere else again.\n\nAutomating the durability workflow closes most of those gaps:\n\n- **Step sequencing.** The drum controller runs the load and speed steps defined in FMVSS 139 or UN R30 directly from the test method, which removes manual setpoint entry between steps.\n- **Automatic stop limits.** Thresholds on pressure loss, shoulder temperature and vibration stop the drum before a failure destroys the evidence.\n- **Inspection prompts.** The system prompts the technician at each scheduled interval with a digital checklist, so no inspection gets skipped on a long night run.\n- **Photo capture at the drum.** Photographs attach to the test record the moment they are taken, tagged with the step and the time.\n- **Automatic file collection.** Drum controller logs and telemetry files move into the test record as they are written, under the same tire and test ID.\n\nSix months later the same engineer wants to know whether bead area failures cluster around one compound family. Pulling that answer from paper sheets and scattered CSV files costs someone a full week. With observations, telemetry and step data held together, the same question becomes a search.\n\nLabs that log observations straight into the test record at the drum give compound engineers a searchable failure history. An [electronic lab notebook](https://testlifecycle.com/solutions/electronic-lab-notebooks) tied to each test turns 3 years of endurance work into evidence a development team can mine.",
+          "image": []
+        },
+        {
+          "title": "The vehicle dynamics engineer wants the conditions behind the curve",
+          "content": "Force and moment testing produces the richest data in a tire programme. A flat belt machine sweeps slip angle, slip ratio, camber, vertical load and inflation pressure, often at several speeds. Engineers fit the results to a Pacejka Magic Formula or a similar tire model, and vehicle makers drop those models into ride and handling simulations.\n\nThe vehicle dynamics engineer trusts the model only as far as they trust the conditions behind it. Inflation pressure, tread state, belt surface and speed all shape the curve, and a model fitted at 2.2 bar behaves differently from one fitted at 2.5 bar. Those details often live in a file header or, worse, in the filename. Once the fitted parameter file travels to the customer, the link back to the raw measurement breaks.\n\nElectric vehicles make this harder. Heavier vehicles and instant torque push tire makers to test wider load ranges and more compounds per programme, and vehicle makers now ask for richer force and moment datasets to tune their models. More sweeps per tire means more files per programme and more ways for a model to lose its source.\n\nTwo habits keep that link intact. Test conditions belong in structured metadata stored with the file. The fitted model, the raw sweep data and the original test request belong in one linked record so anyone can walk back from model to measurement. Exchange formats like TYDEX were designed so tire data carries its conditions with it, and labs standardising broader channel data on ASAM ODS can hold tire results in the same structure as everything else they test.",
+          "image": []
+        },
+        {
+          "title": "The homologation manager wants one number that matches everywhere",
+          "content": "Labelling and type approval pull from almost every test in the programme. An EU tyre label needs rolling resistance to ISO 28580, wet grip measured against a Standard Reference Test Tire and pass-by noise, plus snow and ice grip where claimed. Regulation (EU) 2020/740 also requires tire data to be registered in the EPREL product database. The number in the lab report, the number on the label and the number in EPREL must match.\n\nMost labs still assemble that submission by copying values from 4 or 5 systems into a report template. Every copy is a chance for a transcription error that surfaces during a market surveillance check.\n\nThe cost of hand-built reports shows up outside tire testing too. An independent [battery and HV lab](https://testlifecycle.com/casestudy-post/digital-transformation-battery-test-management) running 3 UK sites had engineers spending days pulling thermal data, CAN logs and observations from disconnected systems into reports. Once observations lived inside the test record and reports were generated from it, reporting effort fell by about 45%. A tire homologation package draws on even more data streams, so the saving compounds.\n\nEuro 7 adds another stream from 2028. Tire abrasion testing measures mass loss over long distances against reference tires, and those results will need the same traceability as wet grip.",
+          "image": []
+        },
+        {
+          "title": "The lab manager wants to know which machine, which reference and when",
+          "content": "The lab manager asks the operational questions: which uniformity machine, F&M rig or drum ran the test, whether it was in calibration that day and which SRTT or control tire served as the reference, including how many runs that reference had already completed.\n\nReference tires matter more than most outsiders realise. Wet grip results are expressed relative to the SRTT, so a worn or aged reference shifts every candidate result tested against it. A wet grip test without a logged reference serial cannot be reproduced.\n\nProving grounds that track assets on paper struggle with this more than anyone. An independent proving ground that later moved to TITAN began with asset tracking on paper and bookings that never talked to billing. Connecting [proving ground assets and track bookings](https://testlifecycle.com/platform/proving-ground) in one live system is what makes a reference tire traceable from storage rack to wet braking surface. The same logic applies indoors, where each machine's [calibration state](https://testlifecycle.com/solutions/equipment-management) should sit on the test record automatically.",
+          "image": []
+        },
+        {
+          "title": "One record that answers all 4",
+          "content": "Put the 4 questions side by side and the data model writes itself.\n\n| Who is asking | What they need on the record |\n| --- | --- |\n| Compound engineer | Tire build details, inspection notes and photographs captured at the time |\n| Vehicle dynamics engineer | Test conditions as metadata, raw sweep data and the fitted model linked together |\n| Homologation manager | Standard and revision, final values and a report generated from the source data |\n| Lab manager | Machine, calibration state, reference tire serial and run history |\n\nMost tire labs run equipment from several manufacturers. A force and moment machine from MTS, a drum from ZF and test systems from Leonardo each write their own file formats to their own controller PCs. TITAN brings that raw data into one database. A [test data management](https://testlifecycle.com/solutions/test-data-management) layer collects files from every connected rig as they are written and tags each one with the tire, the test request and the test conditions. Raw files of any format or size stay attached to the request that produced them, and ASAM ODS support lets labs hold tire channels in the same structure as the rest of their test data. Engineers search by tire, compound, condition or result and compare runs from different machines side by side.",
+          "image": []
+        },
+        {
+          "title": "The record outlasts the tire",
+          "content": "A test tire ends its life in a skip behind the lab. Its data has to survive for years after that, through label audits, market surveillance checks, recall investigations and the next vehicle maker asking for force and moment data on a compound developed 3 programmes ago.\n\nThe labs that win repeat work are the ones that can answer the compound engineer, the dynamics engineer, the homologation manager and their own operations team from the same record in minutes. Start with the test that causes the most rework today, usually wet grip or endurance, and move it onto structured records first. Once one test type runs that way, every other test follows the same template, and the lab stops searching for its own results.",
+          "image": []
+        },
+        {
+          "title": "Frequently asked questions",
+          "content": "### **What tests are included in tire testing?**\n\nTire testing typically covers uniformity, force and moment, rolling resistance, wet grip, pass-by noise, endurance, high speed and wear or abrasion. Regulatory tests follow FMVSS 139 in the US, UN R30, R54 and R117 in UN markets and the EU tyre label regulation for consumer labelling.\n\n### **What is a Standard Reference Test Tire?**\n\nA Standard Reference Test Tire, or SRTT, is a tightly specified tire used as a benchmark in wet grip and other comparative tests. Candidate results are expressed relative to the SRTT so they can be compared across days, tracks and labs.\n\n### **When do Euro 7 tire abrasion limits apply?**\n\nEuro 7 tire abrasion limits apply to new C1 passenger car tire types from 1 July 2028. Light commercial and heavy commercial tires follow in 2030 and 2032."
+        }
+      ],
+      "mappingMethod": "component_assembled",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "buttonTitle",
+      "sourceBlockIds": [
+        "b38-h9"
+      ],
+      "value": "Ready to Make Every Tire Result Traceable?",
+      "mappingMethod": "extracted",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "buttonSubtitle",
+      "sourceBlockIds": [
+        "b38-c10"
+      ],
+      "value": "Bring tire test requests, machine data, reference tires and inspection evidence together with TITAN.",
+      "mappingMethod": "extracted",
+      "validationStatus": "valid",
+      "issues": []
+    },
+    {
+      "destinationPath": "Time",
+      "sourceBlockIds": [],
+      "value": "9 min read",
+      "mappingMethod": "generated",
+      "validationStatus": "valid",
+      "issues": []
+    }
+  ],
+  "unresolvedFields": [
+    {
+      "field": "date",
+      "type": "date",
+      "required": false,
+      "reason": "No explicit publish date in document."
+    },
+    {
+      "field": "AuthorData",
+      "type": "component",
+      "required": false,
+      "reason": "No author present in document and no default configured."
+    },
+    {
+      "field": "button",
+      "type": "component",
+      "required": false,
+      "reason": "No CTA button label/URL found in document or profile defaults."
+    },
+    {
+      "field": "categoryname",
+      "type": "string",
+      "required": false,
+      "reason": "No category resolved from document or defaults."
+    }
+  ],
+  "coverage": {
+    "totalRecognizedBlocks": 43,
+    "mappedSourceBlocks": 43,
+    "unmappedBlockIds": [],
+    "isComplete": true
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "missingRequiredFields": []
+  },
+  "eligibility": {
+    "recognitionEligible": true,
+    "payloadReady": true,
+    "finalPublicationEligible": true,
+    "blockingReasons": []
+  }
+}

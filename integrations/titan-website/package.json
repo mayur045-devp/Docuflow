@@ -1,0 +1,14 @@
+{
+	"name": "docuflow-titan-preview",
+	"private": true,
+	"type": "module",
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "vite dev --host 127.0.0.1 --port 5200",
+		"build": "vite build",
+		"start": "node build/index.js",
+		"check": "svelte-check --tsconfig ./jsconfig.json"
+	}
+}

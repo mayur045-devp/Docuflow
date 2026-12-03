@@ -1,0 +1,198 @@
+{
+  "verifiedAt": "2026-11-30T13:23:38.816Z",
+  "publishedToProduction": false,
+  "positiveResults": [
+    {
+      "name": "Titan Blog (Real Tire Testing Lab.docx + Cover Image)",
+      "sourceKind": "real-company-document",
+      "contentTypeUid": "api::titan-blog.titan-blog",
+      "website": "TestLifecycle",
+      "durationMs": 269,
+      "payloadReady": true,
+      "dryRunEligible": true,
+      "requiresReview": false,
+      "errors": [],
+      "warnings": [],
+      "contentCoverageOk": true,
+      "mediaOk": true,
+      "duplicateOk": true,
+      "securityOk": true
+    },
+    {
+      "name": "Titan Blog (Unformatted Copy + Cover Image)",
+      "sourceKind": "real-company-document-unformatted-copy",
+      "contentTypeUid": "api::titan-blog.titan-blog",
+      "website": "TestLifecycle",
+      "durationMs": 99,
+      "payloadReady": true,
+      "dryRunEligible": true,
+      "requiresReview": false,
+      "errors": [],
+      "warnings": [],
+      "contentCoverageOk": true,
+      "mediaOk": true,
+      "duplicateOk": true,
+      "securityOk": true
+    },
+    {
+      "name": "12thWonder Blog (Local CMS Schema)",
+      "sourceKind": "real-company-document-cross-schema",
+      "contentTypeUid": "api::blog.blog",
+      "website": "12thWonder",
+      "durationMs": 87,
+      "payloadReady": true,
+      "dryRunEligible": true,
+      "requiresReview": false,
+      "errors": [],
+      "warnings": [],
+      "contentCoverageOk": true,
+      "mediaOk": true,
+      "duplicateOk": true,
+      "securityOk": true
+    },
+    {
+      "name": "12thWonder Article (Local CMS Schema)",
+      "sourceKind": "synthetic-fixture",
+      "contentTypeUid": "api::article.article",
+      "website": "12thWonder",
+      "durationMs": 27,
+      "payloadReady": true,
+      "dryRunEligible": true,
+      "requiresReview": false,
+      "errors": [],
+      "warnings": [],
+      "contentCoverageOk": true,
+      "mediaOk": true,
+      "duplicateOk": true,
+      "securityOk": true
+    },
+    {
+      "name": "12thWonder Case Study",
+      "sourceKind": "synthetic-fixture",
+      "contentTypeUid": "api::casestudy.casestudy",
+      "website": "12thWonder",
+      "durationMs": 19,
+      "payloadReady": true,
+      "dryRunEligible": true,
+      "requiresReview": false,
+      "errors": [],
+      "warnings": [],
+      "contentCoverageOk": true,
+      "mediaOk": true,
+      "duplicateOk": true,
+      "securityOk": true
+    },
+    {
+      "name": "TestLifecycle Titan Case Study",
+      "sourceKind": "synthetic-fixture",
+      "contentTypeUid": "api::titan-case-study.titan-case-study",
+      "website": "TestLifecycle",
+      "durationMs": 22,
+      "payloadReady": true,
+      "dryRunEligible": true,
+      "requiresReview": false,
+      "errors": [],
+      "warnings": [],
+      "contentCoverageOk": true,
+      "mediaOk": true,
+      "duplicateOk": true,
+      "securityOk": true
+    },
+    {
+      "name": "TestLifecycle Titan News & Events",
+      "sourceKind": "synthetic-fixture",
+      "contentTypeUid": "api::titan-news-and-event.titan-news-and-event",
+      "website": "TestLifecycle",
+      "durationMs": 18,
+      "payloadReady": true,
+      "dryRunEligible": true,
+      "requiresReview": false,
+      "errors": [],
+      "warnings": [],
+      "contentCoverageOk": true,
+      "mediaOk": true,
+      "duplicateOk": true,
+      "securityOk": true
+    }
+  ],
+  "negativeResults": [
+    {
+      "name": "Negative: Missing Title",
+      "sourceKind": "synthetic-negative",
+      "contentTypeUid": "api::article.article",
+      "website": "12thWonder",
+      "durationMs": 20,
+      "payloadReady": false,
+      "dryRunEligible": false,
+      "requiresReview": true,
+      "errors": [
+        "Document title could not be recognized.",
+        "Schema validation (title): Invalid input: expected string, received null",
+        "Schema validation (slug): Invalid input: expected string, received null",
+        "Required CMS field \"title\" (string) is missing or empty.",
+        "Required CMS field \"slug\" (uid) is missing or empty."
+      ],
+      "warnings": [
+        "Ambiguity: No explicit document title was detected with sufficient confidence."
+      ],
+      "contentCoverageOk": true,
+      "mediaOk": true,
+      "duplicateOk": true,
+      "securityOk": true
+    },
+    {
+      "name": "Negative: Invalid Cover Image & Duplicate Slug",
+      "sourceKind": "synthetic-negative",
+      "contentTypeUid": "api::article.article",
+      "website": "12thWonder",
+      "durationMs": 21,
+      "payloadReady": false,
+      "dryRunEligible": false,
+      "requiresReview": true,
+      "errors": [
+        "Invalid or unreadable image: unrecognized file signature or corrupted header.",
+        "Duplicate slug \"audit-ready-lab-pipelines\" already exists in destination CMS; automatic overwrite is blocked."
+      ],
+      "warnings": [],
+      "contentCoverageOk": true,
+      "mediaOk": false,
+      "duplicateOk": false,
+      "securityOk": true
+    },
+    {
+      "name": "Negative: Unauthorized Content Type (Marketing -> Service Page)",
+      "sourceKind": "synthetic-negative",
+      "contentTypeUid": "api::service-page.service-page",
+      "website": "12thWonder",
+      "durationMs": 26,
+      "payloadReady": false,
+      "dryRunEligible": false,
+      "requiresReview": true,
+      "errors": [
+        "Schema validation (services): Too small: expected array to have >=1 items",
+        "Required CMS field \"services\" (component) is missing or empty.",
+        "Unauthorized: role \"marketing\" cannot publish to \"api::service-page.service-page\"."
+      ],
+      "warnings": [],
+      "contentCoverageOk": true,
+      "mediaOk": true,
+      "duplicateOk": true,
+      "securityOk": false
+    }
+  ],
+  "approvedExampleSafetyCheck": {
+    "safe": false,
+    "appliedCount": 0,
+    "rejectedCount": 2,
+    "rejectedExamples": [
+      {
+        "exampleId": "ex-old",
+        "reason": "Incompatible schemaVersion \"v1\" (active schema is \"v2\")."
+      },
+      {
+        "exampleId": "ex-bad-field",
+        "reason": "Field override targets nonexistent or unmappable CMS field \"fakeField\"."
+      }
+    ]
+  }
+}

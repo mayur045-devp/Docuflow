@@ -1,0 +1,495 @@
+{
+  "verifiedAt": "2026-11-30T11:40:13.109Z",
+  "engineMode": "deterministic-model-free",
+  "aiModelUsed": "none",
+  "formattedVsUnformattedComparison": {
+    "titleMatchBoth": true,
+    "formattedSections": 6,
+    "unformattedSections": 6,
+    "formattedHeadingF1": 1,
+    "unformattedHeadingF1": 1,
+    "formattedOverallAccuracy": 1,
+    "unformattedOverallAccuracy": 1
+  },
+  "results": {
+    "titanBlogRealFormatted": {
+      "sourceKind": "real-company-document",
+      "file": "Tire Testing Lab.docx",
+      "durationMs": 135,
+      "contentType": {
+        "profileId": "testlifecycle-titan-blog",
+        "website": "TestLifecycle",
+        "contentTypeUid": "api::titan-blog.titan-blog",
+        "displayName": "TestLifecycle Titan Blog"
+      },
+      "title": "Tire Testing Lab Data Management",
+      "sectionsCount": 6,
+      "tocCount": 6,
+      "specializedSectionRoles": [],
+      "faqCount": 3,
+      "ctaHeading": "Ready to Make Every Tire Result Traceable?",
+      "tableCount": 1,
+      "bulletItemCount": 9,
+      "validationStatus": {
+        "eligibleForAutoPublish": true,
+        "requiresReview": false,
+        "reviewReasons": []
+      },
+      "coverage": {
+        "totalSourceBlocks": 43,
+        "accountedBlocks": 43,
+        "missingBlockIds": [],
+        "duplicateBlockIds": [],
+        "isComplete": true
+      },
+      "processing": {
+        "mode": "deterministic-model-free",
+        "durationMs": 6,
+        "profileId": "testlifecycle-titan-blog"
+      },
+      "accuracy": {
+        "titleMatch": true,
+        "headingPrecision": 1,
+        "headingRecall": 1,
+        "headingF1": 1,
+        "headingHierarchyAccuracy": 1,
+        "sectionAssociationAccuracy": 1,
+        "faqPairingAccuracy": 1,
+        "ctaRecognitionAccuracy": 1,
+        "specializedRoleAccuracy": 1,
+        "contentPreservation": 1,
+        "overallAccuracy": 1,
+        "falsePositives": {
+          "headings": [],
+          "faqs": [],
+          "ctas": []
+        },
+        "falseNegatives": {
+          "headings": [],
+          "faqs": [],
+          "ctas": [],
+          "specializedRoles": []
+        },
+        "ambiguities": {
+          "count": 0,
+          "ambiguousBlocksCount": 0,
+          "eligibleForAutoPublish": true,
+          "items": []
+        }
+      }
+    },
+    "titanBlogRealUnformattedCopy": {
+      "sourceKind": "real-company-document-unformatted-copy",
+      "file": "tire-testing-lab-unformatted-copy.docx",
+      "durationMs": 43,
+      "contentType": {
+        "profileId": "testlifecycle-titan-blog",
+        "website": "TestLifecycle",
+        "contentTypeUid": "api::titan-blog.titan-blog",
+        "displayName": "TestLifecycle Titan Blog"
+      },
+      "title": "Tire Testing Lab Data Management",
+      "sectionsCount": 6,
+      "tocCount": 6,
+      "specializedSectionRoles": [],
+      "faqCount": 3,
+      "ctaHeading": "Ready to Make Every Tire Result Traceable?",
+      "tableCount": 1,
+      "bulletItemCount": 9,
+      "validationStatus": {
+        "eligibleForAutoPublish": true,
+        "requiresReview": false,
+        "reviewReasons": []
+      },
+      "coverage": {
+        "totalSourceBlocks": 43,
+        "accountedBlocks": 43,
+        "missingBlockIds": [],
+        "duplicateBlockIds": [],
+        "isComplete": true
+      },
+      "processing": {
+        "mode": "deterministic-model-free",
+        "durationMs": 7,
+        "profileId": "testlifecycle-titan-blog"
+      },
+      "accuracy": {
+        "titleMatch": true,
+        "headingPrecision": 1,
+        "headingRecall": 1,
+        "headingF1": 1,
+        "headingHierarchyAccuracy": 1,
+        "sectionAssociationAccuracy": 1,
+        "faqPairingAccuracy": 1,
+        "ctaRecognitionAccuracy": 1,
+        "specializedRoleAccuracy": 1,
+        "contentPreservation": 1,
+        "overallAccuracy": 1,
+        "falsePositives": {
+          "headings": [],
+          "faqs": [],
+          "ctas": []
+        },
+        "falseNegatives": {
+          "headings": [],
+          "faqs": [],
+          "ctas": [],
+          "specializedRoles": []
+        },
+        "ambiguities": {
+          "count": 0,
+          "ambiguousBlocksCount": 0,
+          "eligibleForAutoPublish": true,
+          "items": []
+        }
+      }
+    },
+    "twelfthWonderBlog": {
+      "sourceKind": "synthetic-fixture",
+      "file": "blog-unformatted-mixed.docx",
+      "durationMs": 17,
+      "contentType": {
+        "profileId": "12thwonder-blog",
+        "website": "12thWonder",
+        "contentTypeUid": "api::blog.blog",
+        "displayName": "12thWonder Blog"
+      },
+      "title": "Smart Data Platform Overview",
+      "sectionsCount": 3,
+      "tocCount": 3,
+      "specializedSectionRoles": [],
+      "faqCount": 0,
+      "ctaHeading": null,
+      "tableCount": 0,
+      "bulletItemCount": 0,
+      "validationStatus": {
+        "eligibleForAutoPublish": true,
+        "requiresReview": false,
+        "reviewReasons": []
+      },
+      "coverage": {
+        "totalSourceBlocks": 8,
+        "accountedBlocks": 8,
+        "missingBlockIds": [],
+        "duplicateBlockIds": [],
+        "isComplete": true
+      },
+      "processing": {
+        "mode": "deterministic-model-free",
+        "durationMs": 0,
+        "profileId": "12thwonder-blog"
+      },
+      "accuracy": {
+        "titleMatch": true,
+        "headingPrecision": 1,
+        "headingRecall": 1,
+        "headingF1": 1,
+        "headingHierarchyAccuracy": 1,
+        "sectionAssociationAccuracy": 1,
+        "faqPairingAccuracy": 1,
+        "ctaRecognitionAccuracy": 1,
+        "specializedRoleAccuracy": 1,
+        "contentPreservation": 1,
+        "overallAccuracy": 1,
+        "falsePositives": {
+          "headings": [],
+          "faqs": [],
+          "ctas": []
+        },
+        "falseNegatives": {
+          "headings": [],
+          "faqs": [],
+          "ctas": [],
+          "specializedRoles": []
+        },
+        "ambiguities": {
+          "count": 0,
+          "ambiguousBlocksCount": 0,
+          "eligibleForAutoPublish": true,
+          "items": []
+        }
+      }
+    },
+    "twelfthWonderArticle": {
+      "sourceKind": "synthetic-fixture",
+      "durationMs": 11,
+      "contentType": {
+        "profileId": "12thwonder-article",
+        "website": "12thWonder",
+        "contentTypeUid": "api::article.article",
+        "displayName": "12thWonder Article"
+      },
+      "title": "Deterministic Pipelines for Regulated Labs",
+      "sectionsCount": 1,
+      "tocCount": 1,
+      "specializedSectionRoles": [],
+      "faqCount": 0,
+      "ctaHeading": null,
+      "tableCount": 0,
+      "bulletItemCount": 0,
+      "validationStatus": {
+        "eligibleForAutoPublish": true,
+        "requiresReview": false,
+        "reviewReasons": []
+      },
+      "coverage": {
+        "totalSourceBlocks": 7,
+        "accountedBlocks": 7,
+        "missingBlockIds": [],
+        "duplicateBlockIds": [],
+        "isComplete": true
+      },
+      "processing": {
+        "mode": "deterministic-model-free",
+        "durationMs": 0,
+        "profileId": "12thwonder-article"
+      },
+      "accuracy": {
+        "titleMatch": true,
+        "headingPrecision": 1,
+        "headingRecall": 1,
+        "headingF1": 1,
+        "headingHierarchyAccuracy": 1,
+        "sectionAssociationAccuracy": 1,
+        "faqPairingAccuracy": 1,
+        "ctaRecognitionAccuracy": 1,
+        "specializedRoleAccuracy": 1,
+        "contentPreservation": 1,
+        "overallAccuracy": 1,
+        "falsePositives": {
+          "headings": [],
+          "faqs": [],
+          "ctas": []
+        },
+        "falseNegatives": {
+          "headings": [],
+          "faqs": [],
+          "ctas": [],
+          "specializedRoles": []
+        },
+        "ambiguities": {
+          "count": 0,
+          "ambiguousBlocksCount": 0,
+          "eligibleForAutoPublish": true,
+          "items": []
+        }
+      }
+    },
+    "twelfthWonderCaseStudy": {
+      "sourceKind": "synthetic-fixture",
+      "durationMs": 10,
+      "contentType": {
+        "profileId": "12thwonder-casestudy",
+        "website": "12thWonder",
+        "contentTypeUid": "api::casestudy.casestudy",
+        "displayName": "12thWonder Case Study"
+      },
+      "title": "EV Powertrain Telemetry Modernization",
+      "sectionsCount": 4,
+      "tocCount": 0,
+      "specializedSectionRoles": [
+        "client_overview",
+        "business_challenges",
+        "solution",
+        "results"
+      ],
+      "faqCount": 0,
+      "ctaHeading": null,
+      "tableCount": 1,
+      "bulletItemCount": 0,
+      "validationStatus": {
+        "eligibleForAutoPublish": true,
+        "requiresReview": false,
+        "reviewReasons": []
+      },
+      "coverage": {
+        "totalSourceBlocks": 9,
+        "accountedBlocks": 9,
+        "missingBlockIds": [],
+        "duplicateBlockIds": [],
+        "isComplete": true
+      },
+      "processing": {
+        "mode": "deterministic-model-free",
+        "durationMs": 2,
+        "profileId": "12thwonder-casestudy"
+      },
+      "accuracy": {
+        "titleMatch": true,
+        "headingPrecision": 1,
+        "headingRecall": 1,
+        "headingF1": 1,
+        "headingHierarchyAccuracy": 1,
+        "sectionAssociationAccuracy": 1,
+        "faqPairingAccuracy": 1,
+        "ctaRecognitionAccuracy": 1,
+        "specializedRoleAccuracy": 1,
+        "contentPreservation": 1,
+        "overallAccuracy": 1,
+        "falsePositives": {
+          "headings": [],
+          "faqs": [],
+          "ctas": []
+        },
+        "falseNegatives": {
+          "headings": [],
+          "faqs": [],
+          "ctas": [],
+          "specializedRoles": []
+        },
+        "ambiguities": {
+          "count": 0,
+          "ambiguousBlocksCount": 0,
+          "eligibleForAutoPublish": true,
+          "items": []
+        }
+      }
+    },
+    "titanCaseStudy": {
+      "sourceKind": "synthetic-fixture",
+      "durationMs": 9,
+      "contentType": {
+        "profileId": "testlifecycle-titan-case-study",
+        "website": "TestLifecycle",
+        "contentTypeUid": "api::titan-case-study.titan-case-study",
+        "displayName": "TestLifecycle Titan Case Study"
+      },
+      "title": "High-Voltage Battery Lab Traceability",
+      "sectionsCount": 4,
+      "tocCount": 0,
+      "specializedSectionRoles": [
+        "client_overview",
+        "business_challenges",
+        "implementation",
+        "results"
+      ],
+      "faqCount": 0,
+      "ctaHeading": null,
+      "tableCount": 0,
+      "bulletItemCount": 0,
+      "validationStatus": {
+        "eligibleForAutoPublish": true,
+        "requiresReview": false,
+        "reviewReasons": []
+      },
+      "coverage": {
+        "totalSourceBlocks": 9,
+        "accountedBlocks": 9,
+        "missingBlockIds": [],
+        "duplicateBlockIds": [],
+        "isComplete": true
+      },
+      "processing": {
+        "mode": "deterministic-model-free",
+        "durationMs": 1,
+        "profileId": "testlifecycle-titan-case-study"
+      },
+      "accuracy": {
+        "titleMatch": true,
+        "headingPrecision": 1,
+        "headingRecall": 1,
+        "headingF1": 1,
+        "headingHierarchyAccuracy": 1,
+        "sectionAssociationAccuracy": 1,
+        "faqPairingAccuracy": 1,
+        "ctaRecognitionAccuracy": 1,
+        "specializedRoleAccuracy": 1,
+        "contentPreservation": 1,
+        "overallAccuracy": 1,
+        "falsePositives": {
+          "headings": [],
+          "faqs": [],
+          "ctas": []
+        },
+        "falseNegatives": {
+          "headings": [],
+          "faqs": [],
+          "ctas": [],
+          "specializedRoles": []
+        },
+        "ambiguities": {
+          "count": 0,
+          "ambiguousBlocksCount": 0,
+          "eligibleForAutoPublish": true,
+          "items": []
+        }
+      }
+    },
+    "titanNewsAndEvents": {
+      "sourceKind": "synthetic-fixture",
+      "durationMs": 10,
+      "contentType": {
+        "profileId": "testlifecycle-titan-news-and-event",
+        "website": "TestLifecycle",
+        "contentTypeUid": "api::titan-news-and-event.titan-news-and-event",
+        "displayName": "TestLifecycle Titan News & Events"
+      },
+      "title": "Annual Battery Testing Summit 2026",
+      "sectionsCount": 3,
+      "tocCount": 0,
+      "specializedSectionRoles": [
+        "event_highlights",
+        "speakers",
+        "registration_details"
+      ],
+      "faqCount": 0,
+      "ctaHeading": null,
+      "tableCount": 0,
+      "bulletItemCount": 1,
+      "validationStatus": {
+        "eligibleForAutoPublish": true,
+        "requiresReview": false,
+        "reviewReasons": []
+      },
+      "coverage": {
+        "totalSourceBlocks": 10,
+        "accountedBlocks": 10,
+        "missingBlockIds": [],
+        "duplicateBlockIds": [],
+        "isComplete": true
+      },
+      "processing": {
+        "mode": "deterministic-model-free",
+        "durationMs": 1,
+        "profileId": "testlifecycle-titan-news-and-event"
+      },
+      "accuracy": {
+        "titleMatch": true,
+        "headingPrecision": 1,
+        "headingRecall": 1,
+        "headingF1": 1,
+        "headingHierarchyAccuracy": 1,
+        "sectionAssociationAccuracy": 1,
+        "faqPairingAccuracy": 1,
+        "ctaRecognitionAccuracy": 1,
+        "specializedRoleAccuracy": 1,
+        "contentPreservation": 1,
+        "overallAccuracy": 1,
+        "falsePositives": {
+          "headings": [],
+          "faqs": [],
+          "ctas": []
+        },
+        "falseNegatives": {
+          "headings": [],
+          "faqs": [],
+          "ctas": [],
+          "specializedRoles": []
+        },
+        "ambiguities": {
+          "count": 0,
+          "ambiguousBlocksCount": 0,
+          "eligibleForAutoPublish": true,
+          "items": []
+        }
+      }
+    }
+  },
+  "missingRealCompanySamples": [
+    "12thWonder Blog (.docx)",
+    "12thWonder Article (.docx)",
+    "12thWonder Case Study (.docx)",
+    "TestLifecycle Titan Case Study (.docx)",
+    "TestLifecycle Titan News & Events (.docx)"
+  ]
+}

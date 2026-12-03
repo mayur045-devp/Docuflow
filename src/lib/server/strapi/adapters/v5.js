@@ -99,43 +99,17 @@ export const v5Adapter = {
 	/**
 	 * Publishes an entry in Strapi 5.
 	 * For collection types, publishes by documentId.
-	 * For single types, publishes via actions/publish or status=published.
+	 * Uses the REST status parameter for both collection and single types.
 	 * @param {string} endpoint
 	 * @param {string|number} [documentId]
 	 * @param {{ isSingleType?: boolean }} [options]
 	 */
 	async publish(endpoint, documentId, { isSingleType = false } = {}) {
-		if (isSingleType) {
-			try {
-				const res = await strapiFetch(`/api/${endpoint}/actions/publish`, {
-					method: 'POST'
-				});
-				return this.normalizeEntry(res);
-			} catch {
-				const res = await strapiFetch(`/api/${endpoint}?status=published`, {
-					method: 'PUT',
-					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify({ data: {} })
-				});
-				return this.normalizeEntry(res);
-			}
-		}
-
-		// Collection type
-		try {
-			const res = await strapiFetch(`/api/${endpoint}/${documentId}/actions/publish`, {
-				method: 'POST'
-			});
-			return this.normalizeEntry(res);
-		} catch {
-			// Fallback PUT
-			const res = await strapiFetch(`/api/${endpoint}/${documentId}?status=published`, {
-				method: 'PUT',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ data: {} })
-			});
-			return this.normalizeEntry(res);
-		}
+		const target = isSingleType ? `/api/${endpoint}` : `/api/${endpoint}/${documentId}`;
+		const res = await strapiFetch(`${target}?status=published`, {
+			method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: {} })
+		});
+		return this.normalizeEntry(res);
 	},
 
 	/**

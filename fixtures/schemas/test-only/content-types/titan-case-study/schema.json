@@ -1,0 +1,21 @@
+{
+	"_notice": "TEST FIXTURE SCHEMA ONLY (pre-prod Strapi unreachable). Do not treat as verified production schema.",
+	"kind": "collectionType",
+	"collectionName": "titan_case_studies",
+	"info": {
+		"singularName": "titan-case-study",
+		"pluralName": "titan-case-studies",
+		"displayName": "Titan Case Study (Test Fixture)"
+	},
+	"attributes": {
+		"title": { "type": "string", "required": true, "maxLength": 200 },
+		"slug": { "type": "uid", "targetField": "title", "required": true },
+		"description": { "type": "text" },
+		"clientOverview": { "type": "richtext" },
+		"businessChallenges": { "type": "richtext" },
+		"implementation": { "type": "richtext" },
+		"results": { "type": "richtext" },
+		"coverImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+		"seo": { "type": "component", "repeatable": false, "component": "component.seo" }
+	}
+}
