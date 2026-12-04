@@ -634,6 +634,47 @@ export function mapDocumentToSchema({ intermediateDoc, documentModel, contentTyp
 	const blocks = documentModel.blocks || [];
 	const docImages = documentModel.images || [];
 
+	function renderBlock(block) {
+		if (block.type === 'heading') {
+			const level = Math.min(block.level || 3, 6);
+			return `<h${level}>${block.html || block.text || ''}</h${level}>`;
+		}
+		if (block.type === 'list') {
+			const tag = block.ordered ? 'ol' : 'ul';
+			return `<${tag}>${(block.items || []).map((item) => `<li>${item.html || item.text || ''}</li>`).join('')}</${tag}>`;
+		}
+		return block.html || `<p>${block.text || ''}</p>`;
+	}
+
+	const titleBlock = blocks.find((block) => block.type === 'heading');
+	const titleText = titleBlock?.text || '';
+	const titleBlockIndex = titleBlock ? blocks.indexOf(titleBlock) : -1;
+	const titleSection = sections.find((section) => normalizeKey(section.heading) === normalizeKey(titleText));
+	const coverImageBlock = blocks.find((block, index) => {
+		if (block.type !== 'image' || !block.imageId || titleBlockIndex < 0) return false;
+		if (index <= titleBlockIndex || index > titleBlockIndex + 2) return false;
+		const label = normalizeKey(`${block.alt || ''} ${block.text || ''} ${block.sectionPath?.[0] || ''}`);
+		return normalizeKey(block.sectionPath?.[0] || '') === normalizeKey(titleText) &&
+			(label.includes('cover') || label.includes('featured') || label.includes('hero') || label.includes('banner') || label.includes(normalizeKey(titleText)));
+	});
+	const ctaFields = {
+		title: Object.keys(attributes).find((name) => normalizeKey(name) === 'buttontitle'),
+		subtitle: Object.keys(attributes).find((name) => normalizeKey(name) === 'buttonsubtitle')
+	};
+	const ctaCandidate = ctaFields.title && ctaFields.subtitle
+		? [...sections].reverse().map((section) => {
+			const heading = section.heading || '';
+			const normalized = normalizeKey(heading);
+			const paragraphs = (section.paragraphs || []).filter((paragraph) => !paragraph.isHeading && paragraph.text?.trim());
+			const semanticCue = /calltoaction|cta|ready|start|learn|book|request|demo|contact|schedule|control|discover|talk/.test(normalized);
+			const shortStandaloneHeading = heading.length > 0 && heading.length <= 120 && /[!?]$/.test(heading);
+			return { section, paragraphs, score: (semanticCue ? 2 : 0) + (shortStandaloneHeading ? 1 : 0) + (paragraphs.length === 1 ? 1 : 0) };
+		}).sort((a, b) => b.score - a.score)[0]
+		: null;
+	const ctaMapping = ctaCandidate && ctaCandidate.score >= 2 && ctaCandidate.paragraphs[0]
+		? { ...ctaCandidate, title: ctaCandidate.section.heading, subtitle: ctaCandidate.paragraphs[0].html || `<p>${ctaCandidate.paragraphs[0].text}</p>` }
+		: null;
+
 	const docContext = {
 		keyValues,
 		repeatedGroups,
@@ -684,6 +725,19 @@ export function mapDocumentToSchema({ intermediateDoc, documentModel, contentTyp
 	for (const [attrName, attr] of Object.entries(attributes)) {
 		if (attr.manualOnly) continue;
 		if (attr.type === 'component' || attr.type === 'dynamiczone') continue;
+
+		if (ctaMapping && normalizeKey(attrName) === 'buttontitle') {
+			data[attrName] = ctaMapping.title;
+			mappedBlockIds.add(ctaMapping.section.blockIds?.[0]);
+			fieldNotes.push({ field: attrName, path: attrName, status: 'found', confidence: 0.9, sourceBlockIds: ctaMapping.section.blockIds || [], note: 'Mapped CTA heading from a semantically identified call-to-action section' });
+			continue;
+		}
+		if (ctaMapping && normalizeKey(attrName) === 'buttonsubtitle') {
+			data[attrName] = formatScalarValue(ctaMapping.subtitle, attr);
+			mappedBlockIds.add(ctaMapping.paragraphs[0].blockId);
+			fieldNotes.push({ field: attrName, path: attrName, status: 'found', confidence: 0.9, sourceBlockIds: [ctaMapping.paragraphs[0].blockId], note: 'Mapped CTA supporting text from the same section' });
+			continue;
+		}
 
 		// Try to find matching key-value pair first
 		const kvResult = findBestKv(attrName);
@@ -761,59 +815,37 @@ export function mapDocumentToSchema({ intermediateDoc, documentModel, contentTyp
 		}
 
 		if (
-			(attr.type === 'blocks' || attr.type === 'richtext' || attrName === 'body') &&
+			(attr.type === 'blocks' || attr.type === 'richtext' || normalizeKey(attrName) === 'body' || normalizeKey(attrName) === 'content') &&
 			!data[attrName]
 		) {
-			// Find body paragraphs not already claimed
-			const bodyParagraphs = [];
-			for (const sec of sections) {
-				// Avoid sections meant for SEO, components, authors
-				const normHeading = normalizeKey(sec.heading);
-				if (
-					normHeading.includes('seo') ||
-					normHeading.includes('author') ||
-					normHeading.includes('faq') ||
-					normHeading.includes('button')
-				) {
-					continue;
-				}
-				for (const p of sec.paragraphs) {
-					if (!mappedBlockIds.has(p.blockId)) {
-						bodyParagraphs.push(p);
-					}
-				}
-			}
+			// Main content is limited to the introductory section. Content after
+			// the first top-level section belongs to repeatable/schema-specific fields.
+			const introBlocks = (titleSection?.blockIds || sections[0]?.blockIds || [])
+				.map((blockId) => blocks.find((block) => block.id === blockId))
+				.filter((block) => block && block.type !== 'heading' && !mappedBlockIds.has(block.id));
 
-			if (bodyParagraphs.length > 0) {
-				data[attrName] = bodyParagraphs.map((p) => p.html || `<p>${p.text}</p>`).join('\n');
-				for (const p of bodyParagraphs) mappedBlockIds.add(p.blockId);
+			if (introBlocks.length > 0) {
+				data[attrName] = introBlocks.map(renderBlock).join('\n');
+				for (const block of introBlocks) mappedBlockIds.add(block.id);
 				fieldNotes.push({
 					field: attrName,
 					path: attrName,
 					status: 'found',
 					confidence: 0.8,
-					sourceBlockIds: bodyParagraphs.map((p) => p.blockId),
-					note: 'Extracted main content paragraphs'
+					sourceBlockIds: introBlocks.map((block) => block.id),
+					note: 'Extracted introductory content before the first top-level section'
 				});
 				continue;
 			}
 		}
 
-		// Fallback for Media (coverImage, featuredImage, etc.)
-		if (attr.type === 'media') {
-			if (docImages.length > 0) {
-				// Match first unclaimed image
-				data[attrName] = docImages[0].id;
-				fieldNotes.push({
-					field: attrName,
-					path: attrName,
-					status: 'found',
-					confidence: 0.9,
-					sourceBlockIds: [],
-					note: `Associated document image ${docImages[0].id}`
-				});
-				continue;
-			}
+		// Only an explicitly cover-like image in the title/cover position may fill a
+		// cover/featured media field. Images inside content sections remain content.
+		if (attr.type === 'media' && coverImageBlock && /cover|featured|hero/i.test(attrName)) {
+			data[attrName] = attr.multiple ? [coverImageBlock.imageId] : coverImageBlock.imageId;
+			mappedBlockIds.add(coverImageBlock.id);
+			fieldNotes.push({ field: attrName, path: attrName, status: 'found', confidence: 0.9, sourceBlockIds: [coverImageBlock.id], note: 'Mapped explicitly cover-positioned document image' });
+			continue;
 		}
 
 		// Rule B: Field exists in schema, but missing in document -> clean empty typed value
@@ -832,6 +864,18 @@ export function mapDocumentToSchema({ intermediateDoc, documentModel, contentTyp
 
 		if (attr.required) {
 			warnings.push(`Required field "${attrName}" was not found in document.`);
+		}
+	}
+
+	// Resolve UID/slug fields after all scalar attributes have been evaluated so
+	// schema attribute order cannot prevent generation from the extracted title.
+	for (const [attrName, attr] of Object.entries(attributes)) {
+		const isSlugField = attr.type === 'uid' || (attr.type === 'string' && normalizeKey(attrName).includes('slug'));
+		if (!isSlugField || data[attrName]) continue;
+		const sourceValue = data[attr.targetField] || data.title || data.name;
+		if (typeof sourceValue === 'string' && sourceValue.trim()) {
+			data[attrName] = generateSlug(sourceValue);
+			fieldNotes.push({ field: attrName, path: attrName, status: 'found', confidence: 0.95, sourceBlockIds: [], note: 'Auto-generated slug from the extracted title/source field' });
 		}
 	}
 
@@ -974,9 +1018,9 @@ export function mapDocumentToSchema({ intermediateDoc, documentModel, contentTyp
 			}
 		}
 
-			const hasGenericSectionFields =
+		const hasGenericSectionFields =
 				Object.keys(compAttributes).some((name) => ['title', 'heading', 'name'].includes(normalizeKey(name))) &&
-				Object.keys(compAttributes).some((name) => ['content', 'body', 'description', 'text'].includes(normalizeKey(name)));
+				Object.keys(compAttributes).some((name) => ['content', 'body', 'text'].includes(normalizeKey(name)));
 			if (!matchingGroup && repeatedGroups.length > 0 && !hasGenericSectionFields) {
 			// If only one repeated group exists and no other repeatable components, match it
 			const repeatableAttrs = Object.values(attributes).filter(
@@ -991,14 +1035,14 @@ export function mapDocumentToSchema({ intermediateDoc, documentModel, contentTyp
 		// deliberately based on the component's actual fields, never on a component
 		// name such as contentNew.
 		const titleField = Object.keys(compAttributes).find((name) => ['title', 'heading', 'name'].includes(normalizeKey(name)));
-		const contentField = Object.keys(compAttributes).find((name) => ['content', 'body', 'description', 'text'].includes(normalizeKey(name)));
+		const contentField = Object.keys(compAttributes).find((name) => ['content', 'body', 'text'].includes(normalizeKey(name)));
 		if (!matchingGroup && titleField && contentField && sections.length > 1) {
 			const documentTitle = blocks.find((block) => block.type === 'heading')?.text || '';
-			for (const section of sections.filter((candidate) => normalizeKey(candidate.heading) !== normalizeKey(documentTitle))) {
+			for (const section of sections.filter((candidate) => normalizeKey(candidate.heading) !== normalizeKey(documentTitle) && candidate !== ctaMapping?.section)) {
 				const sectionBlocks = blocks.filter((block) => section.blockIds?.includes(block.id));
 				const body = sectionBlocks
 					.filter((block) => block.id !== sectionBlocks[0]?.id)
-					.map((block) => block.html || `<p>${block.text || ''}</p>`)
+					.map(renderBlock)
 					.filter(Boolean)
 					.join('\n');
 				if (!section.heading || !body.trim()) continue;
@@ -1014,14 +1058,29 @@ export function mapDocumentToSchema({ intermediateDoc, documentModel, contentTyp
 		if (matchingGroup && matchingGroup.records) {
 			const rgIdx = repeatedGroups.indexOf(matchingGroup);
 			if (rgIdx !== -1) mappedRepeatedGroupIndices.add(rgIdx);
-			for (const rec of matchingGroup.records) {
-				const fieldsToMap = { ...(rec.rawFields || {}), ...rec.fields };
-				const consumed = new Set();
-				const itemData = mapComponentObject(compSchema, fieldsToMap, attrName, consumed, docContext);
-
-				if (itemData) {
-					items.push(itemData);
-					if (rec.blockIds) compBlockIds.push(...rec.blockIds);
+			const nestedRepeatables = Object.entries(compAttributes).filter(([, definition]) => definition.type === 'component' && definition.repeatable);
+			if (nestedRepeatables.length > 0) {
+				const nestedNames = new Set(nestedRepeatables.flatMap(([, definition]) => Object.keys(definition.schema?.attributes || {}).map(normalizeKey)));
+				const baseRecord = matchingGroup.records.find((record) => Object.keys(record.fields || {}).some((key) => !nestedNames.has(normalizeKey(key))));
+				if (baseRecord) {
+					const fieldsToMap = { ...(baseRecord.rawFields || {}), ...baseRecord.fields };
+					for (const [nestedName] of nestedRepeatables) {
+						fieldsToMap[nestedName] = matchingGroup.records
+							.filter((record) => record !== baseRecord && Object.keys(record.fields || {}).some((key) => nestedNames.has(normalizeKey(key))))
+							.map((record) => ({ ...(record.rawFields || {}), ...record.fields }));
+					}
+					const itemData = mapComponentObject(compSchema, fieldsToMap, attrName, new Set(), docContext);
+					if (itemData) items.push(itemData);
+					for (const record of matchingGroup.records) compBlockIds.push(...(record.blockIds || []));
+				}
+			} else {
+				for (const rec of matchingGroup.records) {
+					const fieldsToMap = { ...(rec.rawFields || {}), ...rec.fields };
+					const itemData = mapComponentObject(compSchema, fieldsToMap, attrName, new Set(), docContext);
+					if (itemData) {
+						items.push(itemData);
+						if (rec.blockIds) compBlockIds.push(...rec.blockIds);
+					}
 				}
 			}
 		}

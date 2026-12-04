@@ -123,6 +123,17 @@ export function htmlToStrapiBlocks(html) {
 	rootEls.each((_, el) => {
 		const tag = el.tagName?.toLowerCase();
 
+		if (tag === 'img') {
+			blocks.push({
+				type: 'image',
+				image: {
+					url: $(el).attr('src') || '',
+					alternativeText: $(el).attr('alt') || ''
+				}
+			});
+			return;
+		}
+
 		if (/^h[1-6]$/.test(tag)) {
 			const level = parseInt(tag.replace('h', ''), 10);
 			const children = parseInlineNodes(el, $);

@@ -19,6 +19,14 @@ export function htmlToMarkdown(html) {
 		$(el).replaceWith(`[${text}](${href})`);
 	});
 
+	// Keep uploaded document images as standard Markdown images. The import
+	// pipeline resolves docimg:// references to Strapi Media Library URLs first.
+	$('img').each((_, el) => {
+		const src = $(el).attr('src') || '';
+		const alt = $(el).attr('alt') || '';
+		$(el).replaceWith(`![${alt}](${src})`);
+	});
+
 	// Convert bold
 	$('strong, b').each((_, el) => {
 		$(el).replaceWith(`**${$(el).text()}**`);

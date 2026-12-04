@@ -32,6 +32,7 @@ export function extractIntermediateDocument(docModel) {
 	const hints = docModel.hints || [];
 
 	const sections = [];
+	let topLevelHeadingLevel = null;
 	let currentSection = {
 		heading: '',
 		level: 0,
@@ -282,6 +283,10 @@ export function extractIntermediateDocument(docModel) {
 
 		if (block.type === 'heading') {
 			const text = block.text.trim();
+			const isDocumentTitle = sections.length === 0 && !currentSection.heading;
+			if (!isDocumentTitle && topLevelHeadingLevel === null) {
+				topLevelHeadingLevel = block.level || 2;
+			}
 			// If level 1 or 2, start new section
 			// If level >= 3 and next block is paragraph in a FAQ section, treat as FAQ Q&A item
 			const normCurHeading = normalizeKey(currentSection.heading);
@@ -317,6 +322,21 @@ export function extractIntermediateDocument(docModel) {
 				continue;
 			}
 
+			// A deeper heading is part of the current logical section. Preserve it
+			// as rich text instead of turning it into another repeatable component.
+			if (!isDocumentTitle && topLevelHeadingLevel !== null && (block.level || 2) > topLevelHeadingLevel) {
+				currentSection.paragraphs.push({
+					text,
+					html: `<h${Math.min(block.level || 3, 6)}>${block.html || text}</h${Math.min(block.level || 3, 6)}>`,
+					blockId: block.id,
+					isHeading: true
+				});
+				continue;
+			}
+
+			// The block was tentatively added before boundary detection; do not let
+			// the new section heading leak into the previous section's block list.
+			currentSection.blockIds = currentSection.blockIds.filter((id) => id !== block.id);
 			startNewSection(text, block.level || 2, block.id);
 			continue;
 		}

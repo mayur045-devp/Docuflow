@@ -293,6 +293,30 @@ export async function POST({ params, request, getClientAddress }) {
 			const fieldPath = currentPath ? `${currentPath}.${key}` : key;
 			if (!val) continue;
 
+			// Rich-text and blocks fields can contain document image references. Upload
+			// those binaries and replace the private docimg:// reference with the
+			// returned Strapi URL before the version-specific payload conversion.
+			if (typeof val === 'string' && val.includes('docimg://')) {
+				const imageIds = [...new Set([...val.matchAll(/docimg:\/\/(img-[\w-]+)/g)].map((match) => match[1]))];
+				let resolvedValue = val;
+				for (const imageId of imageIds) {
+					const imgFile = getJobImage(id, imageId);
+					if (!imgFile) continue;
+					if (dryRun) {
+						resolvedMedia.push({ field: fieldPath, imageId, status: 'ready_for_upload' });
+						continue;
+					}
+					const uploaded = await mediaManager.uploadOrGet(imgFile.buffer, {
+						filename: `${sourceData.slug || 'media'}-${imageId}.${imgFile.mime.includes('jpeg') ? 'jpg' : 'png'}`,
+						mimeType: imgFile.mime,
+						altText: sourceData.title || imageId
+					});
+					resolvedValue = resolvedValue.replaceAll(`docimg://${imageId}`, uploaded.url);
+					resolvedMedia.push({ field: fieldPath, imageId, uploadedId: uploaded.id });
+				}
+				dataObj[key] = resolvedValue;
+			}
+
 			if (attr.type === 'media') {
 				if (Array.isArray(val)) {
 					const uploadedIds = [];
