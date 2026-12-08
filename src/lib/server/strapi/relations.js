@@ -1,4 +1,5 @@
 import { getStrapiAdapter } from './adapter.js';
+import { getContentTypeSchema } from '../schema/resolve.js';
 
 /**
  * Searches a target collection for relation candidates.
@@ -18,12 +19,25 @@ export async function searchRelations({
 }) {
 	const adapter = await getStrapiAdapter();
 
-	// Extract plural or collection name from target UID
-	// e.g. "api::category.category" -> "categories"
+	// Resolve exact plural endpoint from Strapi schema when available
 	let endpoint = targetTarget;
 	if (targetTarget.includes('::')) {
-		const modelPart = targetTarget.split('::')[1]?.split('.')[0];
-		endpoint = `${modelPart}s`;
+		try {
+			const targetSchema = await getContentTypeSchema(targetTarget);
+			if (targetSchema?.pluralName || targetSchema?.endpoint) {
+				endpoint = targetSchema.pluralName || targetSchema.endpoint;
+			}
+		} catch {
+			// Fallback below
+		}
+		if (endpoint === targetTarget) {
+			if (targetTarget === 'plugin::users-permissions.user') {
+				endpoint = 'users';
+			} else {
+				const modelPart = targetTarget.split('::')[1]?.split('.')[0];
+				endpoint = `${modelPart}s`;
+			}
+		}
 	}
 
 	const urlParams = new URLSearchParams();

@@ -12,11 +12,15 @@
 	 * @type {{
 	 *   schema: any,
 	 *   data?: any,
-	 *   jobId: string,
+	 *   jobId?: string,
 	 *   images?: any[],
+	 *   allowCmsMedia?: boolean,
 	 *   pathPrefix?: string,
 	 *   fieldNotes?: any[],
 	 *   issues?: any[],
+	 *   simpleMode?: boolean,
+	 *   groupSeo?: boolean,
+	 *   showConfidence?: boolean,
 	 *   onfocusfield?: (path: string) => void,
 	 *   onchange?: (val: any) => void
 	 * }}
@@ -24,14 +28,60 @@
 	let {
 		schema,
 		data = $bindable({}),
-		jobId,
+		jobId = '',
 		images = [],
+		allowCmsMedia = false,
 		pathPrefix = '',
 		fieldNotes = [],
 		issues = [],
+		simpleMode = false,
+		groupSeo = false,
+		showConfidence = true,
 		onfocusfield,
 		onchange
 	} = $props();
+
+	let seoExpanded = $state(false);
+
+	const SEO_FIELD_KEYS = new Set([
+		'seo',
+		'structuredData',
+		'metaViewport',
+		'metaRobots',
+		'canonicalURL',
+		'metaTitle',
+		'metaDescription',
+		'keywords',
+		'metaImage',
+		'metaSocial'
+	]);
+
+	function isSeoField(key) {
+		return SEO_FIELD_KEYS.has(key) || /^meta[A-Z]/.test(key);
+	}
+
+	function formatFieldLabel(key) {
+		if (!simpleMode) return key;
+		return String(key || '')
+			.replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+			.replace(/[_-]+/g, ' ')
+			.replace(/\bUrl\b/g, 'URL')
+			.replace(/\bSeo\b/gi, 'SEO')
+			.replace(/\bCta\b/gi, 'CTA')
+			.replace(/\bFaq\b/gi, 'FAQ')
+			.replace(/\bAccordian/gi, 'Accordion')
+			.replace(/\bDescrirption/gi, 'Description')
+			.replace(/\b\w/g, (c) => c.toUpperCase())
+			.trim();
+	}
+
+	let allEntries = $derived(schema?.attributes ? Object.entries(schema.attributes) : []);
+	let mainEntries = $derived(
+		groupSeo ? allEntries.filter(([k]) => !isSeoField(k)) : allEntries
+	);
+	let seoEntries = $derived(
+		groupSeo ? allEntries.filter(([k]) => isSeoField(k)) : []
+	);
 
 	function getFieldNote(fieldKey) {
 		const fullPath = `${pathPrefix}${fieldKey}`;
@@ -57,41 +107,43 @@
 	}
 </script>
 
-<div class="space-y-3.5">
-	{#if schema && schema.attributes}
-		{#each Object.entries(schema.attributes) as [key, attr]}
-			{@const note = getFieldNote(key)}
-			{@const issue = getFieldIssue(key)}
-			{@const fullPath = `${pathPrefix}${key}`}
+{#snippet renderField(key, attr)}
+	{@const note = getFieldNote(key)}
+	{@const issue = getFieldIssue(key)}
+	{@const fullPath = `${pathPrefix}${key}`}
 
-			<div
-				id={`field-${fullPath}`}
-				class="space-y-2 rounded-xl border p-3.5 transition-colors sm:p-4
-					{issue
-					? 'border-rose-500/45 bg-rose-500/8'
-					: 'border-slate-800/90 bg-[#0b0e14]/70 hover:border-slate-700/80'}"
+	<div
+		id={`field-${fullPath}`}
+		class="space-y-2 rounded-xl border p-3.5 transition-colors sm:p-4
+			{issue
+			? 'border-rose-500/45 bg-rose-500/8'
+			: simpleMode
+				? 'border-slate-800/60 bg-[#0b0e14]/45 hover:border-slate-700/70'
+				: 'border-slate-800/90 bg-[#0b0e14]/70 hover:border-slate-700/80'}"
+	>
+		<!-- Label and Confidence Badge Row -->
+		<div class="flex flex-wrap items-center justify-between gap-2">
+			<label
+				for={`input-${fullPath}`}
+				class="flex min-w-0 flex-wrap items-center gap-1.5 text-xs font-semibold tracking-wide text-slate-200"
 			>
-				<!-- Label and Confidence Badge Row -->
-				<div class="flex flex-wrap items-center justify-between gap-2">
-					<label
-						for={`input-${fullPath}`}
-						class="flex min-w-0 flex-wrap items-center gap-1.5 text-xs font-semibold tracking-wide text-slate-200"
+				<span class="break-all">{formatFieldLabel(key)}</span>
+				{#if attr.required}
+					<span class="font-bold text-rose-400" title="Required field">*</span>
+				{/if}
+				{#if !simpleMode}
+					<span
+						class="rounded bg-slate-800/80 px-1.5 py-0.5 font-mono text-[10px] font-normal text-slate-400"
 					>
-						<span class="break-all">{key}</span>
-						{#if attr.required}
-							<span class="font-bold text-rose-400" title="Required field">*</span>
-						{/if}
-						<span
-							class="rounded bg-slate-800/80 px-1.5 py-0.5 font-mono text-[10px] font-normal text-slate-400"
-						>
-							{attr.type}
-						</span>
-					</label>
+						{attr.type}
+					</span>
+				{/if}
+			</label>
 
-					{#if note}
-						<ConfidenceBadge confidence={note.confidence} note={note.note} />
-					{/if}
-				</div>
+			{#if showConfidence && note}
+				<ConfidenceBadge confidence={note.confidence} note={note.note} />
+			{/if}
+		</div>
 
 				<!-- Field Input based on attribute type -->
 				{#if attr.type === 'string' || attr.type === 'email'}
@@ -137,6 +189,7 @@
 					<RichTextEditor
 						id={`input-${fullPath}`}
 						value={data[key] || ''}
+						{simpleMode}
 						onchange={(val) => updateField(key, val)}
 					/>
 				{:else if attr.type === 'number'}
@@ -162,12 +215,29 @@
 				{:else if attr.type === 'date'}
 					<input
 						id={`input-${fullPath}`}
-						type="date"
+						type={attr.dateType === 'datetime'
+							? 'datetime-local'
+							: attr.dateType === 'time'
+								? 'time'
+								: 'date'}
 						value={data[key] || ''}
 						onfocus={() => handleFieldFocus(key)}
 						oninput={(e) => updateField(key, e.currentTarget.value)}
 						class="df-input px-3 py-2 text-xs"
 					/>
+				{:else if attr.type === 'json'}
+					<textarea
+						id={`input-${fullPath}`}
+						value={typeof data[key] === 'string'
+							? data[key]
+							: data[key] !== undefined && data[key] !== null
+								? JSON.stringify(data[key], null, 2)
+								: ''}
+						rows={4}
+						placeholder={'{\n  "key": "value"\n}'}
+						onfocus={() => handleFieldFocus(key)}
+						oninput={(e) => updateField(key, e.currentTarget.value)}
+						class="df-input px-3 py-2 font-mono text-xs leading-relaxed"></textarea>
 				{:else if attr.type === 'enumeration'}
 					<select
 						id={`input-${fullPath}`}
@@ -186,6 +256,8 @@
 						{jobId}
 						value={data[key]}
 						{images}
+						multiple={Boolean(attr.multiple)}
+						allowCmsLibrary={allowCmsMedia}
 						onchange={(val) => updateField(key, val)}
 					/>
 				{:else if attr.type === 'relation'}
@@ -193,6 +265,7 @@
 						id={`input-${fullPath}`}
 						target={attr.target}
 						displayField={attr.displayField}
+						multiple={attr.relation === 'oneToMany' || attr.relation === 'manyToMany' || Boolean(attr.multiple)}
 						value={data[key]}
 						onchange={(val) => updateField(key, val)}
 					/>
@@ -203,8 +276,9 @@
 							value={data[key]}
 							{jobId}
 							{images}
+							{allowCmsMedia}
 							pathPrefix={`${fullPath}.`}
-							{fieldNotes}
+							fieldNotes={showConfidence ? fieldNotes : []}
 							{onfocusfield}
 							onchange={(val) => updateField(key, val)}
 						/>
@@ -217,6 +291,9 @@
 								data={data[key] || {}}
 								{jobId}
 								{images}
+								{allowCmsMedia}
+								{simpleMode}
+								{showConfidence}
 								pathPrefix={`${fullPath}.`}
 								{fieldNotes}
 								{issues}
@@ -233,8 +310,10 @@
 						value={data[key]}
 						{jobId}
 						{images}
+						{allowCmsMedia}
+						{simpleMode}
 						pathPrefix={`${fullPath}.`}
-						{fieldNotes}
+						fieldNotes={showConfidence ? fieldNotes : []}
 						{onfocusfield}
 						onchange={(val) => updateField(key, val)}
 					/>
@@ -252,6 +331,40 @@
 					</p>
 				{/if}
 			</div>
-		{/each}
+{/snippet}
+
+<div class="space-y-3">
+	{#each mainEntries as [key, attr]}
+		{@render renderField(key, attr)}
+	{/each}
+
+	{#if seoEntries.length > 0}
+		<div class="overflow-hidden rounded-xl border border-slate-800/70 bg-[#0b0e14]/40">
+			<button
+				type="button"
+				onclick={() => (seoExpanded = !seoExpanded)}
+				class="flex w-full cursor-pointer items-center justify-between px-4 py-3 text-left text-xs font-semibold text-slate-300 transition hover:bg-slate-800/35"
+			>
+				<span class="flex items-center gap-2">
+					<span class="text-[10px] text-slate-400 transition-transform {seoExpanded ? 'rotate-90' : ''}">
+						&#9654;
+					</span>
+					<span>SEO &amp; Advanced Settings</span>
+					<span class="rounded-full bg-slate-800 px-2 py-0.5 text-[10px] font-normal text-slate-400">
+						{seoEntries.length}
+					</span>
+				</span>
+				<span class="text-[11px] font-normal text-slate-500">
+					{seoExpanded ? 'Hide' : 'Show'}
+				</span>
+			</button>
+			{#if seoExpanded}
+				<div class="space-y-3 border-t border-slate-800/70 p-3">
+					{#each seoEntries as [key, attr]}
+						{@render renderField(key, attr)}
+					{/each}
+				</div>
+			{/if}
+		</div>
 	{/if}
 </div>

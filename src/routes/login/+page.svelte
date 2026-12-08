@@ -8,23 +8,23 @@
 </script>
 
 <div
-	class="relative flex min-h-screen flex-col justify-center overflow-hidden bg-[#090b10] px-4 py-10 font-sans text-slate-100 sm:px-6 lg:px-8"
+	class="relative flex min-h-screen flex-col justify-center overflow-hidden bg-[linear-gradient(180deg,#dbeafe_0%,#eff6ff_35%,#f8fafc_100%)] px-4 py-10 font-sans text-slate-900 sm:px-6 lg:px-8"
 >
 	<!-- Subtle top ambient light -->
 	<div
 		aria-hidden="true"
-		class="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,rgba(99,102,241,0.14),transparent_70%)]"
+		class="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,rgba(59,130,246,0.18),transparent_70%)]"
 	></div>
 
 	<div class="relative mx-auto w-full max-w-md">
 		<div class="flex flex-col items-center text-center">
 			<div
-				class="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-600 text-xl font-black text-white shadow-lg ring-1 shadow-indigo-600/25 ring-white/15"
+				class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[image:linear-gradient(135deg,#3b82f6,#1d4ed8)] text-xl font-black text-white shadow-lg shadow-blue-600/25 ring-1 ring-white/40"
 			>
 				D
 			</div>
-			<h1 class="mt-4 text-2xl font-bold tracking-tight text-white">DocuFlow</h1>
-			<p class="mt-1.5 text-sm font-medium text-slate-400">
+			<h1 class="mt-4 font-['Outfit','Inter',sans-serif] text-2xl font-bold tracking-tight text-slate-900">DocuFlow</h1>
+			<p class="mt-1.5 text-sm font-medium text-slate-600">
 				DOCX &rarr; Strapi CMS Automation Tool
 			</p>
 		</div>
@@ -32,11 +32,11 @@
 		<div class="df-card mt-7 p-6 sm:p-8">
 			{#if form?.message}
 				<div
-					class="mb-5 flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-sm text-rose-200"
+					class="mb-5 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-700"
 					role="alert"
 				>
 					<svg
-						class="mt-0.5 h-4 w-4 shrink-0 text-rose-400"
+						class="mt-0.5 h-4 w-4 shrink-0 text-rose-500"
 						fill="none"
 						viewBox="0 0 24 24"
 						stroke="currentColor"
@@ -56,7 +56,7 @@
 				<div>
 					<label
 						for="account"
-						class="block text-xs font-semibold tracking-wide text-slate-300 uppercase"
+						class="block text-xs font-semibold tracking-wide text-slate-600 uppercase"
 						>Sign in as</label
 					>
 					<select
@@ -74,7 +74,7 @@
 				<div>
 					<label
 						for="username"
-						class="block text-xs font-semibold tracking-wide text-slate-300 uppercase"
+						class="block text-xs font-semibold tracking-wide text-slate-600 uppercase"
 						>Username</label
 					>
 					<input
@@ -91,7 +91,7 @@
 				<div>
 					<label
 						for="password"
-						class="block text-xs font-semibold tracking-wide text-slate-300 uppercase"
+						class="block text-xs font-semibold tracking-wide text-slate-600 uppercase"
 					>
 						Password
 					</label>
@@ -108,7 +108,7 @@
 						<button
 							type="button"
 							aria-label={showPassword ? 'Hide password' : 'Show password'}
-							class="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-slate-200"
+							class="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
 							onclick={() => (showPassword = !showPassword)}
 						>
 							{#if showPassword}

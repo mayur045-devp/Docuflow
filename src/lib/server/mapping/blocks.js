@@ -245,3 +245,71 @@ export function htmlToStrapiBlocks(html) {
 
 	return blocks;
 }
+
+function escapeHtmlText(str) {
+	return String(str || '')
+		.replace(/&/g, '&amp;')
+		.replace(/</g, '&lt;')
+		.replace(/>/g, '&gt;')
+		.replace(/"/g, '&quot;');
+}
+
+function renderInlineBlocks(children = []) {
+	return (Array.isArray(children) ? children : [])
+		.map((node) => {
+			if (!node) return '';
+			if (node.type === 'link') {
+				const href = escapeHtmlText(node.url || '#');
+				return `<a href="${href}">${renderInlineBlocks(node.children)}</a>`;
+			}
+			let text = escapeHtmlText(node.text || '');
+			if (node.code) text = `<code>${text}</code>`;
+			if (node.strikethrough) text = `<s>${text}</s>`;
+			if (node.underline) text = `<u>${text}</u>`;
+			if (node.italic) text = `<em>${text}</em>`;
+			if (node.bold) text = `<strong>${text}</strong>`;
+			return text;
+		})
+		.join('');
+}
+
+/**
+ * Converts Strapi Blocks JSON array back to clean HTML for editing in RichTextEditor.
+ *
+ * @param {any} blocks
+ * @returns {string}
+ */
+export function strapiBlocksToHtml(blocks) {
+	if (!Array.isArray(blocks) || blocks.length === 0) return '';
+	return blocks
+		.map((block) => {
+			if (!block || typeof block !== 'object') return '';
+			switch (block.type) {
+				case 'heading': {
+					const level = Math.min(6, Math.max(1, Number(block.level) || 2));
+					return `<h${level}>${renderInlineBlocks(block.children)}</h${level}>`;
+				}
+				case 'list': {
+					const tag = block.format === 'ordered' ? 'ol' : 'ul';
+					const items = (block.children || [])
+						.map((li) => `<li>${renderInlineBlocks(li.children)}</li>`)
+						.join('');
+					return `<${tag}>${items}</${tag}>`;
+				}
+				case 'quote':
+					return `<blockquote>${renderInlineBlocks(block.children)}</blockquote>`;
+				case 'code':
+					return `<pre><code>${renderInlineBlocks(block.children)}</code></pre>`;
+				case 'image': {
+					const src = escapeHtmlText(block.image?.url || '');
+					const alt = escapeHtmlText(block.image?.alternativeText || block.image?.name || '');
+					return src ? `<img src="${src}" alt="${alt}" />` : '';
+				}
+				case 'paragraph':
+				default:
+					return `<p>${renderInlineBlocks(block.children)}</p>`;
+			}
+		})
+		.filter(Boolean)
+		.join('\n');
+}

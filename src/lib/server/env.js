@@ -53,7 +53,15 @@ const envSchema = z
 		SESSION_SECRET: z.string().min(32, 'SESSION_SECRET must be at least 32 characters long'),
 		MAX_UPLOAD_MB: z.coerce.number().positive().default(100),
 		DATA_DIR: z.string().default('.data'),
-		JOB_TTL_DAYS: z.coerce.number().positive().default(10)
+		JOB_TTL_DAYS: z.coerce.number().positive().default(10),
+		WEBSITE_PREVIEW_URL: z.string().optional().default(''),
+		WEBSITE_PREVIEW_SECRET: z.string().optional().default(''),
+		WEBSITE_PREVIEW_MAP: z
+			.string()
+			.optional()
+			.default(
+				'strapi-preprod.testlifecycle.com=https://preprod.testlifecycle.com,strapi-preprod.12thwonder.com=https://preprod-app.12thwonder.com'
+			)
 	})
 	.superRefine((data, ctx) => {
 		if (data.SUPER_ADMIN_USERNAME === data.MARKETING_USERNAME) {

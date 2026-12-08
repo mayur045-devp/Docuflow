@@ -23,6 +23,39 @@
 
 	// Mobile/tablet split-pane tab switcher (< lg)
 	let mobileTab = $state('review'); // 'review' | 'source'
+	let showTechnicalDetails = $state(false);
+
+	// Compute mapped vs empty field counts for the content team summary
+	let fieldCounts = $derived.by(() => {
+		let mapped = 0;
+		let empty = 0;
+
+		function isFilled(val) {
+			if (val === undefined || val === null) return false;
+			if (typeof val === 'string') return val.replace(/<[^>]+>/g, '').trim().length > 0;
+			if (Array.isArray(val)) return val.length > 0;
+			if (typeof val === 'boolean' || typeof val === 'number') return true;
+			if (typeof val === 'object') return Object.keys(val).length > 0;
+			return Boolean(val);
+		}
+
+		function countAttrs(attrs, currentData) {
+			for (const [key, attr] of Object.entries(attrs || {})) {
+				if (attr?.manualOnly) continue;
+				const val = currentData?.[key];
+				if (attr?.type === 'component' && !attr.repeatable && attr.schema?.attributes) {
+					countAttrs(attr.schema.attributes, val && typeof val === 'object' ? val : {});
+				} else if (isFilled(val)) {
+					mapped += 1;
+				} else {
+					empty += 1;
+				}
+			}
+		}
+
+		countAttrs(schema?.attributes || {}, formData);
+		return { mapped, empty, total: mapped + empty };
+	});
 
 	// Human approval checkbox (Principle 3)
 	let approved = $state(data.review?.approved || false);
@@ -155,35 +188,35 @@
 	}
 </script>
 
-<div class="flex flex-col lg:h-[calc(100dvh-4rem)] lg:overflow-hidden">
+<div class="cm-theme-light mx-auto my-2 flex w-full max-w-[1860px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:h-[calc(100dvh-4.75rem)]">
 	<!-- Top Workspace Bar -->
 	<div
-		class="flex shrink-0 flex-col gap-2.5 border-b border-slate-800/80 bg-[#0b0e14] px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-6"
+		class="flex shrink-0 flex-col gap-2.5 border-b border-slate-200 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6"
 	>
-		<div class="flex min-w-0 items-center gap-2.5 sm:gap-3">
+		<div class="flex min-w-0 items-center gap-3">
 			<a
 				href="/"
-				class="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium text-slate-400 transition hover:bg-slate-800/70 hover:text-white"
+				class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
 			>
 				<span>&larr;</span>
 				<span class="hidden sm:inline">Back</span>
 			</a>
-			<div class="h-4 w-px shrink-0 bg-slate-800"></div>
-			<h2 class="flex min-w-0 flex-wrap items-center gap-2 text-sm font-bold text-white">
+			<div class="h-4 w-px shrink-0 bg-slate-200"></div>
+			<h1 class="font-['Outfit','Inter',sans-serif] flex min-w-0 flex-wrap items-center gap-2 text-sm font-bold text-slate-900 sm:text-base">
 				<span class="truncate">{job.originalFilename}</span>
 				<span
-					class="shrink-0 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-indigo-300"
+					class="shrink-0 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700"
 				>
 					{schema?.displayName || job.contentTypeUid}
 				</span>
-			</h2>
+			</h1>
 		</div>
 
 		<div class="flex flex-wrap items-center justify-end gap-2">
 			{#if statusMessage}
 				<span
 					role="status"
-					class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300"
+					class="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700"
 				>
 					{statusMessage}
 				</span>
@@ -192,62 +225,53 @@
 			<button
 				type="button"
 				disabled={savingReview}
-				class="df-btn-secondary min-h-[34px] flex-1 px-3 py-1.5 text-xs sm:flex-initial"
+				class="df-btn-secondary min-h-[36px] flex-1 px-4 py-1.5 text-xs sm:flex-initial"
 				onclick={saveReview}
 			>
 				{savingReview ? 'Saving...' : 'Save Edits'}
-			</button>
-
-			<button
-				type="button"
-				disabled={dryRunning}
-				class="df-btn-secondary min-h-[34px] flex-1 px-3 py-1.5 text-xs sm:flex-initial"
-				onclick={runDryRun}
-			>
-				{dryRunning ? 'Checking...' : 'Dry Run Preview'}
 			</button>
 		</div>
 	</div>
 
 	<!-- Mobile & Tablet Pane Switcher (< 1024px) -->
-	<div class="border-b border-slate-800/80 bg-[#090b10] px-4 py-2 lg:hidden">
+	<div class="border-b border-slate-200 bg-slate-50 px-4 py-2 lg:hidden">
 		<div
 			role="tablist"
 			aria-label="Workspace view"
-			class="grid grid-cols-2 gap-1 rounded-xl border border-slate-800 bg-[#0b0e14] p-1 text-xs"
+			class="grid grid-cols-2 gap-1 rounded-xl border border-slate-200 bg-white p-1 text-xs"
 		>
 			<button
 				type="button"
 				role="tab"
 				aria-selected={mobileTab === 'review'}
 				class="cursor-pointer rounded-lg px-3 py-2 font-semibold transition {mobileTab === 'review'
-					? 'bg-indigo-600 text-white shadow-sm'
-					: 'text-slate-400 hover:text-white'}"
+					? 'bg-blue-600 text-white shadow-xs'
+					: 'text-slate-600 hover:text-slate-900'}"
 				onclick={() => (mobileTab = 'review')}
 			>
-				Review &amp; Mapping
+				Review &amp; Edit
 			</button>
 			<button
 				type="button"
 				role="tab"
 				aria-selected={mobileTab === 'source'}
 				class="cursor-pointer rounded-lg px-3 py-2 font-semibold transition {mobileTab === 'source'
-					? 'bg-indigo-600 text-white shadow-sm'
-					: 'text-slate-400 hover:text-white'}"
+					? 'bg-blue-600 text-white shadow-xs'
+					: 'text-slate-600 hover:text-slate-900'}"
 				onclick={() => (mobileTab = 'source')}
 			>
-				Source Document
+				Extracted Document
 			</button>
 		</div>
 	</div>
 
 	<!-- Main Split Work Area -->
 	<div class="grid min-h-0 flex-1 grid-cols-1 gap-0 lg:grid-cols-12 lg:overflow-hidden">
-		<!-- Left Column: Source Document Viewer (5 cols) -->
+		<!-- Left Column: Extracted Document Viewer (5 cols) -->
 		<div
 			class="{mobileTab === 'source'
 				? 'block'
-				: 'hidden'} h-[72vh] min-h-0 bg-[#090b10] p-4 lg:col-span-5 lg:block lg:h-full lg:overflow-hidden lg:border-r lg:border-slate-800/80"
+				: 'hidden'} h-[72vh] min-h-0 bg-slate-50/70 p-4 lg:col-span-5 lg:block lg:h-full lg:overflow-hidden lg:border-r lg:border-slate-200"
 		>
 			<SourceViewer
 				jobId={job.id}
@@ -256,11 +280,11 @@
 			/>
 		</div>
 
-		<!-- Right Column: Schema Review Form & Import Panel (7 cols) -->
+		<!-- Right Column: Review & Edit Content (7 cols) -->
 		<div
 			class="{mobileTab === 'review'
 				? 'block'
-				: 'hidden'} min-h-0 space-y-5 bg-[#090b10] p-4 sm:p-6 lg:col-span-7 lg:block lg:h-full lg:overflow-y-auto"
+				: 'hidden'} min-h-0 space-y-5 bg-slate-50/40 p-4 sm:p-6 lg:col-span-7 lg:block lg:h-full lg:overflow-y-auto"
 		>
 			{#if errorMessage}
 				<div
@@ -336,25 +360,42 @@
 				</div>
 			{/if}
 
-			<!-- Schema Mapping & Content Coverage Overview -->
-			<MappingSummaryTable
-				{schema}
-				data={formData}
-				{fieldNotes}
-				unmapped={data.extraction?.unmapped || []}
-				{issues}
-				onSelectField={handleFocusField}
-			/>
+			<!-- Mapped vs Empty Summary Bar -->
+			<div class="df-card flex flex-wrap items-center justify-between gap-3 px-5 py-3.5">
+				<div>
+					<div class="font-['Outfit','Inter',sans-serif] text-sm font-bold text-slate-900">
+						Field Mapping Overview
+					</div>
+					<p class="text-xs text-slate-500">
+						Summary of extracted content across all fields
+					</p>
+				</div>
+				<div class="flex flex-wrap items-center gap-2 text-xs font-semibold tabular-nums">
+					<span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-emerald-700">
+						<span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+						{fieldCounts.mapped} Mapped
+					</span>
+					<span class="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-amber-700">
+						<span class="h-2 w-2 rounded-full bg-amber-500"></span>
+						{fieldCounts.empty} Empty
+					</span>
+					<span class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-slate-600">
+						{fieldCounts.total} Total Fields
+					</span>
+				</div>
+			</div>
 
 			<!-- Issues & Warnings Panel -->
 			<IssuesPanel {issues} {warnings} onSelectField={handleFocusField} />
 
 			<!-- Form Generator -->
-			<div class="df-card space-y-4 p-4 sm:p-5">
-				<div class="border-b border-slate-800/80 pb-3">
-					<h3 class="text-sm font-bold text-white">Field-by-Field Review</h3>
-					<p class="mt-0.5 text-xs text-slate-400">
-						Clicking any field highlights its source in the document.
+			<div class="df-card space-y-4 p-5 sm:p-6">
+				<div class="border-b border-slate-200 pb-3.5">
+					<h2 class="font-['Outfit','Inter',sans-serif] text-base font-bold text-slate-900 sm:text-lg">
+						Review &amp; Edit Content
+					</h2>
+					<p class="mt-0.5 text-xs text-slate-500 sm:text-sm">
+						Clicking any field highlights its source in the document on the left.
 					</p>
 				</div>
 
@@ -365,6 +406,9 @@
 					images={documentModel?.images || []}
 					{fieldNotes}
 					{issues}
+					simpleMode={true}
+					groupSeo={true}
+					showConfidence={false}
 					onfocusfield={handleFocusField}
 					onchange={(val) => {
 						formData = val;
@@ -372,8 +416,46 @@
 				/>
 			</div>
 
-			<!-- Payload Preview (Collapsible) -->
-			<PayloadPreview payload={dryRunResult?.payload || formData} />
+			<!-- Collapsible Technical Details -->
+			<div class="rounded-2xl border border-slate-200 bg-white">
+				<div class="flex items-center justify-between px-5 py-3.5">
+					<button
+						type="button"
+						onclick={() => (showTechnicalDetails = !showTechnicalDetails)}
+						class="flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-600 hover:text-slate-900"
+					>
+						<span class="text-[10px] transition-transform {showTechnicalDetails ? 'rotate-90' : ''}">
+							&#9654;
+						</span>
+						<span>Technical Details &amp; Raw Payload</span>
+					</button>
+
+					{#if showTechnicalDetails}
+						<button
+							type="button"
+							disabled={dryRunning}
+							class="df-btn-secondary min-h-[32px] px-3.5 py-1 text-xs"
+							onclick={runDryRun}
+						>
+							{dryRunning ? 'Checking...' : 'Dry Run Preview'}
+						</button>
+					{/if}
+				</div>
+
+				{#if showTechnicalDetails}
+					<div class="space-y-4 border-t border-slate-200 p-5">
+						<MappingSummaryTable
+							{schema}
+							data={formData}
+							{fieldNotes}
+							unmapped={data.extraction?.unmapped || []}
+							{issues}
+							onSelectField={handleFocusField}
+						/>
+						<PayloadPreview payload={dryRunResult?.payload || formData} />
+					</div>
+				{/if}
+			</div>
 
 			<!-- Show completion actions where the import was submitted -->
 			{#if importResult && importResult.success}

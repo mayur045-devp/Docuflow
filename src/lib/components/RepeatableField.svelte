@@ -5,8 +5,9 @@
 	 * @type {{
 	 *   schema: any,
 	 *   value?: any[],
-	 *   jobId: string,
+	 *   jobId?: string,
 	 *   images?: any[],
+	 *   allowCmsMedia?: boolean,
 	 *   pathPrefix?: string,
 	 *   fieldNotes?: any[],
 	 *   onfocusfield?: (path: string) => void,
@@ -16,8 +17,9 @@
 	let {
 		schema,
 		value = $bindable([]),
-		jobId,
+		jobId = '',
 		images = [],
+		allowCmsMedia = false,
 		pathPrefix = '',
 		fieldNotes = [],
 		onfocusfield,
@@ -145,6 +147,7 @@
 						data={item}
 						{jobId}
 						{images}
+						{allowCmsMedia}
 						pathPrefix={`${pathPrefix}${idx}.`}
 						{fieldNotes}
 						{onfocusfield}

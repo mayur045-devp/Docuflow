@@ -98,6 +98,103 @@ export const v4Adapter = {
 	},
 
 	/**
+	 * Lists entries with pagination, sorting, search, and draft/published filtering (Strapi 4).
+	 * @param {string} endpoint
+	 * @param {object} [options]
+	 */
+	async listPaginated(
+		endpoint,
+		{
+			page = 1,
+			pageSize = 15,
+			sort = 'updatedAt:desc',
+			search = '',
+			searchFields = [],
+			status = 'all',
+			draftAndPublish = true,
+			populate = []
+		} = {}
+	) {
+		const params = new URLSearchParams();
+		params.set('pagination[page]', String(page));
+		params.set('pagination[pageSize]', String(pageSize));
+		if (sort) params.set('sort[0]', sort);
+
+		if (draftAndPublish) {
+			if (status === 'published') {
+				params.set('publicationState', 'live');
+			} else {
+				params.set('publicationState', 'preview');
+				if (status === 'draft') {
+					params.set('filters[publishedAt][$null]', 'true');
+				}
+			}
+		}
+
+		if (search && search.trim() && searchFields.length > 0) {
+			const q = search.trim();
+			searchFields.forEach((field, idx) => {
+				params.set(`filters[$or][${idx}][${field}][$containsi]`, q);
+			});
+		}
+
+		if (Array.isArray(populate) && populate.length > 0) {
+			populate.forEach((p, idx) => params.set(`populate[${idx}]`, p));
+		} else if (populate && typeof populate === 'object' && !Array.isArray(populate)) {
+			for (const [k, v] of Object.entries(populate)) {
+				params.set(k, String(v));
+			}
+		}
+
+		const res = await strapiFetch(`/api/${endpoint}?${params.toString()}`);
+		const entries = (res?.data || []).map((item) => this.normalizeEntry(item));
+		const metaPagination = res?.meta?.pagination || {
+			page,
+			pageSize,
+			pageCount: entries.length > 0 ? 1 : 0,
+			total: entries.length
+		};
+		return { entries, pagination: metaPagination };
+	},
+
+	/**
+	 * Fetches a single entry by ID (or single type) with deep population (Strapi 4).
+	 * @param {string} endpoint
+	 * @param {string|number|null} id
+	 * @param {object} [options]
+	 */
+	async getOne(
+		endpoint,
+		id = null,
+		{ isSingleType = false, status = 'draft', draftAndPublish = true, populate = [] } = {}
+	) {
+		const params = new URLSearchParams();
+		if (draftAndPublish) {
+			params.set('publicationState', status === 'published' ? 'live' : 'preview');
+		}
+		if (Array.isArray(populate) && populate.length > 0) {
+			populate.forEach((p, idx) => params.set(`populate[${idx}]`, p));
+		} else if (populate && typeof populate === 'object' && !Array.isArray(populate) && Object.keys(populate).length > 0) {
+			for (const [k, v] of Object.entries(populate)) {
+				params.set(k, String(v));
+			}
+		} else {
+			params.set('populate', 'deep');
+		}
+
+		const path = isSingleType ? `/api/${endpoint}` : `/api/${endpoint}/${id}`;
+		const qs = params.toString();
+		try {
+			const res = await strapiFetch(`${path}${qs ? `?${qs}` : ''}`);
+			if (!res?.data) return null;
+			return this.normalizeEntry(res);
+		} catch (err) {
+			if (err && /** @type {any} */ (err).status === 404) return null;
+			throw err;
+		}
+	},
+
+	/**
 	 * Explicitly publishes an entry in Strapi 4 by setting publishedAt timestamp.
 	 * @param {string} endpoint
 	 * @param {number|string} [id]

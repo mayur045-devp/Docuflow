@@ -21,10 +21,10 @@
 						aria-current={idx === currentStep ? 'step' : undefined}
 						class="flex h-8 w-8 items-center justify-center rounded-full border text-xs font-bold tabular-nums transition-all
 							{idx < currentStep
-							? 'border-indigo-500 bg-indigo-600 text-white shadow-sm shadow-indigo-600/30'
+							? 'border-blue-600 bg-blue-600 text-white shadow-sm shadow-blue-600/25'
 							: idx === currentStep
-								? 'border-indigo-400 bg-indigo-500/15 text-indigo-300 ring-4 ring-indigo-500/15'
-								: 'border-slate-800 bg-[#0f131a] text-slate-500'}"
+								? 'border-blue-600 bg-blue-50 text-blue-600 ring-4 ring-blue-100'
+								: 'border-slate-300 bg-white text-slate-400'}"
 					>
 						{#if idx < currentStep}
 							<svg
@@ -43,9 +43,9 @@
 					<span
 						class="mt-2 text-xs font-medium whitespace-nowrap transition-colors
 							{idx === currentStep
-							? 'font-semibold text-indigo-300'
+							? 'font-semibold text-blue-600'
 							: idx < currentStep
-								? 'text-slate-300'
+								? 'text-slate-700'
 								: 'text-slate-500'}"
 					>
 						{step}
@@ -55,7 +55,7 @@
 				{#if idx < steps.length - 1}
 					<div
 						class="mx-3 mt-4 h-0.5 flex-1 rounded-full transition-colors
-							{idx < currentStep ? 'bg-indigo-600' : 'bg-slate-800'}"
+							{idx < currentStep ? 'bg-blue-600' : 'bg-slate-200'}"
 					></div>
 				{/if}
 			</li>
@@ -72,10 +72,10 @@
 						title={step}
 						class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-[11px] font-bold tabular-nums transition-all
 							{idx < currentStep
-							? 'border-indigo-500 bg-indigo-600 text-white'
+							? 'border-blue-600 bg-blue-600 text-white'
 							: idx === currentStep
-								? 'border-indigo-400 bg-indigo-500/20 text-indigo-300 ring-4 ring-indigo-500/15'
-								: 'border-slate-800 bg-[#0f131a] text-slate-500'}"
+								? 'border-blue-600 bg-blue-50 text-blue-600 ring-4 ring-blue-100'
+								: 'border-slate-300 bg-white text-slate-400'}"
 					>
 						{#if idx < currentStep}
 							<svg

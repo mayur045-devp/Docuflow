@@ -228,180 +228,23 @@
 	Fonts (Outfit + Inter) are loaded in +layout.svelte.
 	Background glow / starfield also come from the layout, so this page stays transparent.
 -->
-<div class="flex w-full flex-1 text-slate-100">
+<div class="flex w-full flex-1 text-slate-900">
 	<div
-		class="mx-auto flex w-full max-w-4xl flex-col justify-center gap-7 px-4 pt-6 pb-12 sm:gap-9 sm:px-6 sm:pt-10 sm:pb-16"
+		class="mx-auto flex w-full max-w-6xl flex-col justify-center gap-8 px-4 pt-6 pb-12 sm:gap-10 sm:px-8 sm:pt-10 sm:pb-16"
 	>
 		<!-- Stepper -->
 		<div class="mx-auto w-full max-w-2xl">
 			<Stepper currentStep={uploadedJob ? 1 : 0} />
 		</div>
 
-		<!-- Hero -->
-		<header class="flex flex-col items-center gap-4 text-center sm:gap-5">
-			<div
-				class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-xs font-medium text-slate-300 backdrop-blur-md"
-			>
-				<span
-					class="h-1.5 w-1.5 rounded-full bg-violet-400 shadow-[0_0_10px_2px_rgba(167,139,250,0.7)]"
-				></span>
-				AI-assisted Word to CMS import
-			</div>
-
-			<h1
-				class="font-['Outfit','Inter',sans-serif] text-[clamp(2rem,6.2vw,3.75rem)] leading-[1.1] font-semibold tracking-tight text-balance"
-			>
-				<span class="block text-white">DOCX &rarr; Strapi</span>
-				<span class="block text-[#9d8dff]">CMS Automation</span>
-			</h1>
-
-			{#if !uploadedJob}
-				<p class="max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base">
-					Extract Word documents, dynamically map content to live Strapi schemas, review
-					field-by-field, and publish directly.
-				</p>
-			{/if}
-		</header>
-
-		<!-- Strapi connection -->
-		<section
-			aria-label="Strapi connection"
-			class="rounded-3xl border border-white/10 bg-white/[0.04] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl sm:p-5"
-		>
-			<div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-6">
-				<div class="flex min-w-0 flex-col gap-2.5 md:flex-1">
-					<div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-						<span class="relative flex h-2.5 w-2.5 shrink-0">
-							{#if loadingSchemas && !connectionStatus}
-								<span
-									class="relative inline-flex h-2.5 w-2.5 animate-pulse rounded-full bg-violet-400"
-								></span>
-							{:else if connectionStatus?.success}
-								<span
-									class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"
-								></span>
-								<span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
-							{:else}
-								<span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-rose-500"></span>
-							{/if}
-						</span>
-
-						<span class="font-['Outfit','Inter',sans-serif] text-base font-semibold text-white">
-							Strapi Connection
-						</span>
-
-						{#if loadingSchemas && !connectionStatus}
-							<span
-								class="rounded-full border border-violet-400/30 bg-violet-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-violet-200"
-							>
-								Connecting...
-							</span>
-						{:else}
-							<span
-								class="rounded-full border px-2.5 py-0.5 text-[11px] font-semibold {connectionStatus?.success
-									? 'border-emerald-400/30 bg-emerald-500/10 text-emerald-300'
-									: 'border-rose-400/30 bg-rose-500/10 text-rose-300'}"
-							>
-								{connectionStatus?.success ? 'Connected' : 'Disconnected'}
-							</span>
-						{/if}
-					</div>
-
-					<div class="truncate font-mono text-xs text-slate-300" title={strapiUrl}>
-						{strapiUrl || (loadingSchemas ? 'Resolving Strapi URL...' : 'Strapi URL not set')}
-					</div>
-
-					{#if connectionStatus?.success}
-						<div class="flex flex-wrap gap-2 text-[11px] tabular-nums">
-							<span
-								class="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-slate-400"
-							>
-								Strapi Version:
-								<strong class="font-semibold text-violet-300">{strapiVersion}.x</strong>
-							</span>
-							<span
-								class="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-slate-400"
-							>
-								Content Types:
-								<strong class="font-semibold text-white">{contentTypes.length} discovered</strong>
-							</span>
-							{#if componentsCount > 0}
-								<span
-									class="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-slate-400"
-								>
-									Components:
-									<strong class="font-semibold text-white">{componentsCount} discovered</strong>
-								</span>
-							{/if}
-						</div>
-					{/if}
-				</div>
-
-				<div class="flex flex-col gap-2 sm:flex-row sm:items-center md:shrink-0">
-					<button
-						type="button"
-						disabled={testingConnection}
-						class="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full border border-white/25 px-5 text-xs font-semibold text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
-						onclick={testConnection}
-					>
-						{testingConnection ? 'Testing...' : 'Test Connection'}
-					</button>
-					<button
-						type="button"
-						disabled={refreshingSchemas || loadingSchemas}
-						class="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[image:linear-gradient(to_bottom,#8f7cf9,#6446e6)] px-5 text-xs font-semibold text-white shadow-[0_10px_28px_-12px_rgba(124,92,255,0.9)] ring-1 ring-white/20 transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300 disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none sm:w-auto"
-						onclick={() => loadSchemas(true)}
-					>
-						<svg
-							class="h-3.5 w-3.5 {refreshingSchemas ? 'animate-spin' : ''}"
-							fill="none"
-							viewBox="0 0 24 24"
-							stroke="currentColor"
-							stroke-width="2"
-						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-							/>
-						</svg>
-						<span>{refreshingSchemas ? 'Refreshing...' : 'Refresh Strapi Schema'}</span>
-					</button>
-				</div>
-			</div>
-
-			{#if connectionStatus && !connectionStatus.success}
-				<div
-					class="mt-4 space-y-1.5 rounded-2xl border border-rose-400/30 bg-rose-500/10 p-4 text-xs text-rose-200"
-					role="alert"
-				>
-					<div class="font-semibold">{connectionStatus.message || 'Connection failed'}</div>
-					{#if connectionStatus.errorCode}
-						<div class="font-mono text-[11px] text-rose-300">
-							Error Code: <strong>{connectionStatus.errorCode}</strong>
-						</div>
-					{/if}
-					<p class="text-[11px] text-slate-300">
-						You can change the Strapi URL or API Token in
-						<a
-							href="/settings"
-							class="font-semibold text-violet-300 underline hover:text-violet-200"
-						>
-							Settings
-						</a>.
-					</p>
-				</div>
-			{/if}
-		</section>
-
 		<!-- Error Alert -->
 		{#if errorMessage}
 			<div
 				role="alert"
-				class="flex items-start gap-3 rounded-2xl border border-rose-400/35 bg-rose-500/10 p-4 text-sm text-rose-200"
+				class="flex items-start gap-3 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700"
 			>
 				<svg
-					class="mt-0.5 h-4 w-4 shrink-0 text-rose-400"
+					class="mt-0.5 h-4 w-4 shrink-0 text-rose-500"
 					fill="none"
 					viewBox="0 0 24 24"
 					stroke="currentColor"
@@ -417,79 +260,72 @@
 			</div>
 		{/if}
 
-		<!-- Workspace "device" frame -->
-		<div
-			class="rounded-[2rem] bg-[image:linear-gradient(to_bottom,rgba(255,255,255,0.16),rgba(255,255,255,0.03))] p-1.5 shadow-[0_40px_120px_-40px_rgba(124,92,255,0.55)] sm:p-2.5"
-		>
-			<div
-				class="rounded-[1.6rem] border border-white/5 bg-[#070817] p-4 sm:rounded-[1.75rem] sm:p-7"
-			>
-				{#if !uploadedJob}
-					<!-- Upload Form -->
-					<div class="space-y-5">
-						<div class="space-y-2">
-							<label for="upload-content-type" class="block text-sm font-semibold text-slate-200">
-								Target Strapi Content Type
-							</label>
-							<select
-								id="upload-content-type"
-								bind:value={selectedContentTypeUid}
-								onchange={(event) => onSelectCollection(event.currentTarget.value)}
-								disabled={loadingSchemas ||
-									refreshingSchemas ||
-									uploading ||
-									contentTypes.length === 0}
-								class="df-input min-h-12 px-4 py-3 text-sm [color-scheme:dark] disabled:opacity-50"
-							>
-								{#if contentTypes.length === 0}
-									<option value=""
-										>{loadingSchemas
-											? 'Loading content types...'
-											: 'No available content types'}</option
-									>
-								{/if}
-								{#if collectionTypes.length > 0}
-									<optgroup label="Collection Types">
-										{#each collectionTypes as ct}
-											<option value={ct.uid}>{ct.displayName || ct.singularName}</option>
-										{/each}
-									</optgroup>
-								{/if}
-								{#if singleTypes.length > 0}
-									<optgroup label="Single Types">
-										{#each singleTypes as ct}
-											<option value={ct.uid}>{ct.displayName || ct.singularName}</option>
-										{/each}
-									</optgroup>
-								{/if}
-							</select>
-							{#if !loadingSchemas && !refreshingSchemas && connectionStatus?.success && contentTypes.length === 0}
-								<p
-									role="status"
-									class="rounded-xl border border-amber-400/30 bg-amber-500/10 p-3 text-sm text-amber-200"
+		{#if !uploadedJob}
+			<!-- Step 1: Left Hero Content + Right Upload Card -->
+			<div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+				<!-- Left Section: Headline & Value Prop -->
+				<header class="flex flex-col items-start gap-5 text-left lg:col-span-6">
+					<div
+						class="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-white/80 px-3.5 py-1.5 text-xs font-medium text-slate-700 shadow-xs"
+					>
+						<span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
+						AI-assisted Word to CMS import
+					</div>
+
+					<h1
+						class="font-['Outfit','Inter',sans-serif] text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.08] tracking-tight text-balance"
+					>
+						<span class="block font-bold text-slate-900">DOCX &rarr; Strapi</span>
+						<span class="block font-normal text-blue-600">CMS Automation</span>
+					</h1>
+
+					<p class="max-w-lg text-sm leading-relaxed text-slate-600 sm:text-base">
+						Extract Word documents, dynamically map content to live Strapi schemas, review
+						field-by-field, and publish directly.
+					</p>
+
+					<div class="flex flex-wrap items-center gap-2.5 pt-1 text-xs font-medium text-slate-600">
+						<span class="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5 ring-1 ring-slate-200/80">
+							<span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
+							Auto Schema Mapping
+						</span>
+						<span class="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5 ring-1 ring-slate-200/80">
+							<span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
+							Field-by-Field Review
+						</span>
+						<span class="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5 ring-1 ring-slate-200/80">
+							<span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+							Direct Strapi Publish
+						</span>
+					</div>
+				</header>
+
+				<!-- Right Section: Upload Document Card -->
+				<div class="lg:col-span-6">
+					<div
+						class="rounded-[1.75rem] border border-white bg-white p-5 shadow-[0_24px_60px_-20px_rgba(37,99,235,0.18)] sm:p-7"
+					>
+						<div class="space-y-5">
+							<div class="space-y-1">
+								<label
+									for="dropzone-input"
+									class="block font-['Outfit','Inter',sans-serif] text-lg font-semibold text-slate-900"
 								>
-									The CMS is connected, but no content types are available for your account. Check
-									the connection in <a href="/settings" class="underline">Settings</a> or ask your administrator
-									to enable the required content types before uploading.
+									Upload Word Document (.docx)
+								</label>
+								<p class="text-xs text-slate-500">
+									Upload your document first; you can choose or switch the target Strapi content type in the next step.
 								</p>
-							{/if}
-						</div>
-						<div class="space-y-3">
-							<label
-								for="dropzone-input"
-								class="block font-['Outfit','Inter',sans-serif] text-lg font-semibold text-white"
-							>
-								Upload Word Document (.docx)
-							</label>
+							</div>
 
 							<label
 								for="dropzone-input"
-								class="group flex cursor-pointer flex-col items-center justify-center rounded-3xl border-2 border-dashed px-4 py-9 text-center transition focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-violet-300 sm:px-6 sm:py-12
+								class="group flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-4 py-10 text-center transition focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-blue-600 sm:px-6 sm:py-12
 									{isDragging
-									? 'border-violet-300 bg-violet-500/20'
+									? 'border-blue-500 bg-blue-50'
 									: file
-										? 'border-violet-400/60 bg-violet-500/10'
-										: 'border-white/15 bg-white/[0.02] hover:border-violet-400/60 hover:bg-violet-500/[0.07]'}"
+										? 'border-blue-400 bg-blue-50/60'
+										: 'border-slate-300 bg-slate-50/70 hover:border-blue-400 hover:bg-blue-50/40'}"
 								ondragover={(e) => {
 									e.preventDefault();
 									isDragging = true;
@@ -498,7 +334,7 @@
 								ondrop={handleDrop}
 							>
 								<div
-									class="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-white/[0.08] text-violet-200 ring-1 ring-white/25 transition duration-300 group-hover:scale-105 group-hover:bg-white/[0.12]"
+									class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 ring-1 ring-blue-200/80 transition duration-200 group-hover:scale-105 group-hover:bg-blue-100"
 								>
 									{#if file}
 										<svg
@@ -532,17 +368,17 @@
 								</div>
 
 								{#if file}
-									<div class="max-w-full font-semibold break-all text-violet-200">{file.name}</div>
-									<div class="mt-1 font-mono text-xs text-slate-400 tabular-nums">
+									<div class="max-w-full font-semibold break-all text-blue-700">{file.name}</div>
+									<div class="mt-1 font-mono text-xs text-slate-500 tabular-nums">
 										{(file.size / 1024).toFixed(1)} KB
 									</div>
 									<span class="mt-2 text-xs text-slate-500"
 										>Click or drop another file to replace</span
 									>
 								{:else}
-									<div class="max-w-sm text-sm leading-relaxed font-medium text-slate-200">
+									<div class="max-w-xs text-sm leading-relaxed font-medium text-slate-700">
 										Drag and drop your Word document here, or
-										<span class="font-semibold text-violet-300 underline underline-offset-4">
+										<span class="font-semibold text-blue-600 underline underline-offset-4">
 											browse
 										</span>
 									</div>
@@ -557,65 +393,70 @@
 									onchange={handleFileSelect}
 								/>
 							</label>
-						</div>
 
-						<!-- Submit Button -->
-						<button
-							type="button"
-							disabled={!file ||
-								!selectedContentType ||
-								uploading ||
-								loadingSchemas ||
-								refreshingSchemas}
-							class="inline-flex min-h-13 w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[image:linear-gradient(to_bottom,#8f7cf9,#6446e6)] px-6 text-sm font-semibold text-white shadow-[0_14px_36px_-14px_rgba(124,92,255,0.95)] ring-1 ring-white/20 transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none disabled:hover:brightness-100"
-							onclick={uploadAndParse}
-						>
-							{#if uploading}
-								<svg class="h-4 w-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
-									<circle
-										class="opacity-25"
-										cx="12"
-										cy="12"
-										r="10"
-										stroke="currentColor"
-										stroke-width="4"
-									></circle>
-									<path
-										class="opacity-75"
-										fill="currentColor"
-										d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-									></path>
-								</svg>
-								<span>Parsing Document Structure...</span>
-							{:else}
-								<span>Upload &amp; Parse Document</span>
-							{/if}
-						</button>
+							<!-- Submit Button -->
+							<button
+								type="button"
+								disabled={!file ||
+									!selectedContentType ||
+									uploading ||
+									loadingSchemas ||
+									refreshingSchemas}
+								class="df-btn-primary min-h-12 w-full px-6 text-sm"
+								onclick={uploadAndParse}
+							>
+								{#if uploading}
+									<svg class="h-4 w-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
+										<circle
+											class="opacity-25"
+											cx="12"
+											cy="12"
+											r="10"
+											stroke="currentColor"
+											stroke-width="4"
+										></circle>
+										<path
+											class="opacity-75"
+											fill="currentColor"
+											d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+										></path>
+									</svg>
+									<span>Parsing Document Structure...</span>
+								{:else}
+									<span>Upload &amp; Parse Document</span>
+								{/if}
+							</button>
+						</div>
 					</div>
-				{:else}
-					<!-- Document Parsed Summary -->
-					<div class="space-y-5">
+				</div>
+			</div>
+		{:else}
+			<!-- Step 2: Document Parsed Summary & Content Type Selection -->
+			<div
+				class="mx-auto w-full max-w-3xl rounded-[1.75rem] border border-white bg-white p-5 shadow-[0_24px_60px_-20px_rgba(37,99,235,0.18)] sm:p-7"
+			>
+				<div class="space-y-5">
 						<div
-							class="flex flex-col gap-4 border-b border-white/10 pb-5 sm:flex-row sm:items-start sm:justify-between"
+							class="flex flex-col gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-start sm:justify-between"
 						>
 							<div class="min-w-0 space-y-2">
 								<h2
-									class="font-['Outfit','Inter',sans-serif] text-xl font-semibold break-words text-white sm:text-2xl"
+									class="font-['Outfit','Inter',sans-serif] text-xl font-semibold break-words text-slate-900 sm:text-2xl"
 								>
 									{uploadedJob.fileInfo?.name}
 								</h2>
-								<div class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+								<div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
 									<span>
 										Target:
-										<span class="font-semibold text-violet-300">
+										<span class="font-semibold text-blue-600">
 											{selectedContentType?.displayName || uploadedJob.contentType?.displayName}
 										</span>
 									</span>
 									<span
 										class="rounded-full border px-2.5 py-0.5 text-[11px] font-semibold {selectedContentType?.kind ===
 										'singleType'
-											? 'border-emerald-400/30 bg-emerald-500/10 text-emerald-300'
-											: 'border-violet-400/30 bg-violet-500/15 text-violet-200'}"
+											? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+											: 'border-blue-200 bg-blue-50 text-blue-700'}"
 									>
 										{selectedContentType?.kind === 'singleType' ? 'Single Type' : 'Collection Type'}
 									</span>
@@ -627,7 +468,7 @@
 
 							<button
 								type="button"
-								class="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 px-5 text-xs font-semibold text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
+								class="df-btn-secondary min-h-11 shrink-0 px-5 text-xs"
 								onclick={() => {
 									uploadedJob = null;
 									file = null;
@@ -638,17 +479,17 @@
 						</div>
 
 						<!-- Target Content Type Selector (Switchable before extraction) -->
-						<div class="space-y-3 rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+						<div class="space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
 							<div class="flex flex-wrap items-center justify-between gap-2">
 								<label
 									for="pre-extract-collection"
-									class="block text-sm font-semibold text-slate-200"
+									class="block text-sm font-semibold text-slate-800"
 								>
 									Target Strapi Content Type (Change before extraction if needed)
 								</label>
 								{#if selectedContentType?.draftAndPublish}
 									<span
-										class="rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300"
+										class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700"
 									>
 										Draft Mode Active
 									</span>
@@ -660,7 +501,7 @@
 									id="pre-extract-collection"
 									bind:value={selectedContentTypeUid}
 									onchange={(e) => onSelectCollection(e.currentTarget.value)}
-									class="min-h-12 w-full cursor-pointer appearance-none rounded-2xl border border-white/15 bg-[#0b0c1f] py-3 pr-11 pl-4 text-sm font-medium text-white [color-scheme:dark] transition hover:border-violet-400/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
+									class="df-input min-h-12 cursor-pointer appearance-none py-3 pr-11 pl-4 text-sm font-medium"
 								>
 									{#if collectionTypes.length > 0}
 										<optgroup label="Collection Types">
@@ -696,9 +537,9 @@
 
 						{#if uploadedJob.warnings && uploadedJob.warnings.length > 0}
 							<div
-								class="space-y-1.5 rounded-2xl border border-amber-400/30 bg-amber-500/10 p-4 text-sm text-amber-200"
+								class="space-y-1.5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800"
 							>
-								<div class="font-semibold text-amber-300">Parser Warnings:</div>
+								<div class="font-semibold text-amber-900">Parser Warnings:</div>
 								{#each uploadedJob.warnings as w}
 									<div>&bull; {w}</div>
 								{/each}
@@ -707,28 +548,28 @@
 
 						{#if extracting}
 							<div
-								class="space-y-3 rounded-3xl border border-violet-400/25 bg-violet-500/[0.07] p-6 text-center"
+								class="space-y-3 rounded-3xl border border-blue-200 bg-blue-50/70 p-6 text-center"
 								aria-live="polite"
 							>
 								<div
-									class="mx-auto h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-white/10"
+									class="mx-auto h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-blue-100"
 									aria-hidden="true"
 								>
 									<span
-										class="sweep block h-full w-2/5 rounded-full bg-[image:linear-gradient(90deg,#8f7cf9,#c4b8ff)]"
+										class="sweep block h-full w-2/5 rounded-full bg-[image:linear-gradient(90deg,#2563eb,#60a5fa)]"
 									></span>
 								</div>
-								<div class="font-['Outfit','Inter',sans-serif] text-base font-semibold text-white">
+								<div class="font-['Outfit','Inter',sans-serif] text-base font-semibold text-slate-900">
 									{extractStage}
 								</div>
-								<p class="text-xs text-slate-400">
+								<p class="text-xs text-slate-600">
 									Applying live Strapi schema constraints and extracting field data
 								</p>
 							</div>
 						{:else}
 							<button
 								type="button"
-								class="group inline-flex min-h-13 w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[image:linear-gradient(to_bottom,#8f7cf9,#6446e6)] px-6 text-sm font-semibold text-white shadow-[0_14px_36px_-14px_rgba(124,92,255,0.95)] ring-1 ring-white/20 transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
+								class="df-btn-primary group min-h-13 w-full px-6 text-sm"
 								onclick={startExtraction}
 							>
 								<span>Run AI Extraction</span>
@@ -744,9 +585,8 @@
 							</button>
 						{/if}
 					</div>
-				{/if}
-			</div>
-		</div>
+				</div>
+		{/if}
 	</div>
 </div>
 

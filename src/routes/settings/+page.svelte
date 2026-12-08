@@ -108,14 +108,42 @@
 			schemaRegisterError = err instanceof Error ? err.message : 'Invalid JSON format';
 		}
 	}
+
+	let inputPreviewUrl = $state(data.config?.previewUrl || '');
+	let previewSaveStatus = $state('');
+	let previewSaveError = $state('');
+	let savingPreview = $state(false);
+
+	async function savePreviewUrl() {
+		savingPreview = true;
+		previewSaveStatus = '';
+		previewSaveError = '';
+		try {
+			const res = await fetch('/api/content-manager/preview', {
+				method: 'PUT',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ previewUrl: inputPreviewUrl.trim() })
+			});
+			const json = await res.json();
+			if (!res.ok) throw new Error(json.error?.message || 'Failed to update preview URL.');
+			inputPreviewUrl = json.previewUrl || '';
+			previewSaveStatus = json.previewUrlConfigured
+				? 'Website preview URL updated.'
+				: 'Website preview URL cleared.';
+		} catch (err) {
+			previewSaveError = err instanceof Error ? err.message : String(err);
+		} finally {
+			savingPreview = false;
+		}
+	}
 </script>
 
 <div class="mx-auto w-full max-w-5xl space-y-6 px-4 py-6 sm:space-y-8 sm:px-6 sm:py-8">
 	<div class="space-y-1">
-		<h1 class="text-xl font-bold tracking-tight text-white sm:text-2xl">
+		<h1 class="font-['Outfit','Inter',sans-serif] text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
 			System Settings &amp; Configuration
 		</h1>
-		<p class="text-xs leading-relaxed text-slate-400 sm:text-sm">
+		<p class="text-xs leading-relaxed text-slate-600 sm:text-sm">
 			Manage external Strapi CMS connection, AI provider settings, and live content type schema
 			status.
 		</p>
@@ -123,9 +151,9 @@
 
 	<!-- 1. Connection Card -->
 	<section class="df-card space-y-5 p-4 sm:p-6">
-		<div class="border-b border-slate-800/80 pb-4">
-			<h2 class="text-sm font-bold text-white sm:text-base">Strapi CMS Connection</h2>
-			<p class="mt-1 text-xs leading-relaxed text-slate-400">
+		<div class="border-b border-slate-200 pb-4">
+			<h2 class="text-sm font-bold text-slate-900 sm:text-base">Strapi CMS Connection</h2>
+			<p class="mt-1 text-xs leading-relaxed text-slate-600">
 				Supports arbitrary valid Strapi base URLs. The selected Strapi instance is the single source
 				of truth.
 			</p>
@@ -134,18 +162,18 @@
 		<!-- Active Connection Info -->
 		<div class="grid grid-cols-1 gap-3 text-xs sm:grid-cols-3 sm:gap-4">
 			<div class="df-card-inset p-3.5">
-				<span class="mb-1.5 block text-[11px] font-medium text-slate-400"
+				<span class="mb-1.5 block text-[11px] font-medium text-slate-500"
 					>Active Strapi Base URL</span
 				>
-				<span class="font-mono font-medium break-all text-white">{config.strapiUrl}</span>
+				<span class="font-mono font-medium break-all text-slate-900">{config.strapiUrl}</span>
 			</div>
 			<div class="df-card-inset p-3.5">
-				<span class="mb-1.5 block text-[11px] font-medium text-slate-400">Detected Version</span>
-				<span class="font-mono font-bold text-indigo-300">Strapi {config.detectedVersion}.x</span>
+				<span class="mb-1.5 block text-[11px] font-medium text-slate-500">Detected Version</span>
+				<span class="font-mono font-bold text-blue-600">Strapi {config.detectedVersion}.x</span>
 			</div>
 			<div class="df-card-inset p-3.5">
-				<span class="mb-1.5 block text-[11px] font-medium text-slate-400">API Token Status</span>
-				<span class="font-mono font-bold {config.hasToken ? 'text-emerald-300' : 'text-rose-300'}">
+				<span class="mb-1.5 block text-[11px] font-medium text-slate-500">API Token Status</span>
+				<span class="font-mono font-bold {config.hasToken ? 'text-emerald-600' : 'text-rose-600'}">
 					{config.hasToken ? 'Configured (Server-Side Only)' : 'Missing'}
 				</span>
 			</div>
@@ -154,10 +182,10 @@
 		<!-- Switch / Test Dynamic Connection Form -->
 		<div class="df-card-inset space-y-4 p-4 sm:p-5">
 			<div class="space-y-1">
-				<h3 class="text-xs font-bold tracking-wider text-white uppercase">
+				<h3 class="text-xs font-bold tracking-wider text-slate-900 uppercase">
 					Connect to a Strapi Environment
 				</h3>
-				<p class="text-xs leading-relaxed text-slate-400">
+				<p class="text-xs leading-relaxed text-slate-600">
 					Enter your Strapi HTTPS URL and its API token, then save to connect. Use that
 					environment's own token whenever you switch.
 				</p>
@@ -165,7 +193,7 @@
 
 			<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
 				<div>
-					<label for="strapi-url-input" class="mb-1.5 block text-xs font-semibold text-slate-300">
+					<label for="strapi-url-input" class="mb-1.5 block text-xs font-semibold text-slate-700">
 						Strapi Base URL
 					</label>
 					<input
@@ -178,7 +206,7 @@
 				</div>
 
 				<div>
-					<label for="strapi-token-input" class="mb-1.5 block text-xs font-semibold text-slate-300">
+					<label for="strapi-token-input" class="mb-1.5 block text-xs font-semibold text-slate-700">
 						API Token (Required when switching environments)
 					</label>
 					<input
@@ -217,8 +245,8 @@
 			<div
 				role="status"
 				class="space-y-2.5 rounded-xl border p-4 text-xs {testResult.success
-					? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-200'
-					: 'border-rose-500/35 bg-rose-500/10 text-rose-200'}"
+					? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+					: 'border-rose-200 bg-rose-50 text-rose-800'}"
 			>
 				<div class="flex flex-wrap items-center justify-between gap-2 text-sm font-bold">
 					<span
@@ -227,8 +255,8 @@
 					{#if testResult.status}
 						<span
 							class="rounded-md px-2 py-0.5 font-mono text-[11px] {testResult.success
-								? 'bg-emerald-500/20 text-emerald-200'
-								: 'bg-rose-500/20 text-rose-200'}"
+								? 'bg-emerald-100 text-emerald-700'
+								: 'bg-rose-100 text-rose-700'}"
 						>
 							HTTP {testResult.status}
 						</span>
@@ -237,42 +265,42 @@
 
 				<p
 					class="text-xs leading-relaxed {testResult.success
-						? 'text-emerald-200'
-						: 'text-rose-200'}"
+						? 'text-emerald-700'
+						: 'text-rose-700'}"
 				>
 					{testResult.message}
 				</p>
 
 				{#if testResult.errorCode}
-					<div class="font-mono text-[11px] text-slate-300">
-						Error Code: <strong class="text-rose-300">{testResult.errorCode}</strong>
+					<div class="font-mono text-[11px] text-slate-600">
+						Error Code: <strong class="text-rose-700">{testResult.errorCode}</strong>
 					</div>
 				{/if}
 
 				{#if testResult.normalizedUrl}
-					<div class="font-mono text-[11px] break-all text-slate-300">
-						Normalized URL: <strong class="text-white">{testResult.normalizedUrl}</strong>
+					<div class="font-mono text-[11px] break-all text-slate-600">
+						Normalized URL: <strong class="text-slate-900">{testResult.normalizedUrl}</strong>
 						{#if testResult.durationMs}
-							<span class="text-slate-400">({testResult.durationMs}ms)</span>
+							<span class="text-slate-500">({testResult.durationMs}ms)</span>
 						{/if}
 					</div>
 				{/if}
 
 				{#if testResult.success}
 					<div
-						class="grid grid-cols-1 gap-2 pt-1.5 font-mono text-[11px] text-slate-200 sm:grid-cols-2 md:grid-cols-4"
+						class="grid grid-cols-1 gap-2 pt-1.5 font-mono text-[11px] text-slate-700 sm:grid-cols-2 md:grid-cols-4"
 					>
-						<div>Status: <strong class="text-emerald-300">● Connected</strong></div>
+						<div>Status: <strong class="text-emerald-700">● Connected</strong></div>
 						<div>
-							Version: <strong class="text-indigo-300">Strapi {testResult.version || '5'}.x</strong>
+							Version: <strong class="text-blue-700">Strapi {testResult.version || '5'}.x</strong>
 						</div>
 						<div>
-							Content Types: <strong class="text-white"
+							Content Types: <strong class="text-slate-900"
 								>{testResult.contentTypesCount || 0} discovered</strong
 							>
 						</div>
 						<div>
-							Components: <strong class="text-white"
+							Components: <strong class="text-slate-900"
 								>{testResult.componentsCount || 0} discovered</strong
 							>
 						</div>
@@ -284,17 +312,17 @@
 
 	<!-- 2. AI Provider Card -->
 	<section class="df-card space-y-4 p-4 sm:p-6">
-		<h2 class="border-b border-slate-800/80 pb-3 text-sm font-bold text-white sm:text-base">
+		<h2 class="border-b border-slate-200 pb-3 text-sm font-bold text-slate-900 sm:text-base">
 			AI Engine Configuration
 		</h2>
 		<div class="grid grid-cols-1 gap-3 text-xs sm:grid-cols-2 sm:gap-4">
 			<div class="df-card-inset p-3.5">
-				<span class="mb-1.5 block text-[11px] font-medium text-slate-400">Active Provider</span>
-				<span class="font-mono font-bold text-white uppercase">{config.aiProvider}</span>
+				<span class="mb-1.5 block text-[11px] font-medium text-slate-500">Active Provider</span>
+				<span class="font-mono font-bold text-slate-900 uppercase">{config.aiProvider}</span>
 			</div>
 			<div class="df-card-inset p-3.5">
-				<span class="mb-1.5 block text-[11px] font-medium text-slate-400">Model</span>
-				<span class="font-mono font-bold break-all text-indigo-300">{config.geminiModel}</span>
+				<span class="mb-1.5 block text-[11px] font-medium text-slate-500">Model</span>
+				<span class="font-mono font-bold break-all text-blue-600">{config.geminiModel}</span>
 			</div>
 		</div>
 	</section>
@@ -302,17 +330,17 @@
 	<!-- 3. Discovered Content Types -->
 	<section class="df-card space-y-4 p-4 sm:p-6">
 		<div
-			class="flex flex-col gap-3 border-b border-slate-800/80 pb-4 sm:flex-row sm:items-center sm:justify-between"
+			class="flex flex-col gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:items-center sm:justify-between"
 		>
 			<div class="min-w-0 space-y-1">
-				<h2 class="text-sm font-bold text-white sm:text-base">Live Discovered Content Types</h2>
-				<p class="text-xs break-all text-slate-400">
+				<h2 class="text-sm font-bold text-slate-900 sm:text-base">Live Discovered Content Types</h2>
+				<p class="text-xs break-all text-slate-600">
 					Single Source of Truth:
-					<span class="font-mono font-semibold text-emerald-300">{config.strapiUrl}</span>
+					<span class="font-mono font-semibold text-emerald-700">{config.strapiUrl}</span>
 				</p>
 			</div>
 			<span
-				class="w-fit shrink-0 rounded-full border border-slate-800 bg-[#0b0e14] px-3 py-1 font-mono text-xs text-slate-300 tabular-nums"
+				class="w-fit shrink-0 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-mono text-xs text-slate-700 tabular-nums"
 			>
 				{contentTypes.length} types loaded
 			</span>
@@ -320,21 +348,21 @@
 
 		<div class="grid grid-cols-1 gap-3 md:grid-cols-2">
 			{#each contentTypes as ct}
-				<div class="df-card-inset space-y-2 p-4 transition hover:border-slate-700/80">
+				<div class="df-card-inset space-y-2 p-4 transition hover:border-slate-300">
 					<div class="flex flex-wrap items-center justify-between gap-2">
-						<span class="text-sm font-bold text-white">{ct.displayName}</span>
+						<span class="text-sm font-bold text-slate-900">{ct.displayName}</span>
 						<span
 							class="rounded-md border px-2 py-0.5 font-mono text-[10px] font-medium {ct.kind ===
 							'singleType'
-								? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
-								: 'border-indigo-500/30 bg-indigo-500/10 text-indigo-300'}"
+								? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+								: 'border-blue-200 bg-blue-50 text-blue-700'}"
 						>
 							{ct.kind === 'singleType' ? 'Single Type' : 'Collection Type'} &bull; {ct.singularName}
 						</span>
 					</div>
-					<div class="text-[11px] text-slate-400 tabular-nums">
+					<div class="text-[11px] text-slate-500 tabular-nums">
 						{Object.keys(ct.attributes || {}).length} mappable attributes &bull; Draft &amp; Publish:
-						<span class="font-medium text-slate-300">{ct.draftAndPublish ? 'Yes' : 'No'}</span>
+						<span class="font-medium text-slate-700">{ct.draftAndPublish ? 'Yes' : 'No'}</span>
 					</div>
 				</div>
 			{/each}
@@ -343,11 +371,11 @@
 
 	<!-- 4. Manual Schema Tool -->
 	<section class="df-card space-y-4 p-4 sm:p-6">
-		<div class="border-b border-slate-800/80 pb-3">
-			<h2 class="text-sm font-bold text-white sm:text-base">
+		<div class="border-b border-slate-200 pb-3">
+			<h2 class="text-sm font-bold text-slate-900 sm:text-base">
 				Custom Schema Preview / Registration
 			</h2>
-			<p class="mt-1 text-xs leading-relaxed text-slate-400">
+			<p class="mt-1 text-xs leading-relaxed text-slate-600">
 				Allows registering or testing custom schemas during offline prototyping.
 			</p>
 		</div>
@@ -355,7 +383,7 @@
 		{#if schemaRegisterStatus}
 			<div
 				role="status"
-				class="rounded-xl border border-emerald-500/35 bg-emerald-500/10 p-3.5 text-xs text-emerald-200"
+				class="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-800"
 			>
 				{schemaRegisterStatus}
 			</div>
@@ -363,7 +391,7 @@
 		{#if schemaRegisterError}
 			<div
 				role="alert"
-				class="rounded-xl border border-rose-500/35 bg-rose-500/10 p-3.5 text-xs text-rose-200"
+				class="rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-800"
 			>
 				{schemaRegisterError}
 			</div>
@@ -371,7 +399,7 @@
 
 		<div class="space-y-4 text-xs">
 			<div>
-				<label for="schema-json" class="mb-1.5 block font-semibold text-slate-300">
+				<label for="schema-json" class="mb-1.5 block font-semibold text-slate-700">
 					Content Type Schema JSON
 				</label>
 				<textarea
@@ -383,7 +411,7 @@
 			</div>
 
 			<div>
-				<label for="components-json" class="mb-1.5 block font-semibold text-slate-300">
+				<label for="components-json" class="mb-1.5 block font-semibold text-slate-700">
 					Components Map JSON (optional)
 				</label>
 				<textarea
@@ -404,4 +432,47 @@
 			</button>
 		</div>
 	</section>
+
+	{#if config.isSuperAdmin}
+		<!-- Website Preview Configuration -->
+		<section class="df-card space-y-4 p-4 sm:p-6">
+			<div class="border-b border-slate-200 pb-3">
+				<h2 class="text-sm font-bold text-slate-900 sm:text-base">Website Preview Integration</h2>
+				<p class="mt-1 text-xs leading-relaxed text-slate-600">
+					Configure your website frontend&apos;s draft preview endpoint for the Content Manager split-screen preview.
+				</p>
+			</div>
+
+			<div class="space-y-3">
+				<div>
+					<label for="preview-url-input" class="mb-1.5 block text-xs font-medium text-slate-700">
+						Website Preview Endpoint URL
+					</label>
+					<input
+						id="preview-url-input"
+						type="url"
+						bind:value={inputPreviewUrl}
+						placeholder="https://your-website.com/api/preview"
+						class="df-input px-3 py-2 text-xs"
+					/>
+				</div>
+
+				{#if previewSaveStatus}
+					<p class="text-xs text-emerald-600">{previewSaveStatus}</p>
+				{/if}
+				{#if previewSaveError}
+					<p class="text-xs text-rose-600">{previewSaveError}</p>
+				{/if}
+
+				<button
+					type="button"
+					disabled={savingPreview}
+					onclick={savePreviewUrl}
+					class="df-btn-secondary px-4 py-2 text-xs"
+				>
+					{savingPreview ? 'Saving...' : 'Save Preview URL'}
+				</button>
+			</div>
+		</section>
+	{/if}
 </div>

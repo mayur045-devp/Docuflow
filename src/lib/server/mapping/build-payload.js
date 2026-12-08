@@ -281,23 +281,29 @@ export function buildStrapiPayload(rawData, contentTypeDef, adapter, options = {
 			}
 
 			case 'media': {
+				const extractMediaId = (item) => {
+					if (item === null || item === undefined || item === '') return null;
+					if (typeof item === 'number') return item;
+					if (typeof item === 'object') {
+						if (item.$docImage) return null;
+						if (typeof item.id === 'number') return item.id;
+						if (typeof item.id === 'string' && /^\d+$/.test(item.id)) return Number(item.id);
+						return null;
+					}
+					if (typeof item === 'string') {
+						const trimmed = item.trim();
+						if (!trimmed || trimmed.startsWith('img-')) return null;
+						return /^\d+$/.test(trimmed) ? Number(trimmed) : trimmed;
+					}
+					return null;
+				};
+
 				if (Array.isArray(value)) {
-					const validMedia = value.filter(
-						(v) => v !== null && v !== undefined && v !== '' && !String(v).startsWith('img-')
-					);
+					const validMedia = value.map(extractMediaId).filter((v) => v !== null);
 					payload[key] = validMedia.length > 0 ? validMedia : [];
-				} else if (typeof value === 'object' && value?.$docImage) {
-					payload[key] = null;
-				} else if (typeof value === 'number') {
-					payload[key] = value;
-				} else if (
-					typeof value === 'string' &&
-					value.trim() &&
-					!value.startsWith('img-')
-				) {
-					payload[key] = value.trim();
 				} else {
-					payload[key] = attr.multiple ? [] : null;
+					const resolvedId = extractMediaId(value);
+					payload[key] = attr.multiple ? (resolvedId !== null ? [resolvedId] : []) : resolvedId;
 				}
 				break;
 			}

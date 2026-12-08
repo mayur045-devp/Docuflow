@@ -1,19 +1,19 @@
 @import 'tailwindcss';
 
 :root {
-	--df-bg: #090b10;
-	--df-surface: #0f131a;
-	--df-surface-muted: #0b0e14;
-	--df-surface-elevated: #151b24;
-	--df-border: rgba(148, 163, 184, 0.14);
-	--df-border-strong: rgba(148, 163, 184, 0.24);
-	--df-accent: #6366f1;
-	--df-accent-hover: #818cf8;
-	--df-text-primary: #f8fafc;
-	--df-text-secondary: #cbd5e1;
-	--df-text-muted: #94a3b8;
-	--df-text-subtle: #64748b;
-	color-scheme: dark;
+	--df-bg: #f1f5f9;
+	--df-surface: #ffffff;
+	--df-surface-muted: #f8fafc;
+	--df-surface-elevated: #ffffff;
+	--df-border: #e2e8f0;
+	--df-border-strong: #cbd5e1;
+	--df-accent: #2563eb;
+	--df-accent-hover: #1d4ed8;
+	--df-text-primary: #0f172a;
+	--df-text-secondary: #334155;
+	--df-text-muted: #64748b;
+	--df-text-subtle: #94a3b8;
+	color-scheme: light;
 }
 
 @layer base {
@@ -41,11 +41,11 @@
 	}
 
 	*:focus-visible {
-		outline: 2px solid #818cf8;
+		outline: 2px solid #2563eb;
 		outline-offset: 2px;
 	}
 
-	/* Refined subtle dark scrollbars */
+	/* Refined subtle scrollbars */
 	::-webkit-scrollbar {
 		width: 8px;
 		height: 8px;
@@ -56,23 +56,23 @@
 	}
 
 	::-webkit-scrollbar-thumb {
-		background: rgba(148, 163, 184, 0.2);
+		background: rgba(100, 116, 139, 0.28);
 		border-radius: 9999px;
 	}
 
 	::-webkit-scrollbar-thumb:hover {
-		background: rgba(148, 163, 184, 0.35);
+		background: rgba(100, 116, 139, 0.45);
 	}
 }
 
 @layer components {
 	.df-card {
-		border-radius: 1rem;
+		border-radius: 1.125rem;
 		border: 1px solid var(--df-border);
 		background-color: var(--df-surface);
 		box-shadow:
-			0 1px 2px rgba(0, 0, 0, 0.3),
-			0 12px 32px -16px rgba(0, 0, 0, 0.6);
+			0 1px 3px rgba(15, 23, 42, 0.05),
+			0 12px 32px -16px rgba(15, 23, 42, 0.1);
 	}
 
 	.df-card-inset {
@@ -84,9 +84,9 @@
 	.df-input {
 		width: 100%;
 		border-radius: 0.75rem;
-		border: 1px solid rgba(148, 163, 184, 0.22);
-		background-color: var(--df-surface-muted);
-		color: #f1f5f9;
+		border: 1px solid #cbd5e1;
+		background-color: #ffffff;
+		color: #0f172a;
 		transition:
 			border-color 150ms ease,
 			box-shadow 150ms ease,
@@ -94,16 +94,16 @@
 	}
 
 	.df-input::placeholder {
-		color: #64748b;
+		color: #94a3b8;
 	}
 
 	.df-input:hover:not(:disabled) {
-		border-color: rgba(148, 163, 184, 0.34);
+		border-color: #94a3b8;
 	}
 
 	.df-input:focus {
-		border-color: #6366f1;
-		box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+		border-color: #2563eb;
+		box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 		outline: none;
 	}
 
@@ -113,14 +113,14 @@
 		justify-content: center;
 		gap: 0.5rem;
 		min-height: 2.375rem;
-		border-radius: 0.75rem;
-		background-color: #4f46e5;
+		border-radius: 9999px;
+		background-color: #2563eb;
 		color: #ffffff;
 		font-weight: 600;
 		cursor: pointer;
 		box-shadow:
-			0 1px 2px rgba(0, 0, 0, 0.25),
-			inset 0 1px 0 rgba(255, 255, 255, 0.14);
+			0 2px 6px rgba(37, 99, 235, 0.25),
+			inset 0 1px 0 rgba(255, 255, 255, 0.2);
 		transition:
 			background-color 150ms ease,
 			transform 100ms ease,
@@ -129,10 +129,10 @@
 	}
 
 	.df-btn-primary:hover:not(:disabled) {
-		background-color: #6366f1;
+		background-color: #1d4ed8;
 		box-shadow:
-			0 4px 14px -4px rgba(99, 102, 241, 0.45),
-			inset 0 1px 0 rgba(255, 255, 255, 0.18);
+			0 6px 16px -4px rgba(37, 99, 235, 0.38),
+			inset 0 1px 0 rgba(255, 255, 255, 0.25);
 	}
 
 	.df-btn-primary:active:not(:disabled) {
@@ -150,10 +150,10 @@
 		justify-content: center;
 		gap: 0.5rem;
 		min-height: 2.375rem;
-		border-radius: 0.75rem;
-		border: 1px solid rgba(148, 163, 184, 0.22);
-		background-color: var(--df-surface-elevated);
-		color: #e2e8f0;
+		border-radius: 9999px;
+		border: 1px solid #cbd5e1;
+		background-color: #ffffff;
+		color: #1e293b;
 		font-weight: 600;
 		cursor: pointer;
 		transition:
@@ -165,9 +165,9 @@
 	}
 
 	.df-btn-secondary:hover:not(:disabled) {
-		background-color: #1c2430;
-		border-color: rgba(148, 163, 184, 0.36);
-		color: #ffffff;
+		background-color: #f1f5f9;
+		border-color: #94a3b8;
+		color: #0f172a;
 	}
 
 	.df-btn-secondary:active:not(:disabled) {
@@ -181,7 +181,7 @@
 
 	/* RichTextEditor preview typography */
 	.df-richtext-preview {
-		color: #e2e8f0;
+		color: #1e293b;
 		line-height: 1.65;
 	}
 
@@ -189,7 +189,7 @@
 	.df-richtext-preview h2,
 	.df-richtext-preview h3,
 	.df-richtext-preview h4 {
-		color: #f8fafc;
+		color: #0f172a;
 		font-weight: 700;
 		margin-top: 1em;
 		margin-bottom: 0.4em;
@@ -231,14 +231,14 @@
 	}
 
 	.df-richtext-preview a {
-		color: #818cf8;
+		color: #2563eb;
 		text-decoration: underline;
 	}
 
 	.df-richtext-preview blockquote {
-		border-left: 2px solid #6366f1;
+		border-left: 2px solid #2563eb;
 		padding-left: 0.75rem;
-		color: #94a3b8;
+		color: #475569;
 		font-style: italic;
 		margin: 0.65em 0;
 	}
@@ -252,15 +252,192 @@
 
 	.df-richtext-preview th,
 	.df-richtext-preview td {
-		border: 1px solid rgba(148, 163, 184, 0.2);
+		border: 1px solid #cbd5e1;
 		padding: 0.375rem 0.5rem;
 		text-align: left;
 	}
 
 	.df-richtext-preview th {
-		background-color: rgba(15, 23, 42, 0.8);
+		background-color: #f1f5f9;
 		font-weight: 600;
-		color: #f8fafc;
+		color: #0f172a;
+	}
+
+	/* Scoped Light Theme for Content Manager */
+	.cm-theme-light {
+		background-color: rgba(255, 255, 255, 0.85);
+		color: #0f172a;
+		border-radius: 1.25rem;
+		border: 1px solid #e2e8f0;
+		box-shadow: 0 12px 36px -18px rgba(15, 23, 42, 0.12);
+		color-scheme: light;
+	}
+
+	.cm-theme-light .df-card {
+		background-color: #ffffff;
+		border-color: #e2e8f0;
+		color: #0f172a;
+		box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+	}
+
+	.cm-theme-light .df-card-inset {
+		background-color: #f8fafc;
+		border-color: #e2e8f0;
+		color: #0f172a;
+	}
+
+	.cm-theme-light .df-input {
+		background-color: #ffffff;
+		border-color: #cbd5e1;
+		color: #0f172a;
+	}
+
+	.cm-theme-light .df-input::placeholder {
+		color: #94a3b8;
+	}
+
+	.cm-theme-light .df-btn-secondary {
+		background-color: #ffffff;
+		border-color: #cbd5e1;
+		color: #1e293b;
+	}
+
+	.cm-theme-light .df-btn-secondary:hover:not(:disabled) {
+		background-color: #f1f5f9;
+		border-color: #94a3b8;
+		color: #0f172a;
+	}
+
+	.cm-theme-light .text-white {
+		color: #0f172a !important;
+	}
+
+	.cm-theme-light .df-btn-primary,
+	.cm-theme-light .df-btn-primary span,
+	.cm-theme-light .bg-indigo-600,
+	.cm-theme-light .bg-emerald-600 {
+		color: #ffffff !important;
+	}
+
+	.cm-theme-light .bg-indigo-600 {
+		background-color: #2563eb !important;
+	}
+
+	.cm-theme-light .text-slate-100,
+	.cm-theme-light .text-slate-200,
+	.cm-theme-light .text-slate-300 {
+		color: #1e293b !important;
+	}
+
+	.cm-theme-light .text-slate-400,
+	.cm-theme-light .text-slate-500 {
+		color: #475569 !important;
+	}
+
+	.cm-theme-light .bg-\[\#0b0e14\],
+	.cm-theme-light .bg-\[\#0b0e14\]\/70,
+	.cm-theme-light .bg-\[\#0b0e14\]\/60,
+	.cm-theme-light .bg-\[\#090b10\],
+	.cm-theme-light .bg-\[\#07090e\] {
+		background-color: #f8fafc !important;
+	}
+
+	.cm-theme-light .bg-\[\#0f131a\],
+	.cm-theme-light .bg-\[\#0f131a\]\/60,
+	.cm-theme-light .bg-\[\#0f131a\]\/70,
+	.cm-theme-light .bg-\[\#0f131a\]\/80,
+	.cm-theme-light .bg-\[\#151b24\]\/70,
+	.cm-theme-light .bg-\[\#151b24\]\/80 {
+		background-color: #f1f5f9 !important;
+	}
+
+	.cm-theme-light .border-slate-800,
+	.cm-theme-light .border-slate-800\/90,
+	.cm-theme-light .border-slate-800\/80,
+	.cm-theme-light .border-slate-800\/70,
+	.cm-theme-light .border-slate-800\/60,
+	.cm-theme-light .border-slate-700\/80,
+	.cm-theme-light .border-slate-700\/70 {
+		border-color: #e2e8f0 !important;
+	}
+
+	.cm-theme-light .bg-\[\#0b0e14\]\/45,
+	.cm-theme-light .bg-\[\#0b0e14\]\/40,
+	.cm-theme-light .bg-\[\#0f131a\]\/45 {
+		background-color: #f8fafc !important;
+	}
+
+	.cm-theme-light .bg-slate-800,
+	.cm-theme-light .bg-slate-800\/80,
+	.cm-theme-light .bg-slate-900\/70 {
+		background-color: #e2e8f0 !important;
+		color: #334155 !important;
+	}
+
+	.cm-theme-light .text-emerald-300,
+	.cm-theme-light .text-emerald-200 {
+		color: #047857 !important;
+	}
+
+	.cm-theme-light .text-amber-300,
+	.cm-theme-light .text-amber-200,
+	.cm-theme-light .text-amber-100 {
+		color: #b45309 !important;
+	}
+
+	.cm-theme-light .text-rose-300,
+	.cm-theme-light .text-rose-200 {
+		color: #be123c !important;
+	}
+
+	.cm-theme-light .text-indigo-300,
+	.cm-theme-light .text-indigo-200,
+	.cm-theme-light .text-violet-300 {
+		color: #2563eb !important;
+	}
+
+	/* Scoped Editorial Studio Dark Theme for Content Manager */
+	.cm-theme-dark {
+		background: linear-gradient(165deg, rgba(17, 24, 39, 0.96) 0%, rgba(10, 14, 23, 0.99) 100%);
+		color: #f1f5f9;
+		color-scheme: dark;
+		border-radius: 1.25rem;
+		border: 1px solid rgba(99, 102, 241, 0.22);
+		box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.75);
+	}
+
+	.cm-theme-dark .df-card {
+		background: rgba(15, 20, 32, 0.92);
+		border-color: rgba(148, 163, 184, 0.14);
+		color: #f1f5f9;
+		box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.6);
+	}
+
+	.cm-theme-dark .df-input {
+		background-color: #0b0e14;
+		border-color: rgba(148, 163, 184, 0.22);
+		color: #f1f5f9;
+	}
+
+	.cm-theme-dark .df-btn-secondary {
+		background-color: #151b24;
+		border-color: rgba(148, 163, 184, 0.22);
+		color: #e2e8f0;
+	}
+
+	.cm-theme-dark .df-btn-secondary:hover:not(:disabled) {
+		background-color: #1c2430;
+		color: #ffffff;
+	}
+
+	.cm-theme-dark .df-preview-shell {
+		background: #0b101b;
+		border-color: rgba(148, 163, 184, 0.16);
+	}
+
+	.cm-theme-dark .df-preview-toolbar {
+		background: rgba(17, 23, 38, 0.96);
+		border-color: rgba(148, 163, 184, 0.14);
 	}
 }
 

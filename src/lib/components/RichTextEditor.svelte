@@ -3,12 +3,13 @@
 	 * @type {{
 	 *   id?: string,
 	 *   value?: string,
+	 *   simpleMode?: boolean,
 	 *   onchange?: (val: string) => void
 	 * }}
 	 */
-	let { id = 'richtext-editor', value = $bindable(''), onchange } = $props();
+	let { id = 'richtext-editor', value = $bindable(''), simpleMode = false, onchange } = $props();
 
-	let mode = $state('editor'); // 'editor' | 'preview'
+	let mode = $state(simpleMode ? 'preview' : 'editor'); // 'editor' | 'preview'
 	let textareaEl = $state(null);
 
 	function updateVal(newVal) {
@@ -119,7 +120,7 @@
 					: 'text-slate-400 hover:text-white'}"
 				onclick={() => (mode = 'editor')}
 			>
-				HTML
+				{simpleMode ? 'Edit' : 'HTML'}
 			</button>
 			<button
 				type="button"
@@ -128,7 +129,7 @@
 					: 'text-slate-400 hover:text-white'}"
 				onclick={() => (mode = 'preview')}
 			>
-				Preview
+				{simpleMode ? 'Formatted' : 'Preview'}
 			</button>
 		</div>
 	</div>

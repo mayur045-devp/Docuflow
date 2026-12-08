@@ -25,11 +25,11 @@
 <div class="df-card flex h-full min-h-[360px] flex-col overflow-hidden">
 	<!-- Header -->
 	<div
-		class="flex flex-col gap-2.5 border-b border-slate-800/80 bg-[#0b0e14] px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+		class="flex flex-col gap-2.5 border-b border-slate-200 bg-slate-50/80 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
 	>
 		<div class="flex items-center gap-2">
 			<span class="h-2 w-2 shrink-0 rounded-full bg-emerald-500"></span>
-			<h3 class="text-sm font-semibold text-slate-100">Source Document</h3>
+			<h3 class="font-['Outfit','Inter',sans-serif] text-sm font-bold text-slate-900">Source Document</h3>
 			<span class="font-mono text-xs text-slate-500 tabular-nums">({blocks.length} blocks)</span>
 		</div>
 
@@ -77,8 +77,8 @@
 					id={`source-block-${block.id}`}
 					class="group rounded-xl border p-3.5 transition-all duration-150
 						{isHighlighted(block.id)
-						? 'border-indigo-400/70 bg-indigo-500/12 ring-2 ring-indigo-500/25'
-						: 'border-slate-800/80 bg-[#0b0e14]/70 hover:border-slate-700'}"
+						? 'border-blue-400 bg-blue-50/80 ring-2 ring-blue-500/20'
+						: 'border-slate-200 bg-slate-50/60 hover:border-slate-300'}"
 				>
 					<!-- Block Metadata Strip -->
 					<div class="mb-2 flex flex-wrap items-center justify-between gap-2">
@@ -88,7 +88,7 @@
 						<div class="flex items-center gap-1.5">
 							{#if block.inferredHeading}
 								<span
-									class="rounded-md border border-amber-500/35 bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-semibold text-amber-300 uppercase"
+									class="rounded-md border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[9px] font-semibold text-amber-700 uppercase"
 								>
 									Inferred H{block.level}
 								</span>
@@ -96,8 +96,8 @@
 							<span
 								class="rounded-md border px-1.5 py-0.5 font-mono text-[10px] font-semibold transition-colors
 									{isHighlighted(block.id)
-									? 'border-indigo-400 bg-indigo-600 text-white'
-									: 'border-slate-700/80 bg-slate-800/80 text-slate-400 group-hover:text-slate-200'}"
+									? 'border-blue-500 bg-blue-600 text-white'
+									: 'border-slate-200 bg-white text-slate-500 group-hover:text-slate-700'}"
 							>
 								{block.id}
 							</span>
@@ -107,50 +107,50 @@
 					<!-- Block Content Rendering -->
 					{#if block.type === 'heading'}
 						<div
-							class="font-bold tracking-tight break-words text-white
+							class="font-bold tracking-tight break-words text-slate-900
 								{block.level === 1
-								? 'border-b border-indigo-500/20 pb-1.5 text-base text-indigo-200 sm:text-lg'
+								? 'border-b border-blue-200 pb-1.5 text-base text-blue-700 sm:text-lg'
 								: block.level === 2
-									? 'text-sm text-slate-100 sm:text-base'
-									: 'text-sm text-slate-200'}"
+									? 'text-sm text-slate-900 sm:text-base'
+									: 'text-sm text-slate-800'}"
 						>
 							{block.text}
 						</div>
 					{:else if block.type === 'paragraph'}
-						<p class="text-[13px] leading-relaxed break-words whitespace-pre-wrap text-slate-300">
+						<p class="text-[13px] leading-relaxed break-words whitespace-pre-wrap text-slate-700">
 							{block.text}
 						</p>
 					{:else if block.type === 'quote'}
 						<blockquote
-							class="my-1 border-l-2 border-indigo-500 pl-3 text-[13px] text-slate-300 italic"
+							class="my-1 border-l-2 border-blue-500 pl-3 text-[13px] text-slate-600 italic"
 						>
 							{block.text}
 						</blockquote>
 					{:else if block.type === 'list'}
-						<ul class="my-1 space-y-1.5 text-[13px] text-slate-300">
+						<ul class="my-1 space-y-1.5 text-[13px] text-slate-700">
 							{#each block.items || [] as item}
 								<li
 									class="flex items-start gap-2"
 									style="margin-left: {Math.min((item.level || 0) * 14, 42)}px"
 								>
-									<span class="font-bold text-indigo-400">&bull;</span>
+									<span class="font-bold text-blue-600">&bull;</span>
 									<span class="break-words">{item.text}</span>
 								</li>
 							{/each}
 						</ul>
 					{:else if block.type === 'table'}
-						<div class="my-1 overflow-x-auto rounded-lg border border-slate-800 bg-[#090b10]">
-							<table class="min-w-full divide-y divide-slate-800 text-xs">
+						<div class="my-1 overflow-x-auto rounded-lg border border-slate-200 bg-white">
+							<table class="min-w-full divide-y divide-slate-200 text-xs">
 								{#if block.rows && block.rows.length > 0}
-									<tbody class="divide-y divide-slate-800/60">
+									<tbody class="divide-y divide-slate-200">
 										{#each block.rows as row, rIdx}
 											<tr
 												class={rIdx === 0 && block.headerRow
-													? 'bg-[#151b24] font-semibold text-slate-100'
-													: 'text-slate-300'}
+													? 'bg-slate-100 font-semibold text-slate-900'
+													: 'text-slate-700'}
 											>
 												{#each row as cell}
-													<td class="border-r border-slate-800/60 px-2.5 py-1.5 last:border-0">
+													<td class="border-r border-slate-200 px-2.5 py-1.5 last:border-0">
 														{cell}
 													</td>
 												{/each}
