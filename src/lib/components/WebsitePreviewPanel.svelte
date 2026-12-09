@@ -37,6 +37,8 @@
 	let viewport = $state('desktop'); // 'desktop' | 'tablet' | 'mobile'
 	let previewTab = $state('website'); // 'website' | 'payload'
 	let selectMode = $state(false);
+	let pagePickerOpen = $state(false);
+	let pageSearch = $state('');
 	let hoverLockMode = $state('live'); // 'live' | 'before' | 'freeze'
 	let iframeRef = $state(null);
 	let previewStageRef = $state(null);
@@ -53,7 +55,11 @@
 	let canGoForward = $derived(historyIndex >= 0 && historyIndex < historyStack.length - 1);
 	let groupedPageOptions = $derived.by(() => {
 		const groups = new Map();
-		for (const opt of pageOptions || []) {
+		const query = pageSearch.trim().toLowerCase();
+		const filteredOptions = (pageOptions || []).filter((opt) =>
+			!query || `${opt.label} ${opt.path} ${opt.group || ''}`.toLowerCase().includes(query)
+		);
+		for (const opt of filteredOptions) {
 			const g = opt.group || 'Pages';
 			if (!groups.has(g)) groups.set(g, []);
 			groups.get(g).push(opt);
@@ -273,29 +279,33 @@
 				{#if previewState?.previewUrlConfigured}
 					{#if previewTab === 'website'}
 						{#if pageOptions.length > 0}
-							<select
-								aria-label="Select website page"
-								value={pageOptions.some((opt) => opt.path === customPath) ? customPath : ''}
-								onchange={(e) => {
-									const next = e.currentTarget.value;
-									if (!next) return;
-									customPath = next;
-									refreshPreview(next, true);
-								}}
-								disabled={loading}
-								class="max-w-[175px] cursor-pointer truncate rounded-lg border border-slate-700/80 bg-[#090b10] px-2.5 py-1 text-[11px] font-medium text-slate-200 transition hover:border-indigo-500/60 focus:outline-none disabled:opacity-50"
-							>
-								{#if !pageOptions.some((opt) => opt.path === customPath)}
-									<option value="">{customPath || 'Select page...'}</option>
+							<div class="relative">
+								<button type="button" aria-label="Select website page" aria-expanded={pagePickerOpen}
+									onclick={() => { pagePickerOpen = !pagePickerOpen; pageSearch = ''; }} disabled={loading}
+									class="max-w-[190px] cursor-pointer truncate rounded-lg border border-slate-700/80 bg-[#090b10] px-2.5 py-1 text-[11px] font-medium text-slate-200 transition hover:border-indigo-500/60 disabled:opacity-50">
+									{pageOptions.find((opt) => opt.path === customPath)?.label || customPath || 'Select page'}
+								</button>
+								{#if pagePickerOpen}
+									<div class="absolute right-0 top-full z-50 mt-1 w-80 rounded-xl border border-slate-700 bg-[#0b0e14] p-2 shadow-2xl">
+										<input type="search" bind:value={pageSearch} placeholder="Search pages..." aria-label="Search website pages"
+											class="mb-2 w-full rounded-lg border border-slate-700 bg-[#090b10] px-3 py-2 text-xs text-slate-100 outline-none focus:border-indigo-500" />
+										<div class="max-h-72 overflow-y-auto">
+											{#if groupedPageOptions.length === 0}
+												<div class="px-2 py-3 text-xs text-slate-400">No pages found</div>
+											{/if}
+											{#each groupedPageOptions as [groupName, opts]}
+												<div class="px-2 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-wide text-slate-500">{groupName}</div>
+												{#each opts as opt}
+													<button type="button" onclick={() => { customPath = opt.path; pagePickerOpen = false; pageSearch = ''; refreshPreview(opt.path, true); }}
+														class="block w-full rounded-md px-2 py-1.5 text-left text-xs text-slate-200 hover:bg-indigo-600/25 hover:text-white">
+														<span class="block truncate">{opt.label}</span><span class="block truncate font-mono text-[10px] text-slate-500">{opt.path}</span>
+													</button>
+												{/each}
+											{/each}
+										</div>
+									</div>
 								{/if}
-								{#each groupedPageOptions as [groupName, opts]}
-									<optgroup label={groupName}>
-										{#each opts as opt}
-											<option value={opt.path}>{opt.label}</option>
-										{/each}
-									</optgroup>
-								{/each}
-							</select>
+							</div>
 						{/if}
 
 						<button

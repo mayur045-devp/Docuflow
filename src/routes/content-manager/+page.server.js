@@ -126,13 +126,18 @@ export async function load({ locals }) {
 			slugCollections.map(async (ct) => {
 				const endpoint = ct.endpoint || ct.pluralName || `${ct.singularName}s`;
 				try {
-					const res = await adapter.list(endpoint, {
-						page: 1,
-						pageSize: 50,
-						status: 'published',
-						populate: []
+					const firstPage = await adapter.listPaginated(endpoint, {
+						page: 1, pageSize: 100, status: 'published', populate: []
 					});
-					return { ct, entries: res?.entries || [] };
+					const entries = [...(firstPage?.entries || [])];
+					const pageCount = Math.min(Number(firstPage?.pagination?.pageCount) || 1, 100);
+					if (pageCount > 1) {
+						const remaining = await Promise.all(Array.from({ length: pageCount - 1 }, (_, i) =>
+							adapter.listPaginated(endpoint, { page: i + 2, pageSize: 100, status: 'published', populate: [] })
+						));
+						for (const page of remaining) entries.push(...(page?.entries || []));
+					}
+					return { ct, entries };
 				} catch {
 					return { ct, entries: [] };
 				}
