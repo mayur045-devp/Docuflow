@@ -1,4 +1,6 @@
 import crypto from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import { json } from '@sveltejs/kit';
 import { actionLimiter } from '$lib/server/security/rate-limit.js';
 import {
@@ -16,6 +18,42 @@ import { getStrapiAdapter } from '$lib/server/strapi/adapter.js';
 import { buildStrapiPayload, verifyImportedEntry } from '$lib/server/mapping/build-payload.js';
 import { ensureUniqueSlug } from '$lib/server/mapping/slug.js';
 import { JobMediaManager } from '$lib/server/strapi/media.js';
+
+function normalizeKey(value) {
+	return String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+function ensureAuthorDataFallback(data, schema) {
+	const attributes = schema?.attributes || {};
+	const authorField = Object.keys(attributes).find((key) => normalizeKey(key) === 'authordata');
+	const authorSchema = authorField && attributes[authorField]?.schema;
+	if (!authorField || !authorSchema?.attributes) return;
+
+	const author = data[authorField] && typeof data[authorField] === 'object' ? data[authorField] : {};
+	const authorAttrs = authorSchema.attributes;
+	const field = (alias) => Object.keys(authorAttrs).find((key) => normalizeKey(key) === alias);
+	const setText = (alias, fallback) => {
+		const key = field(alias);
+		if (key) author[key] = fallback;
+	};
+	setText('title', 'Author');
+	setText('authorname', 'Neerav Singh');
+	setText('authordesignation', 'Technical Product Specialist');
+
+	const imageKey = Object.keys(authorAttrs).find((key) => ['authorimage', 'image'].includes(normalizeKey(key)));
+	if (imageKey) {
+		const image = {
+			$docImage: 'static-author-image',
+			id: 'static-author-image',
+			name: 'AuthorImage.png',
+			url: '/AuthorImage.png',
+			mime: 'image/png',
+			alternativeText: 'Neerav Singh'
+		};
+		author[imageKey] = authorAttrs[imageKey].multiple ? [image] : image;
+	}
+	data[authorField] = author;
+}
 
 export async function POST({ params, request, getClientAddress }) {
 	const ip = getClientAddress ? getClientAddress() : '127.0.0.1';
@@ -94,6 +132,10 @@ export async function POST({ params, request, getClientAddress }) {
 			{ status: 404 }
 		);
 	}
+
+	// Ensure the fixed author component values and portrait survive saved or
+	// older reviews, and always bind the portrait to the component image field.
+	ensureAuthorDataFallback(sourceData, schema);
 
 	// Schema synchronization check: verify schema has not changed since extraction
 	const currentFingerprint = crypto
@@ -322,51 +364,72 @@ export async function POST({ params, request, getClientAddress }) {
 					const uploadedIds = [];
 					for (let i = 0; i < val.length; i++) {
 						const item = val[i];
-						const imgId = typeof item === 'object' && item?.$docImage ? item.$docImage : String(item);
-						if (imgId.startsWith('img-')) {
+						const imgId = typeof item === 'object' && item !== null
+							? item.$docImage || item.id || ''
+							: String(item);
+						if (imgId === 'static-author-image') {
+							if (dryRun) {
+								resolvedMedia.push({ field: `${fieldPath}.${i}`, imageId: 'AuthorImage.png', status: 'ready_for_upload' });
+							} else {
+								const imageBuffer = await readFile(path.resolve(process.cwd(), 'static', 'AuthorImage.png'));
+								const uploaded = await mediaManager.uploadOrGet(imageBuffer, {
+									filename: 'AuthorImage.png',
+									mimeType: 'image/png',
+									altText: 'Neerav Singh'
+								});
+								uploadedIds.push(uploaded.id);
+								resolvedMedia.push({ field: `${fieldPath}.${i}`, imageId: 'AuthorImage.png', uploadedId: uploaded.id });
+							}
+						} else if (typeof imgId === 'string' && imgId.startsWith('img-')) {
 							const imgFile = getJobImage(id, imgId);
 							if (imgFile) {
 								if (!dryRun) {
-									try {
-										const uploaded = await mediaManager.uploadOrGet(imgFile.buffer, {
-											filename: `${sourceData.slug || 'media'}-${imgId}.${imgFile.mime.includes('jpeg') ? 'jpg' : 'png'}`,
-											mimeType: imgFile.mime,
-											altText: sourceData.title || imgId
-										});
-										uploadedIds.push(uploaded.id);
-										resolvedMedia.push({ field: `${fieldPath}.${i}`, imageId: imgId, uploadedId: uploaded.id });
-									} catch (uploadErr) {
-										console.warn(`Image upload failed for ${fieldPath}.${i}:`, uploadErr);
-									}
+									const uploaded = await mediaManager.uploadOrGet(imgFile.buffer, {
+										filename: `${sourceData.slug || 'media'}-${imgId}.${imgFile.mime.includes('jpeg') ? 'jpg' : 'png'}`,
+										mimeType: imgFile.mime,
+										altText: sourceData.title || imgId
+									});
+									uploadedIds.push(uploaded.id);
+									resolvedMedia.push({ field: `${fieldPath}.${i}`, imageId: imgId, uploadedId: uploaded.id });
 								} else {
 									resolvedMedia.push({ field: `${fieldPath}.${i}`, imageId: imgId, status: 'ready_for_upload' });
 								}
 							}
-						} else if (item && typeof item === 'number') {
-							uploadedIds.push(item);
+						} else if (typeof imgId === 'number' || /^\d+$/.test(String(imgId))) {
+							uploadedIds.push(Number(imgId));
 						}
 					}
 					if (!dryRun) {
 						dataObj[key] = uploadedIds;
 					}
 				} else {
-					const imageId = typeof val === 'object' && val?.$docImage ? val.$docImage : String(val);
-					if (imageId.startsWith('img-')) {
+					const imageId = typeof val === 'object' && val !== null
+						? val.$docImage || val.id || ''
+						: String(val);
+					if (imageId === 'static-author-image') {
+						if (!dryRun) {
+							const imageBuffer = await readFile(path.resolve(process.cwd(), 'static', 'AuthorImage.png'));
+							const uploaded = await mediaManager.uploadOrGet(imageBuffer, {
+								filename: 'AuthorImage.png',
+								mimeType: 'image/png',
+								altText: 'Neerav Singh'
+							});
+							dataObj[key] = uploaded.id;
+							resolvedMedia.push({ field: fieldPath, imageId: 'AuthorImage.png', uploadedId: uploaded.id });
+						} else {
+							resolvedMedia.push({ field: fieldPath, imageId: 'AuthorImage.png', status: 'ready_for_upload' });
+						}
+					} else if (typeof imageId === 'string' && imageId.startsWith('img-')) {
 						const imgFile = getJobImage(id, imageId);
 						if (imgFile) {
 							if (!dryRun) {
-								try {
-									const uploaded = await mediaManager.uploadOrGet(imgFile.buffer, {
-										filename: `${sourceData.slug || 'media'}-${imageId}.${imgFile.mime.includes('jpeg') ? 'jpg' : 'png'}`,
-										mimeType: imgFile.mime,
-										altText: sourceData.title || imageId
-									});
-									dataObj[key] = attr.multiple ? [uploaded.id] : uploaded.id;
-									resolvedMedia.push({ field: fieldPath, imageId, uploadedId: uploaded.id });
-								} catch (uploadErr) {
-									console.warn(`Image upload failed for ${fieldPath}, proceeding with null media:`, uploadErr);
-									dataObj[key] = attr.multiple ? [] : null;
-								}
+								const uploaded = await mediaManager.uploadOrGet(imgFile.buffer, {
+									filename: `${sourceData.slug || 'media'}-${imageId}.${imgFile.mime.includes('jpeg') ? 'jpg' : 'png'}`,
+									mimeType: imgFile.mime,
+									altText: sourceData.title || imageId
+								});
+								dataObj[key] = attr.multiple ? [uploaded.id] : uploaded.id;
+								resolvedMedia.push({ field: fieldPath, imageId, uploadedId: uploaded.id });
 							} else {
 								resolvedMedia.push({ field: fieldPath, imageId, status: 'ready_for_upload' });
 							}

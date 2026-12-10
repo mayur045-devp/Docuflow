@@ -65,6 +65,8 @@ function parseInlineNodes(el, $, formatting = {}) {
 					children.push({
 						type: 'link',
 						url,
+						rel: $(node).attr('rel') || '',
+						target: $(node).attr('target') || '_self',
 						children: linkChildren.length > 0 ? linkChildren : [{ type: 'text', text: url }]
 					});
 					return;
@@ -97,7 +99,7 @@ export function htmlToStrapiBlocks(html) {
 
 	// If plain text with no tags, wrap in single paragraph
 	if (!trimmed.includes('<')) {
-		const paragraphs = trimmed.split(/\n\s*\n/);
+		const paragraphs = trimmed.split(/\n+/).map((paragraph) => paragraph.trim()).filter(Boolean);
 		return paragraphs.map((p) => ({
 			type: 'paragraph',
 			children: [{ type: 'text', text: p.trim() }]
@@ -129,7 +131,8 @@ export function htmlToStrapiBlocks(html) {
 				image: {
 					url: $(el).attr('src') || '',
 					alternativeText: $(el).attr('alt') || ''
-				}
+				},
+				children: [{ type: 'text', text: '' }]
 			});
 			return;
 		}

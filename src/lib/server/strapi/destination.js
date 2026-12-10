@@ -131,7 +131,11 @@ export function validateStrapiBaseUrl(rawUrl) {
 	return canonicalBaseUrl(rawUrl);
 }
 
-/** @param {string} url @param {RequestInit} [options] @param {string} [baseUrl] */
+/**
+ * @param {string} url
+ * @param {RequestInit & { timeoutMs?: number }} [options]
+ * @param {string} [baseUrl]
+ */
 export async function strapiNetworkFetch(url, options = {}, baseUrl = getEnv().STRAPI_URL) {
 	const approvedBase = validateStrapiBaseUrl(baseUrl);
 	const target = new URL(url);
@@ -144,9 +148,10 @@ export async function strapiNetworkFetch(url, options = {}, baseUrl = getEnv().S
 			!target.pathname.startsWith(`${base.pathname.replace(/\/$/, '')}/`))
 	)
 		throw new StrapiDestinationError('Strapi requests must stay inside the approved base URL.');
-	const timeout = AbortSignal.timeout(15000);
+	const { timeoutMs = 15000, ...fetchOptions } = options;
+	const timeout = AbortSignal.timeout(timeoutMs);
 	const requestOptions = {
-		...options,
+		...fetchOptions,
 		dispatcher,
 		redirect: /** @type {RequestRedirect} */ ('error'),
 		signal: options.signal ? AbortSignal.any([options.signal, timeout]) : timeout

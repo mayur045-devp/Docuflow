@@ -628,6 +628,9 @@ export function mapDocumentToSchema({ intermediateDoc, documentModel, contentTyp
 	const mappedRepeatedGroupIndices = new Set();
 
 	const attributes = contentTypeDef?.attributes || {};
+	const isBlog = /(^|[.:_-])blog(s)?($|[.:_-])/i.test(
+		`${contentTypeDef?.uid || ''} ${contentTypeDef?.singularName || ''} ${contentTypeDef?.displayName || ''}`
+	);
 	const keyValues = intermediateDoc.keyValues || [];
 	const repeatedGroups = intermediateDoc.repeatedGroups || [];
 	const sections = intermediateDoc.sections || [];
@@ -643,7 +646,10 @@ export function mapDocumentToSchema({ intermediateDoc, documentModel, contentTyp
 			const tag = block.ordered ? 'ol' : 'ul';
 			return `<${tag}>${(block.items || []).map((item) => `<li>${item.html || item.text || ''}</li>`).join('')}</${tag}>`;
 		}
-		return block.html || `<p>${block.text || ''}</p>`;
+		const html = block.html || block.text || '';
+		return /<(p|h[1-6]|ul|ol|blockquote|table|figure|img)\b/i.test(html)
+			? html
+			: `<p>${html}</p>`;
 	}
 
 	const titleBlock = blocks.find((block) => block.type === 'heading');
@@ -656,7 +662,17 @@ export function mapDocumentToSchema({ intermediateDoc, documentModel, contentTyp
 		const label = normalizeKey(`${block.alt || ''} ${block.text || ''} ${block.sectionPath?.[0] || ''}`);
 		return normalizeKey(block.sectionPath?.[0] || '') === normalizeKey(titleText) &&
 			(label.includes('cover') || label.includes('featured') || label.includes('hero') || label.includes('banner') || label.includes(normalizeKey(titleText)));
-	});
+	}) || (isBlog ? blocks.find((block) => block.type === 'image' && block.imageId) : null);
+	const titlePosition = titleBlockIndex;
+	const firstSectionHeadingIndex = blocks.findIndex(
+		(block, index) => index > titlePosition && block.type === 'heading' && (block.level || 2) <= 2
+	);
+	const blogIntroBlocks = isBlog
+		? blocks.slice(titlePosition + 1, firstSectionHeadingIndex < 0 ? blocks.length : firstSectionHeadingIndex)
+		: [];
+	const blogIntroParagraphs = blogIntroBlocks.filter(
+		(block) => block.type === 'paragraph' && block.text?.trim()
+	);
 	const ctaFields = {
 		title: Object.keys(attributes).find((name) => normalizeKey(name) === 'buttontitle'),
 		subtitle: Object.keys(attributes).find((name) => normalizeKey(name) === 'buttonsubtitle')
@@ -794,6 +810,14 @@ export function mapDocumentToSchema({ intermediateDoc, documentModel, contentTyp
 		}
 
 		// Fallback for Body / Content / Description from paragraphs
+		if (isBlog && normalizeKey(attrName) === 'description' && blogIntroParagraphs.length) {
+			const lead = blogIntroParagraphs[0];
+			data[attrName] = lead.html || `<p>${lead.text}</p>`;
+			mappedBlockIds.add(lead.id);
+			fieldNotes.push({ field: attrName, path: attrName, status: 'found', confidence: 1, sourceBlockIds: [lead.id], note: 'Mapped the first introductory paragraph as the blog description' });
+			continue;
+		}
+
 		if (!data[attrName] && ['description', 'summary', 'excerpt', 'intro', 'introduction', 'overview'].includes(normalizeKey(attrName))) {
 			const titleBlock = blocks.find((block) => block.type === 'heading');
 			const firstParagraph = blocks.find(
@@ -818,6 +842,13 @@ export function mapDocumentToSchema({ intermediateDoc, documentModel, contentTyp
 			(attr.type === 'blocks' || attr.type === 'richtext' || normalizeKey(attrName) === 'body' || normalizeKey(attrName) === 'content') &&
 			!data[attrName]
 		) {
+			if (isBlog && normalizeKey(attrName) === 'content' && blogIntroParagraphs.length > 1) {
+				const bodyBlocks = blogIntroParagraphs.slice(1);
+				data[attrName] = bodyBlocks.map(renderBlock).join('\n');
+				for (const block of bodyBlocks) mappedBlockIds.add(block.id);
+				fieldNotes.push({ field: attrName, path: attrName, status: 'found', confidence: 1, sourceBlockIds: bodyBlocks.map((block) => block.id), note: 'Mapped all introductory paragraphs after the lead through the first section heading' });
+				continue;
+			}
 			// Main content is limited to the introductory section. Content after
 			// the first top-level section belongs to repeatable/schema-specific fields.
 			const introBlocks = (titleSection?.blockIds || sections[0]?.blockIds || [])

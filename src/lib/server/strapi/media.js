@@ -2,6 +2,8 @@ import crypto from 'node:crypto';
 import { strapiNetworkFetch } from './destination.js';
 import { getActiveConnection, buildStrapiEndpointUrl, normalizeStrapiUrl } from './connection.js';
 
+const MEDIA_UPLOAD_TIMEOUT_MS = 120000;
+
 /**
  * Uploads an image buffer to Strapi /api/upload.
  *
@@ -40,7 +42,8 @@ export async function uploadMedia(buffer, info, connection) {
 		{
 			method: 'POST',
 			headers,
-			body: formData
+			body: formData,
+			timeoutMs: MEDIA_UPLOAD_TIMEOUT_MS
 		},
 		strapiUrl
 	);

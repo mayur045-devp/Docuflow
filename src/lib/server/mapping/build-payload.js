@@ -82,6 +82,7 @@ export function getEmptyValueForField(attr, adapter) {
 			return [];
 
 		case 'media':
+			if (adapter?.version === '5') return attr.multiple ? { set: [] } : { set: null };
 			return attr.multiple ? [] : null;
 
 		case 'relation': {
@@ -298,11 +299,19 @@ export function buildStrapiPayload(rawData, contentTypeDef, adapter, options = {
 					return null;
 				};
 
-				if (Array.isArray(value)) {
-					const validMedia = value.map(extractMediaId).filter((v) => v !== null);
+				const validMedia = (Array.isArray(value) ? value : [value])
+					.map(extractMediaId)
+					.filter((id) => id !== null);
+				if (adapter?.version === '5') {
+					// Strapi 5 REST media attributes are relation inputs. Bare upload
+					// IDs can be silently ignored, including inside components.
+					payload[key] = options.isUpdate
+						? { set: validMedia.length ? validMedia : attr.multiple ? [] : null }
+						: { connect: validMedia };
+				} else if (Array.isArray(value)) {
 					payload[key] = validMedia.length > 0 ? validMedia : [];
 				} else {
-					const resolvedId = extractMediaId(value);
+					const resolvedId = validMedia[0] ?? null;
 					payload[key] = attr.multiple ? (resolvedId !== null ? [resolvedId] : []) : resolvedId;
 				}
 				break;

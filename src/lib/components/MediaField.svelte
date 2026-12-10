@@ -21,14 +21,18 @@
 	let useCmsMode = $derived(allowCmsLibrary || !jobId);
 
 	// DOCX mode state
-	let selectedImageId = $derived(
-		typeof value === 'object' && value?.$docImage
-			? value.$docImage
-			: typeof value === 'string' && value.startsWith('img-')
-				? value
-				: value
-					? String(value)
-					: ''
+	let selectedImageId = $derived.by(() => {
+		const selected = Array.isArray(value) ? value[0] : value;
+		if (typeof selected === 'object' && selected?.$docImage) return selected.$docImage;
+		if (typeof selected === 'string' && (selected.startsWith('img-') || selected === 'static-author-image')) {
+			return selected;
+		}
+		return selected ? String(selected) : '';
+	});
+	let availableImages = $derived(
+		selectedImageId === 'static-author-image'
+			? [...images, { id: 'static-author-image', alt: 'Neerav Singh', staticAsset: true }]
+			: images
 	);
 
 	function selectImage(imgId) {
@@ -48,8 +52,17 @@
 
 	let selectedMediaItems = $derived.by(() => {
 		if (!value) return [];
-		if (Array.isArray(value)) return value.filter(Boolean);
+		if (Array.isArray(value)) {
+			return value.filter(Boolean).map((item) =>
+				item === 'static-author-image'
+					? { id: item, name: 'AuthorImage.png', url: '/AuthorImage.png', mime: 'image/png', $docImage: item }
+					: item
+			);
+		}
 		if (typeof value === 'object') return [value];
+		if (typeof value === 'string' && value === 'static-author-image') {
+			return [{ id: value, name: 'AuthorImage.png', url: '/AuthorImage.png', mime: 'image/png', $docImage: value }];
+		}
 		if (typeof value === 'number' || (typeof value === 'string' && !value.startsWith('img-'))) {
 			return [{ id: value, name: `Media #${value}`, url: '' }];
 		}
@@ -172,7 +185,7 @@
 			</button>
 
 			<!-- Images from document -->
-			{#each images as img}
+			{#each availableImages as img}
 				<button
 					type="button"
 					class="group relative flex h-24 cursor-pointer flex-col items-center justify-center overflow-hidden rounded-xl border p-1.5 transition
@@ -182,7 +195,7 @@
 					onclick={() => selectImage(img.id)}
 				>
 					<img
-						src={`/api/jobs/${jobId}/images/${img.id}`}
+						src={img.staticAsset ? '/AuthorImage.png' : `/api/jobs/${jobId}/images/${img.id}`}
 						alt={img.alt || img.id}
 						class="h-14 w-full rounded object-contain"
 						loading="lazy"
@@ -227,7 +240,7 @@
 					>
 						{#if item.url && (!item.mime || item.mime.startsWith('image/'))}
 							<img
-								src={mediaSrc(item.url)}
+								src={item.$docImage === 'static-author-image' ? item.url : mediaSrc(item.url)}
 								alt={item.alternativeText || item.name}
 								class="h-20 w-full rounded-lg bg-[#090b10] object-contain"
 								loading="lazy"
